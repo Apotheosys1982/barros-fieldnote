@@ -1,6 +1,14 @@
 # Fieldnote 0.2.1-rc.15 · FN-KNOWLEDGE-003 public prerelease
 
-GitHub publication authorized. Hosted acceptance remains pending. The licensed release archive replaces the candidate package metadata and documentation without changing the browser application logic. Production remained at 9423e09 with runtime dd06953. The candidate code at e441817 uses the rc.8 runtime package from 5861d30. See [scope](docs/Knowledge.md), [implementation ledger](LEDGER.md) and [recovery](docs/Restore.md). Evidence was collected on macOS with Node 22.22.3, Chrome 159 and Playwright WebKit with an iPhone 15 profile. No physical iPhone or Safari acceptance.
+GitHub publication and Netlify deployment authorized. The licensed release archive replaces the candidate package metadata and documentation without changing the browser application logic. The previous production release used 9423e09 with runtime dd06953. The candidate code at e441817 uses the rc.8 runtime package from 5861d30. See [scope](docs/Knowledge.md), [implementation ledger](LEDGER.md) and [recovery](docs/Restore.md). Evidence was collected on macOS with Node 22.22.3, Chrome 159 and Playwright WebKit with an iPhone 15 profile. No physical iPhone or Safari acceptance.
+
+## Netlify verification
+
+The [live manifest](https://barros-fieldnote.netlify.app/version.json) matched [Fieldnote 25a9635](https://github.com/Apotheosys1982/barros-fieldnote/commit/25a96353f20b474b5f20e4125d95fc218d6354ba) with CognitionForge 0.1.0-rc.8. On Netlify, Chrome and an emulated iPhone WebKit profile each passed 17 turns with local AI off, including an offline reload. All seven supported UCSD course lookups matched their reviewed records. Physical iPhone acceptance remains open.
+
+- Ran the catalog UI scenario against the preview and public HTTPS origins. Each browser resumed the planning objective after a joke, retrieved CSE 110 once, reused it offline, flagged an uncached lookup and handled the synthetic scheduling check. No HTTP requests were observed during the offline question sequence. No new neural benchmark was run on the public site.
+- Checked the seven public responses against the catalog hashes. An extra parameter and unsupported course returned 400. POST returned 405.
+- The first raw HTML comparison and network assertion failed on production. Netlify added a hosting comment and a toolbar tag. Chrome requested the toolbar, while the phone profile did not. After separately checking those additions, both HTML pages matched. Ten other assets matched byte for byte. The hosted test allowed only that optional toolbar path alongside the single required course request.
 
 ## Results and reproduction
 
@@ -19,7 +27,7 @@ GitHub publication authorized. Hosted acceptance remains pending. The licensed r
 
 The final source archive build passed the operator conversation with Qwen2.5 1.5B ready in WebKit emulation. The six turns made zero model calls and took a median 60.5 ms. The 752880160-byte model initialized cold in 24318 ms. An ambiguous question about approaching the major elicited a validated requirements proposal, one offline worker call, five output tokens, 7279 ms to first output and 7694 ms total. Earlier warm setup took 5444 ms. There was no observed HTTP during these offline turns.
 
-The representative academic tests are narrow. The reviewed sources do not establish individual credit, enrollment or transfer. Disagreement tests used altered fixtures. The simulated WebKit profile cannot establish physical iPhone performance. The local gateway used public upstream documents. A hosted function has not been published or qualified. Remote source changes require human review. No conversational analytics or personal test record was exported.
+The representative academic tests are narrow. The reviewed sources do not establish individual credit, enrollment or transfer. Disagreement tests used altered fixtures. The simulated WebKit profile cannot establish physical iPhone performance. The local gateway used public upstream documents. The separate Netlify checks above cover the deployed function. Remote source changes require human review. No conversational analytics or personal test record was exported.
 
 # Fieldnote 0.2.1-rc.14 · Application knowledge
 

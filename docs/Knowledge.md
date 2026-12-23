@@ -27,7 +27,7 @@ The service worker stores the compiled edition with the app. The remote cache st
 
 ## Bounded lookup
 
-The Netlify function and the local server use the same GET handler at /.netlify/functions/ucsd-cse. The only parameter is course, one of 100, 101, 110, 120, 130, 150A or 150B. Browser requests omit cookies, history and referrer. Hosting still sees ordinary request metadata and a public code. The function fetches only the registered UCSD edition and CSE page, using a shared 5.5 second deadline, no redirects and a 300,000 byte ceiling per response. It discards document prose and verifies the single normalized heading against a reviewed SHA-256 before returning a record. The browser verifies again. A failed transport can retry once. Responses contain no raw HTML. Use the source checkout with the function for a future Netlify review. Uploading dist alone supports only local records.
+The Netlify function and the local server use the same GET handler at /.netlify/functions/ucsd-cse. The only parameter is course, one of 100, 101, 110, 120, 130, 150A or 150B. Browser requests omit cookies, history and referrer. Hosting still sees ordinary request metadata and a public code. The function fetches only the registered UCSD edition and CSE page, using a shared 5.5 second deadline, no redirects and a 300,000 byte ceiling per response. It discards document prose and verifies the single normalized heading against a reviewed SHA-256 before returning a record. The browser verifies again. A failed transport can retry once. Responses contain no raw HTML. Deploy the build output and the function together from the tagged source checkout. Uploading dist alone supports only local records.
 
 ## Review a new edition
 
@@ -35,4 +35,4 @@ The Netlify function and the local server use the same GET handler at /.netlify/
 2. In a separate Python environment install the versions in knowledge/sandiego/review-requirements.txt. Run python knowledge/sandiego/review.py /path/to/review. The human-reviewed rules are explicit. Text checks do not certify that changed prose still means the same thing.
 3. Inspect source hashes, group logic, dates and record differences. Record unknown publication dates as null. Bump the edition revision and gateway checks after review. Rerun offline and live tests. Do not republish source documents, browser caches or model weights.
 
-A changed course or missing source must never be repaired by substituting fictional records. Keep the existing production site and previous bundles until release acceptance.
+A changed course or missing source must never be repaired by substituting fictional records. Retain prior deployments and release bundles for recovery.

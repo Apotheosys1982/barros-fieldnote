@@ -7,6 +7,8 @@
 - **Check the source.** Follow dated citations, look up seven additional UCSD course titles and unit counts online, and revisit cached results offline.
 - **Recognize uncertainty.** The guide explains when evidence is missing, stale or disputed. Restoring a conversation rebuilds evidence locally without sending questions to the retrieval service.
 
+[Live on Netlify](https://barros-fieldnote.netlify.app/open.html) at [25a9635](https://github.com/Apotheosys1982/barros-fieldnote/commit/25a96353f20b474b5f20e4125d95fc218d6354ba) with CognitionForge 0.1.0-rc.8. [Deployment checks](BLACKBOX.md#netlify-verification)
+
 ## What’s new in Fieldnote 0.2.1-rc.14
 
 - **Share or save Fieldnote.** Shared links include a branded preview. Use Add to Home Screen for a green book icon that opens the study guide. This site update keeps the same application and runtime versions.

@@ -1,7 +1,7 @@
 {
-  "application": "0.2.1-rc.14",
-  "runtime": "0.1.0-rc.7",
-  "revision": "9423e0956826c5af35ac94a2289879a44022a746",
-  "packageSHA256": "25cdc86ac9dba1ad4c9d25ba92806ee6b7b2da36aa9d03ae5ce23b5dbc7778a0",
-  "appSHA256": "d2e66ea6566871cb587ce612af38dbda4c9208489ce430dea679b4b80fe7d4aa"
+  "application": "0.2.1-rc.15",
+  "runtime": "0.1.0-rc.8",
+  "revision": "25a96353f20b474b5f20e4125d95fc218d6354ba",
+  "packageSHA256": "2971d3ee1f77ea9fab63e9827523ee0e11c8686239741e8b45e30815fa75f005",
+  "appSHA256": "9fb219ac685860f4760918b93348fe1fb6ffdaab7a015107dfac69cf94f64cf8"
 }

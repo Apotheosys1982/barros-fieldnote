@@ -6,7 +6,7 @@ Explore a computer science pathway, check what a course requires and build a sem
 
 [Open Fieldnote on Netlify](https://barros-fieldnote.netlify.app/open.html) · [Check the live version](https://barros-fieldnote.netlify.app/version.json)
 
-At publication the hosted demo runs **0.2.1-rc.14** with CognitionForge **0.1.0-rc.7**. The San Diego catalog features below are in the GitHub prerelease.
+The hosted demo runs **0.2.1-rc.15** with CognitionForge **0.1.0-rc.8**. You can try the San Diego catalog features directly in your browser.
 
 <p align="center">
   <a href="docs/Start.md"><img src="docs/badges/start.svg" alt="Start Fieldnote locally"></a>
@@ -60,6 +60,6 @@ Supported browsers automatically begin local AI setup. Allow about 986 MB for th
 
 ## Results and downloads
 
-The six-turn planning conversation passed in Chrome and a WebKit phone profile. All 315 scheduler checks passed. The first held-out review scored 7/10, the corrected rerun 10/10 and a separate set 11/11. Physical iPhone acceptance and hosted gateway qualification remain open.
+The six-turn planning conversation passed in Chrome and a WebKit phone profile. All 315 scheduler checks passed. The first held-out review scored 7/10, the corrected rerun 10/10 and a separate set 11/11. On Netlify, Chrome and an emulated iPhone WebKit profile each passed 17 turns with local AI off, including an offline reload. All seven supported UCSD course lookups matched their reviewed records. Physical iPhone acceptance remains open.
 
 [Verification record](BLACKBOX.md) · [Engineering ledger](LEDGER.md) · [Source ZIP](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.15/Fieldnote-v0.2.1-rc.15.zip) · [Git bundle](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.15/Fieldnote.bundle) · [SHA-256 checksums](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.15/SHA256SUMS)
