@@ -108,7 +108,7 @@ async function mobile(){
  const phone=await context.newPage()
  await phone.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
  await phone.goto(url);await phone.click('#accept')
- await phone.evaluate(async()=>{await document.fonts.ready;await navigator.serviceWorker.ready})
+ await phone.evaluate(async()=>{await document.fonts.ready;await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error("Shell install timeout")),30000))])})
  await phone.waitForFunction(()=>navigator.serviceWorker.controller)
  assert.equal(await phone.innerText('#setup span'),'Study guide')
  await phone.getByText('Plan a semester',{exact:true}).tap();await phone.waitForSelector('article[data-route]')
@@ -150,7 +150,7 @@ try{
  // First exercise the explicit off preference. Remove it before the cold boot.
  await p.addInitScript(()=>{if(!sessionStorage.getItem('tested-off')){localStorage.setItem('fieldnote-gemma-v1','no');sessionStorage.setItem('tested-off','yes')}})
  await p.emulateMedia({reducedMotion:'reduce'});await p.goto(url);await p.click('#accept')
- await p.evaluate(async()=>{await document.fonts.ready;await navigator.serviceWorker.ready})
+ await p.evaluate(async()=>{await document.fonts.ready;await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error("Shell install timeout")),30000))])})
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller)
  await p.screenshot({path:dir+'/desktop.png'})
  await storage()

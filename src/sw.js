@@ -2,7 +2,14 @@ const name='fieldnote-shell-'+VERSION
 
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(name)
- await c.addAll(FILES)
+ // Keep WASM and inference workers out of the same in-flight batch.
+ // A failed installation must leave the last active version untouched.
+ try{
+   for(const path of FILES)await c.add(path)
+ }catch(e){
+   await caches.delete(name)
+   throw e
+ }
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

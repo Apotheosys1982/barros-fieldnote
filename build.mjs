@@ -5,6 +5,9 @@ import * as fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {pack,pathways} from '@barros/cooperative-runtime/fieldnote'
+const {manifest:sdManifest,records}=JSON.parse(fs.readFileSync('knowledge/sandiego/catalog.json'))
+assert.equal(createHash('sha256').update(JSON.stringify(records)).digest('hex'),sdManifest.recordsSHA256)
+assert.equal(Object.keys(records).length,sdManifest.validation.records)
 buildPack()
 for(const [file,data] of [['compiled',pack],['pathways',pathways]]){
   assert.deepEqual(JSON.parse(fs.readFileSync('knowledge/'+file+'.json')),data,
@@ -56,6 +59,6 @@ fs.copyFileSync('node_modules/@wllama/wllama/LICENCE','dist/wllama-license.txt')
 fs.copyFileSync('node_modules/@noble/hashes/LICENSE','dist/hashes-license.txt')
 const files=fs.readdirSync('dist').map(x=>'/'+x)
 
-const sha=createHash('sha256')
+const sha=createHash('sha256').update(fs.readFileSync('src/sw.js'))
 for(const f of files)sha.update(fs.readFileSync('dist'+f))
 fs.writeFileSync('dist/sw.js','const VERSION="'+sha.digest('hex').slice(0,14)+'",FILES='+JSON.stringify(files)+';\n'+fs.readFileSync('src/sw.js'))

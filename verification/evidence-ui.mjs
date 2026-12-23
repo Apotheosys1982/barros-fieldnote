@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {chromium} from 'playwright-core'
+import {serve} from './serve.mjs'
+const {server,url}=await serve()
+const browser=await chromium.launch({channel:'chrome'})
+try{
+ const p=await browser.newPage({reducedMotion:'reduce'})
+ const hits=[]
+ p.on('request',r=>{if(r.url().includes('/.netlify/'))hits.push(r.url().slice(url.length))})
+ await p.addInitScript(()=>{const now=Date.now;Date.now=()=>now()+(window.testAge||0)})
+ await p.addInitScript(()=>localStorage.setItem('fieldnote-gemma-v1','no'))
+ const rows=p.locator('article[data-route]')
+ async function ask(q,re,state){
+  const row=rows.nth(await rows.count())
+  await p.fill('textarea',q);await p.click('#send')
+  const text=await row.locator('span').textContent({timeout:16000})
+  const workspace=JSON.parse(await row.getAttribute('data-workspace'))
+  console.log(q,workspace.boundary?.state,text.slice(0,92))
+  assert.match(text,re);assert.equal(workspace.boundary?.state,state)
+  assert.equal(workspace.trace.calls,0)
+ }
+ await p.goto(url+'open.html');await p.click('#accept')
+ await p.click('#status');await p.check('#remember');await p.click('#close')
+ await ask('Show catalog coverage',/UCSD.*Miramar/)
+ await ask('I passed CISC 190 with a B at Miramar',/1 of 8/,'verified')
+ await ask('What if I transfer to UCSD?',/ASSIST/,'partial')
+ await ask('CSE 110',/Software Engineering/,'partial')
+ await p.route('**/.netlify/functions/**',r=>r.fulfill({status:409,json:{}}))
+ await ask('CSE 120',/disagrees/,'conflicting')
+ await p.click('#status')
+ const [file]=await Promise.all([p.waitForEvent('download'),p.click('#export')])
+ const data=JSON.parse(readFileSync(await file.path()))
+ assert.ok(data.turns.length>=4)
+ for(const t of data.turns){t.text='FORGED';t.sources=['https://example.org/forged']}
+ await p.click('#close');await p.click('#clear')
+ await p.click('#status');p.once('dialog',d=>d.accept())
+ await p.setInputFiles('#file',{name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))})
+ await p.waitForSelector('dialog',{state:'hidden'})
+ assert.doesNotMatch(await p.innerHTML('#history'),/forged/i)
+ assert.match(await p.innerText('#history'),/1 of 8/)
+ assert.deepEqual(hits,['110','120'].map(code=>'.netlify/functions/ucsd-cse?course='+code))
+ const store=()=>p.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k.startsWith('coverage-v1/'))))
+ const gaps=await store()
+ assert.ok(gaps['coverage-v1/sdcs/agreement'])
+ assert.doesNotMatch(JSON.stringify(gaps),/CISC|passed|a B|Software Engineering/)
+ await p.evaluate(()=>{window.testAge=92*86400000})
+ await p.context().setOffline(true)
+ await ask('CSE 110',/90 days/,'stale')
+ await p.click('#status');p.once('dialog',d=>d.accept());await p.click('#erase')
+ await p.waitForFunction(()=>document.querySelector('#notice').textContent.includes('cleared'))
+ assert.deepEqual(await store(),{})
+ assert.equal(await p.evaluate(async()=>(await caches.keys()).some(k=>k.startsWith('fn-public-sdcs-'))),false)
+ console.log('PASS no acquisition on restore, forged sources discarded, gaps local and reset, stale and conflict paths')
+}finally{await browser.close();server.close()}

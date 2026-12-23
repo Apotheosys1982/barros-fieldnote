@@ -52,7 +52,7 @@ try{
    assert.equal(hash,createHash('sha256').update(readFileSync('dist/'+file)).digest('hex'))
    console.log('verified',file,hash)
  }
- assert.match(await page.textContent('#build-info'),/rc\.14 .+rc\.7/)
+ assert.match(await page.textContent('#build-info'),/rc\.15 .+rc\.8/)
  await page.click('#accept')
  await page.waitForFunction(()=>replies.length>0,null,{timeout:210000})
  const event=await page.evaluate(()=>replies.at(-1))

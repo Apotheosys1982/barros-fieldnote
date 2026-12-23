@@ -1,9 +1,15 @@
+import gateway from '../netlify/functions/ucsd-cse.mjs'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {extname} from 'node:path'
 const policies=Array.from(readFileSync('netlify.toml','utf8').matchAll(/Content-Security-Policy="([^"]+)"/g),r=>r[1])
 export async function serve(){
- const server=createServer((req,res)=>{
+ const server=createServer(async(req,res)=>{
+   if(req.url.split('?')[0]==='/.netlify/functions/ucsd-cse'){
+     const r=await gateway(new Request('http://localhost'+req.url,{method:req.method}))
+     res.writeHead(r.status,Object.fromEntries(r.headers)).end(await r.text())
+     return
+   }
    const path=req.url==='/'?'/index.html':req.url
    if(!/^\/(wasm\/)?[\w.-]+$/.test(path)){res.writeHead(404).end();return}
    try{

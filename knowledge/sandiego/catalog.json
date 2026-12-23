@@ -1,0 +1,649 @@
+{
+  "manifest": {
+    "id": "sd-cs",
+    "version": "2026.27.1",
+    "catalog": "2026-27",
+    "validation": {
+      "records": 22,
+      "structuralChecks": "passed",
+      "remoteHeadingPins": 7
+    },
+    "sources": [
+      {
+        "id": "edition",
+        "title": "UCSD General Catalog",
+        "url": "https://catalog.ucsd.edu/",
+        "section": "Fall interim",
+        "catalog": "2026-27",
+        "publicationDate": null,
+        "effective": "Fall 2026 interim",
+        "retrievedAt": "2026-12-23T20:27:04+00:00",
+        "sha256": "f599e7dcf44138c5d647a93a98e7fb25b7a39bf3270d94babda7d544314f9b31"
+      },
+      {
+        "id": "major",
+        "title": "UCSD CS BS",
+        "url": "https://catalog.ucsd.edu/curric/CSE-ug.html",
+        "section": "BS Computer Science Program",
+        "catalog": "2026-27",
+        "publicationDate": null,
+        "effective": "Fall 2026 interim",
+        "retrievedAt": "2026-12-23T20:26:45+00:00",
+        "sha256": "ea5df4b019906d5d5ac2c9867fd56333f5d1229ba3f6fcbbeb4bc9fc7501ad2c"
+      },
+      {
+        "id": "courses",
+        "title": "UCSD CSE courses",
+        "url": "https://catalog.ucsd.edu/courses/CSE.html",
+        "section": "Course descriptions",
+        "catalog": "2026-27",
+        "publicationDate": null,
+        "effective": "Fall 2026 interim",
+        "retrievedAt": "2026-12-23T20:26:44+00:00",
+        "sha256": "f1bdb5874d38fc829d37d28a11e7f62d4a71b47973718e541d923b3ef66606c6"
+      },
+      {
+        "id": "prep",
+        "title": "UCSD transfer preparation",
+        "url": "https://admissions.ucsd.edu/transfer/transfer-major-preparation.html",
+        "section": "Computer Science, required",
+        "catalog": null,
+        "publicationDate": null,
+        "effective": null,
+        "retrievedAt": "2026-12-23T20:26:44+00:00",
+        "sha256": "c8712e62ea31fb6332a752a2db91914f36dad19f444af044f56c481b41ea5a6d"
+      },
+      {
+        "id": "miramar",
+        "title": "Miramar CS AS-T",
+        "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/Miramar2026_2027.pdf",
+        "section": "PDF pp. 231–232, 426–428, 500, 525",
+        "catalog": "2026-27",
+        "publicationDate": null,
+        "effective": "Fall 2026–Summer 2027",
+        "retrievedAt": "2026-12-23T20:27:41+00:00",
+        "sha256": "3950c15e51a3cd3924c897f9e6ae700dca31b51f9141d08076b1ca63efba1036"
+      }
+    ],
+    "recordsSHA256": "04a0086f100d4c48d653664e9dfa1922f57ad815e867cf46671c246642fc3246",
+    "lookup": {
+      "CSE 100": "97439874b730d7bd2295cdb37b7cbc042549fc28d82ab6dd11ca6447f646d5ee",
+      "CSE 101": "e8ae94b7d6ddc2578d56403a24a3e2e4b64a93d7a7951cc5e9d73c6276a66322",
+      "CSE 110": "38d3345f7dac8aa18990a60c7d7d0c268546d57272ee60acc1989748c4af590a",
+      "CSE 120": "310c3bd17fdd9b23531c8afcdbc77852e66af20e4f40b75d8eb8b2e5f961da05",
+      "CSE 130": "838d2c8cf73150984b04c36b6f1c73877d822b72ab134bcb0a30a7ee30ebd0a0",
+      "CSE 150A": "9958b21e5ffddc6c66b84ee161659a3fa5459599a784519799734fa9d980a553",
+      "CSE 150B": "ae0e9fb67b414b5e2afc51346741f013ebb0b8c7b16163bd432b8b58ab017494"
+    }
+  },
+  "records": {
+    "CISC 190": {
+      "source": "miramar",
+      "key": "CISC 190",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "course",
+        "institution": "miramar",
+        "identifier": "CISC 190",
+        "title": "Java Programming",
+        "units": 4,
+        "basis": "semester",
+        "prerequisite": null,
+        "corequisite": null,
+        "note": "Prior programming experience is advised.",
+        "page": 427
+      }
+    },
+    "CISC 191": {
+      "source": "miramar",
+      "key": "CISC 191",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "course",
+        "institution": "miramar",
+        "identifier": "CISC 191",
+        "title": "Intermediate Java Programming",
+        "units": 4,
+        "basis": "semester",
+        "prerequisite": "CISC 190",
+        "corequisite": null,
+        "note": "",
+        "page": 427
+      }
+    },
+    "CISC 187": {
+      "source": "miramar",
+      "key": "CISC 187",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "course",
+        "institution": "miramar",
+        "identifier": "CISC 187",
+        "title": "Data Structures in C++",
+        "units": 4,
+        "basis": "semester",
+        "prerequisite": "CISC 192",
+        "corequisite": null,
+        "note": "",
+        "page": 426
+      }
+    },
+    "CISC 211": {
+      "source": "miramar",
+      "key": "CISC 211",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "course",
+        "institution": "miramar",
+        "identifier": "CISC 211",
+        "title": "Computer Organization and Assembly Language",
+        "units": 4,
+        "basis": "semester",
+        "prerequisite": {
+          "any": [
+            "CISC 179",
+            "CISC 190",
+            "CISC 192",
+            "CISC 193"
+          ]
+        },
+        "corequisite": null,
+        "note": "",
+        "page": 427
+      }
+    },
+    "CISC 246": {
+      "source": "miramar",
+      "key": "CISC 246",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "course",
+        "institution": "miramar",
+        "identifier": "CISC 246",
+        "title": "Discrete Mathematics for Computer Science",
+        "units": 3,
+        "basis": "semester",
+        "prerequisite": {
+          "any": [
+            "CISC 106",
+            "CISC 179",
+            "CISC 187",
+            "CISC 190",
+            "CISC 192",
+            "CISC 193",
+            "CISC 201"
+          ]
+        },
+        "corequisite": null,
+        "note": "",
+        "page": 428
+      }
+    },
+    "MATH 150": {
+      "source": "miramar",
+      "key": "MATH 150",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "course",
+        "institution": "miramar",
+        "identifier": "MATH 150",
+        "title": "Calculus with Analytic Geometry I",
+        "units": 5,
+        "basis": "semester",
+        "prerequisite": {
+          "any": [
+            "MATH 141",
+            "Milestone M60"
+          ]
+        },
+        "corequisite": null,
+        "note": "Below M60, check the required MATH 150X pathway.",
+        "page": 500
+      }
+    },
+    "MATH 151": {
+      "source": "miramar",
+      "key": "MATH 151",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "course",
+        "institution": "miramar",
+        "identifier": "MATH 151",
+        "title": "Calculus with Analytic Geometry II",
+        "units": 4,
+        "basis": "semester",
+        "prerequisite": "MATH 150",
+        "corequisite": null,
+        "note": "",
+        "page": 500
+      }
+    },
+    "PHYS 195": {
+      "source": "miramar",
+      "key": "PHYS 195",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "course",
+        "institution": "miramar",
+        "identifier": "PHYS 195",
+        "title": "Mechanics",
+        "units": 5,
+        "basis": "semester",
+        "prerequisite": "MATH 150",
+        "corequisite": null,
+        "note": "MATH 151 is advised before or alongside. Check prior physics credit restrictions.",
+        "page": 525
+      }
+    },
+    "PHYS 196": {
+      "source": "miramar",
+      "key": "PHYS 196",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "course",
+        "institution": "miramar",
+        "identifier": "PHYS 196",
+        "title": "Electricity and Magnetism",
+        "units": 5,
+        "basis": "semester",
+        "prerequisite": {
+          "all": [
+            "PHYS 195",
+            "MATH 151"
+          ]
+        },
+        "corequisite": null,
+        "note": "",
+        "page": 525
+      }
+    },
+    "CISC 192": {
+      "source": "miramar",
+      "key": "CISC 192",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "course",
+        "institution": "miramar",
+        "identifier": "CISC 192",
+        "title": "C/C++ Programming",
+        "units": 4,
+        "basis": "semester",
+        "prerequisite": null,
+        "corequisite": null,
+        "note": "CISC 186 is advised.",
+        "page": 427
+      }
+    },
+    "MATH 150L": {
+      "source": "miramar",
+      "key": "MATH 150L",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "course",
+        "institution": "miramar",
+        "identifier": "MATH 150L",
+        "title": "Calculus I Laboratory",
+        "units": 1,
+        "basis": "semester",
+        "prerequisite": "MATH 141",
+        "corequisite": "MATH 150",
+        "note": "",
+        "page": 500
+      }
+    },
+    "miramar": {
+      "source": "miramar",
+      "key": "miramar",
+      "retrievedAt": "2026-12-23T20:27:41+00:00",
+      "value": {
+        "type": "program",
+        "institution": "San Diego Miramar College",
+        "degree": "Computer Science AS-T",
+        "basis": "semester",
+        "majorUnits": [
+          33,
+          34
+        ],
+        "awardUnits": 60,
+        "groups": [
+          "CISC 190",
+          {
+            "any": [
+              "CISC 187",
+              "CISC 191"
+            ]
+          },
+          "CISC 211",
+          "CISC 246",
+          "MATH 150",
+          "MATH 151",
+          "PHYS 195",
+          {
+            "any": [
+              "PHYS 196",
+              "BIOL 210A",
+              {
+                "all": [
+                  "CHEM 200",
+                  "CHEM 200L"
+                ]
+              }
+            ]
+          }
+        ],
+        "system": "CSU",
+        "minimumGrade": "C or P",
+        "gpa": 2,
+        "ge": "Cal-GETC"
+      }
+    },
+    "ucsd": {
+      "source": "major",
+      "key": "ucsd",
+      "retrievedAt": "2026-12-23T20:26:45+00:00",
+      "value": {
+        "type": "program",
+        "institution": "University of California San Diego",
+        "degree": "Computer Science BS",
+        "basis": "quarter",
+        "majorUnits": 124,
+        "lower": 52,
+        "upper": 72,
+        "groups": [
+          {
+            "any": [
+              "CSE 8B",
+              "CSE 11"
+            ]
+          },
+          "CSE 12",
+          {
+            "any": [
+              "CSE 15L",
+              "CSE 29"
+            ]
+          },
+          {
+            "any": [
+              "CSE 20",
+              "MATH 15A",
+              "MATH 31CH",
+              "MATH 109"
+            ]
+          },
+          {
+            "any": [
+              "CSE 21",
+              "MATH 154",
+              "MATH 184"
+            ]
+          },
+          "CSE 30"
+        ],
+        "math": [
+          "MATH 20A",
+          "MATH 20B",
+          {
+            "any": [
+              "MATH 20C",
+              "MATH 31BH"
+            ]
+          },
+          {
+            "any": [
+              "MATH 18",
+              "MATH 31AH"
+            ]
+          }
+        ],
+        "statistics": {
+          "any": [
+            "MATH 181A",
+            "MATH 183",
+            "ECE 109",
+            "ECON 120A",
+            "CSE 103"
+          ]
+        },
+        "other": "General science and an approved lower-division elective also apply.",
+        "scope": "Selected requirements only",
+        "concurrent": {
+          "CSE 20": {
+            "with": {
+              "any": [
+                "CSE 8B",
+                "CSE 11"
+              ]
+            },
+            "condition": "Department preauthorization required for concurrent enrollment."
+          }
+        }
+      }
+    },
+    "transfer": {
+      "source": "prep",
+      "key": "transfer",
+      "retrievedAt": "2026-12-23T20:26:44+00:00",
+      "value": {
+        "deadline": "Complete minimum major preparation by the end of spring before fall admission.",
+        "type": "transfer",
+        "origin": "miramar",
+        "destination": "ucsd",
+        "articulation": null,
+        "requirements": [
+          "MATH 18",
+          "MATH 20A",
+          "MATH 20B",
+          "MATH 20C",
+          "CSE 11",
+          "CSE 12",
+          "CSE 20",
+          {
+            "any": [
+              "PHYS 2A",
+              "PHYS 2B",
+              "PHYS 4A",
+              "PHYS 4B",
+              "CHEM 6A",
+              "CHEM 6AH",
+              "CHEM 6B",
+              "CHEM 6BH",
+              "BILD 1",
+              "BILD 2",
+              "BILD 3",
+              "BICD 100",
+              "BIMM 101",
+              "BIMM 121",
+              "COGS 107A",
+              "COGS 107B",
+              "COGS 115",
+              "ESYS 101",
+              "HDS 110",
+              "SIO 126",
+              "SIO 128"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Agreement year",
+          "Course equivalencies",
+          "Admission eligibility"
+        ]
+      }
+    },
+    "CSE 8A": {
+      "source": "courses",
+      "key": "CSE 8A",
+      "retrievedAt": "2026-12-23T20:26:44+00:00",
+      "value": {
+        "type": "course",
+        "institution": "ucsd",
+        "identifier": "CSE 8A",
+        "title": "Introduction to Programming and Computational Problem-Solving I",
+        "units": 4,
+        "basis": "quarter",
+        "prerequisite": null,
+        "corequisite": null,
+        "note": "No prior programming assumed. Restricted to undergraduates, with graduate access as space permits.",
+        "page": null
+      }
+    },
+    "CSE 11": {
+      "source": "courses",
+      "key": "CSE 11",
+      "retrievedAt": "2026-12-23T20:26:44+00:00",
+      "value": {
+        "type": "course",
+        "institution": "ucsd",
+        "identifier": "CSE 11",
+        "title": "Introduction to Programming and Computational Problem-Solving: Accelerated Pace",
+        "units": 4,
+        "basis": "quarter",
+        "prerequisite": null,
+        "corequisite": null,
+        "note": "Accelerated introductory route. Restricted to undergraduates, with graduate access as space permits.",
+        "page": null
+      }
+    },
+    "CSE 12": {
+      "source": "courses",
+      "key": "CSE 12",
+      "retrievedAt": "2026-12-23T20:26:44+00:00",
+      "value": {
+        "type": "course",
+        "institution": "ucsd",
+        "identifier": "CSE 12",
+        "title": "Basic Data Structures and Object-Oriented Design",
+        "units": 4,
+        "basis": "quarter",
+        "prerequisite": {
+          "any": [
+            "CSE 8B",
+            "CSE 11"
+          ]
+        },
+        "corequisite": null,
+        "note": " Restricted to undergraduates, with graduate access as space permits.",
+        "page": null
+      }
+    },
+    "CSE 15L": {
+      "source": "courses",
+      "key": "CSE 15L",
+      "retrievedAt": "2026-12-23T20:26:44+00:00",
+      "value": {
+        "type": "course",
+        "institution": "ucsd",
+        "identifier": "CSE 15L",
+        "title": "Software Tools and Techniques Laboratory",
+        "units": 2,
+        "basis": "quarter",
+        "prerequisite": {
+          "any": [
+            "CSE 8B",
+            "CSE 11",
+            "CSE 12",
+            "DSC 30"
+          ]
+        },
+        "corequisite": null,
+        "note": " Restricted to undergraduates, with graduate access as space permits.",
+        "page": null
+      }
+    },
+    "CSE 20": {
+      "source": "courses",
+      "key": "CSE 20",
+      "retrievedAt": "2026-12-23T20:26:44+00:00",
+      "value": {
+        "type": "course",
+        "institution": "ucsd",
+        "identifier": "CSE 20",
+        "title": "Discrete Mathematics",
+        "units": 4,
+        "basis": "quarter",
+        "prerequisite": {
+          "any": [
+            "CSE 11",
+            "CSE 6R",
+            "CSE 8A",
+            "CSE 8B",
+            "ECE 15"
+          ]
+        },
+        "corequisite": null,
+        "note": "C− or better. No credit after MATH 109 or duplicate credit with MATH 15A. Restricted to undergraduates, with graduate access as space permits.",
+        "page": null
+      }
+    },
+    "CSE 21": {
+      "source": "courses",
+      "key": "CSE 21",
+      "retrievedAt": "2026-12-23T20:26:44+00:00",
+      "value": {
+        "type": "course",
+        "institution": "ucsd",
+        "identifier": "CSE 21",
+        "title": "Mathematics for Algorithms and Systems",
+        "units": 4,
+        "basis": "quarter",
+        "prerequisite": {
+          "any": [
+            "CSE 20",
+            "MATH 15A",
+            "MATH 31CH"
+          ]
+        },
+        "corequisite": null,
+        "note": "Prior or concurrent MATH 154, 184 or 188 prevents credit. Restricted to undergraduates, with graduate access as space permits.",
+        "page": null
+      }
+    },
+    "CSE 29": {
+      "source": "courses",
+      "key": "CSE 29",
+      "retrievedAt": "2026-12-23T20:26:44+00:00",
+      "value": {
+        "type": "course",
+        "institution": "ucsd",
+        "identifier": "CSE 29",
+        "title": "Systems Programming and Software Tools",
+        "units": 4,
+        "basis": "quarter",
+        "prerequisite": {
+          "any": [
+            "CSE 11",
+            "CSE 8B",
+            "ECE 15"
+          ]
+        },
+        "corequisite": null,
+        "note": "Only two units after CSE 15L.",
+        "page": null
+      }
+    },
+    "CSE 30": {
+      "source": "courses",
+      "key": "CSE 30",
+      "retrievedAt": "2026-12-23T20:26:44+00:00",
+      "value": {
+        "type": "course",
+        "institution": "ucsd",
+        "identifier": "CSE 30",
+        "title": "Computer Organization",
+        "units": 4,
+        "basis": "quarter",
+        "prerequisite": {
+          "any": [
+            "CSE 15L",
+            "CSE 29",
+            "ECE 15"
+          ]
+        },
+        "corequisite": null,
+        "note": " Restricted to undergraduates, with graduate access as space permits.",
+        "page": null
+      }
+    }
+  }
+}

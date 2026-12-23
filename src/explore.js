@@ -1,3 +1,4 @@
+import {investigatePublic} from './sandiego/investigate.js'
 import {application} from './application.js'
 import {subjects,orient} from './subjects.js'
 import {deviceFact} from './device.js'
@@ -99,6 +100,9 @@ async function answer(question,previous={},options={}){
  const q=clean(question)
  const fact=deviceFact(q,previous)
  if(fact)return fact
+ const reviewed=await investigatePublic(question,previous,options)
+ if(reviewed)return reviewed
+ if(previous.publicPlan&&/\b(?:fictional|synthetic|sample|(?:ds|vd)\s*\d{3})\b/i.test(question))previous={}
  const intent=options.intent||{}
  const guidance=orient(intent,previous,revision,pack.sha256)
  if(guidance)return guidance
@@ -142,6 +146,10 @@ function describe(result,question){
  return {...base,interests:d?.labels||[],constraints:[...(d?.prospect?['Exploring before enrollment']:[]),...(plan&&base.key.startsWith('plan/')?[plan.cap+' credits per term']:[])],unresolved:result.workspace.unresolved||[]}
 }
 function focusOf(result,question){
+ if(result.decision==='official'){
+   const p=result.context.publicPlan
+   return {key:'public/cs',summary:'exploring computer science at '+(p.path==='route'?'Miramar and UCSD':p.path==='ucsd'?'UCSD':'Miramar')+(p.cap?' at up to '+p.cap+' courses per semester':'')}
+ }
  if(result.decision==='institution'||result.workspace.trace.dialogue)return null
  if(result.decision==='pathway')return result.context.discovery?.labels?.length?{key:'explore/'+result.context.discovery.labels.join(),summary:'exploring '+result.context.discovery.labels.join(' and ')}:{key:'planning',summary:'choosing a field to explore'}
  if(['time','date'].includes(result.decision))return null

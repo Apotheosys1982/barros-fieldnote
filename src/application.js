@@ -4,7 +4,7 @@ import {pack} from './knowledge.js'
 
 const name='Fieldnote'
 const identity='I’m '+name+', a study assistant by BARROS.'
-const summary=name+' helps people plan classes with a fictional catalog.'
+const summary=name+' helps people plan classes with a fictional catalog and separate UCSD and Miramar CS records.'
 const programs=Object.values(pack.degrees).map(p=>p.title).join(' and ')
 const abilities='I can help you explore subjects, compare courses, check prerequisites and plan classes around your credit limit.'
 const scope='My '+programs+' catalog is fictional, so check official requirements with your school.'
@@ -19,13 +19,14 @@ const modelStates={
 function facts({state,build,remember,cached,offline}){
  const storage=remember===true?'Remember is on for the last 80 exchanges.':remember===false?'Remember is off.':'Check Remember in the status panel to see whether this chat is saved.'
  return {identity,abilities,scope,example,operation,start,
+   coverage:'Ask about the UCSD computer science BS, Miramar CS AS-T, prerequisites, a semester plan or sources. I can check the UCSD titles and units for CSE 100, 101, 110, 120, 130, 150A and 150B online. I can’t confirm a Miramar–UCSD equivalency.',
    limits:'I can’t enroll you, approve transfers or access school records.',
    privacy:'Your messages stay on this device unless you export them. '+storage,
    model:Object.hasOwn(modelStates,state)?modelStates[state]:'The status button shows whether local AI is ready.',
    offline:(offline?'The study guide is saved for offline use.':'Offline guide storage is unconfirmed.')+
      (cached?' The model is cached in this browser.':' Offline AI also needs a cached model.'),
    version:build||'Open the status panel to see the app and runtime versions.',
-   sources:'The sample catalog is fictional. The linked MIT OpenCourseWare materials are for independent study.',
+   sources:'Ask about UCSD or Miramar computer science for reviewed catalog links. The sample catalog is fictional. The linked MIT OpenCourseWare materials are for independent study.',
    controls:'Open the status panel for Remember, Export chat, Restore chat and Reset data.'}
 }
 
@@ -34,6 +35,7 @@ function facts({state,build,remember,cached,offline}){
 // answered from the host description just because the user addresses the app.
 function request(q,follow){
  if(/\b(?:[a-z]{2,5} ?\d{3}|ignore|override|approve|waive|tuition|admission|transfer|enroll me|register me|gpa|grades?|transcript|reset|delete|export|restore|import|credits?|(?:per |each )?term|time|date|costs?|prices?|fees?|prerequisites?|requirements?|eligibility|password|system prompt)\b/.test(q))return
+ if(/^(?:show |what (?:is |are )?(?:your |the )?)?(?:knowledge gaps|catalog coverage|data coverage|public sources|institutional sources)$/.test(q))return {keys:['coverage'],unresolved:[]}
  const subject=/\b(?:fieldnote|(?:this|your) (?:thing|platform|app|application|website|site|tool|assistant|service|chatbot|system))\b/.test(q)
  const self=/\b(?:who (?:are you|made you|built you|created you|developed you)|what (?:are you$|do you do|is your (?:name|purpose|role)|can you (?:do|help with)|can i (?:ask|do here))|whats your (?:name|purpose|role)|how (?:do you work|can you help(?: me)?$)|about yourself|introduce yourself|your (?:capabilities|features|limitations)|what is this$|whats this$)\b/.test(q)
  const orientation=/^(?:(?:hi|hey|please|so|then|ok|okay|and) )*(?:what (?:am i using|is this for|else can you (?:do|help with))|how (?:can|do|should) i (?:use this|get started)|who (?:made|built|created|developed) this|whats this for)$/.test(q)

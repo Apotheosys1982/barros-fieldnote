@@ -1,3 +1,6 @@
+import {manifest} from './sandiego/provider.js'
+import {resetPublic} from './sandiego/investigate.js'
+import {clearCoverage} from './sandiego/state.js'
 import {readings} from './resources.js'
 import {revision} from './runtime/methods.js'
 import './landscape.js'
@@ -183,7 +186,26 @@ function display(span,r){
   el.dataset.inference=r.inference||'none'
   el.dataset.decision=r.decision||''
   span.textContent=visibleText(r)
-  if(r.decision==='resources'){
+  if(r.decision==='official'){
+    for(const s of manifest.sources.filter(s=>r.sources.includes(s.id))){
+      const link=document.createElement('a')
+      link.className='source'
+      link.href=s.url
+      link.textContent=[s.title,s.catalog||'Undated', 'Retrieved '+r.workspace.dates[s.id].slice(0,10)].join(' · ')
+      link.target='_blank'
+      link.rel='noopener noreferrer'
+      el.append(link)
+    }
+    if(r.sources.includes('prep')){
+      const link=document.createElement('a')
+      link.className='source'
+      link.href='https://assist.org/'
+      link.textContent='Check ASSIST · agreement unverified'
+      link.target='_blank'
+      link.rel='noopener noreferrer'
+      el.append(link)
+    }
+  }else if(r.decision==='resources'){
     for(const record of readings.filter(x=>r.sources.includes(x.id))){
       const link=document.createElement('a')
       link.className='source'
@@ -305,11 +327,11 @@ async function replay(value,local){
   let prior={}
   for(const [i,question] of qs.entries()){
     const saved=value.turns[i]
-    const base=await investigate(question,prior)
+    const base=await investigate(question,prior,{offline:true,replay:true})
     if(base.action)continue
     // Imports can only supply questions. Resume an on-device workspace
     // only under the same engine schema and catalog.
-    const compatible=local&&saved.workspace?.version===1&&saved.workspace.catalog===pack.sha256&&saved.workspace.revision===revision
+    const compatible=local&&!base.context?.publicPlan&&!saved.context?.publicPlan&&saved.workspace?.version===1&&saved.workspace.catalog===pack.sha256&&saved.workspace.revision===revision
     const r=compatible?saved:base
     prior=r.context
     restored.push({question,...r})
@@ -339,7 +361,7 @@ $('#file').onchange=async e=>{
 $('#erase').onclick=async()=>{
   if(!confirm('Clear this chat, saved data and downloaded model and pause automatic startup on this device?'))return
   stop('Reset');clearChat();remember.checked=false;save(false);reset()
-  try{await storage('clear');if(window.caches)await removeModels();notice.textContent='Local data cleared.'}
+  try{await storage('clear');clearCoverage();resetPublic();if(window.caches){for(const key of await caches.keys())if(key.startsWith('fn-public-sdcs-'))await caches.delete(key);await removeModels()};notice.textContent='Local data cleared.'}
   catch{notice.textContent='Clear site data in browser settings to complete the reset.'}
 }
 reset()

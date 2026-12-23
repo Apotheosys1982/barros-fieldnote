@@ -16,9 +16,9 @@ const school=/\b(?:at (?:my|the|[a-z]+) (?:school|college|university)|at [a-z]{2
 const extract=(q,concepts)=>[...new Set(concepts.filter(([,words])=>words.some(w=>includes(q,w))).map(([label])=>label))]
 export function subjects(concepts){
  return {
-   capture:c=>Object.fromEntries(['planning','discovery'].filter(k=>c[k]).map(k=>[k,structuredClone(c[k])])),
+   capture:c=>Object.fromEntries(['planning','discovery','publicPlan'].filter(k=>c[k]).map(k=>[k,structuredClone(c[k])])),
    restore(c,p){
-     const {planning,discovery,...rest}=c
+     const {planning,discovery,publicPlan,...rest}=c
      return {...rest,...p,discovery:{...p.discovery,prospect:discovery?.prospect??p.discovery?.prospect}}
    },
    interpret({normalized:q,reference,resume,correction},c,focus,keys){
