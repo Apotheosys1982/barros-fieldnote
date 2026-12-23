@@ -32,3 +32,8 @@
   for="/open-phone-worker.js"
   [headers.values]
     Content-Security-Policy="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self' blob:"
+
+[[headers]]
+  for="/app.webmanifest"
+  [headers.values]
+    Content-Type="application/manifest+json; charset=utf-8"
