@@ -12,6 +12,8 @@ A browser-based study assistant that helps you explore subjects, check prerequis
 
 ## What’s new in Fieldnote 0.2.1-rc.14
 
+- **Share or save Fieldnote.** Shared links include a branded preview. Use Add to Home Screen for a green book icon that opens the study guide. This site update keeps the same application and runtime versions.
+
 - **Ask about the app.** Ask what Fieldnote does or whether your chat is saved. Fieldnote checks its capabilities and current settings before deciding whether it needs the model.
 - **Ask for another explanation.** A request for an analogy can send the recent conversation and relevant facts to the local model. The coordinator checks the draft before displaying it.
 - **Return to your plan.** Leave a course plan to ask a different question, then change the credit limit. Fieldnote keeps the original objective.

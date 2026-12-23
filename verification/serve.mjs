@@ -8,7 +8,7 @@ export async function serve(){
    if(!/^\/(wasm\/)?[\w.-]+$/.test(path)){res.writeHead(404).end();return}
    try{
      const body=readFileSync('dist'+path)
-     const type={'.css':'text/css','.js':'text/javascript','.wasm':'application/wasm','.html':'text/html','.svg':'image/svg+xml','.woff2':'font/woff2'}[extname(path)]||'text/plain'
+     const type={'.png':'image/png','.webmanifest':'application/manifest+json','.ico':'image/x-icon','.css':'text/css','.js':'text/javascript','.wasm':'application/wasm','.html':'text/html','.svg':'image/svg+xml','.woff2':'font/woff2'}[extname(path)]||'text/plain'
      res.writeHead(200,{'Content-Type':type,'Content-Security-Policy':policies[path.endsWith('phone-worker.js')?2:Number(path.endsWith('worker.js'))],'Referrer-Policy':'no-referrer','Cache-Control':'no-cache'}).end(body)
    }catch{res.writeHead(404).end()}
  })
