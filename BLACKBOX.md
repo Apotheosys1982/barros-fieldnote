@@ -1,6 +1,6 @@
-# Fieldnote 0.2.1-rc.15 · FN-KNOWLEDGE-003 candidate
+# Fieldnote 0.2.1-rc.15 · FN-KNOWLEDGE-003 public prerelease
 
-Operator acceptance pending. Production remained at 9423e09 with runtime dd06953. The candidate code at e441817 uses the rc.8 runtime package from 5861d30. See [scope](docs/Knowledge.md), [implementation ledger](LEDGER.md) and [recovery](docs/Restore.md). Evidence was collected on macOS with Node 22.22.3, Chrome 159 and Playwright WebKit with an iPhone 15 profile. No physical iPhone or Safari acceptance.
+GitHub publication authorized. Hosted acceptance remains pending. The licensed release archive replaces the candidate package metadata and documentation without changing the browser application logic. Production remained at 9423e09 with runtime dd06953. The candidate code at e441817 uses the rc.8 runtime package from 5861d30. See [scope](docs/Knowledge.md), [implementation ledger](LEDGER.md) and [recovery](docs/Restore.md). Evidence was collected on macOS with Node 22.22.3, Chrome 159 and Playwright WebKit with an iPhone 15 profile. No physical iPhone or Safari acceptance.
 
 ## Results and reproduction
 

@@ -1,55 +1,27 @@
-# Candidate 0.2.1-rc.15
+# Recover Fieldnote 0.2.1-rc.15
 
-Verify SHA256SUMS from the delivery directory. Use Node 22.12 or newer. Clone Fieldnote.bundle or extract Fieldnote-source.zip. The previous public release follows this section.
+The [GitHub prerelease](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.15) includes a Git bundle with public history and a separate source ZIP. The locked dependency is in vendor. Read the [CognitionForge terms](../vendor/CognitionForge-LICENSE.txt) before installation or use. The steps below are for authorized users.
 
-```sh
-git clone Fieldnote.bundle barros-fieldnote
-cd barros-fieldnote
-git checkout --detach v0.2.1-rc.15
-npm ci
-npm run build
-npm run knowledge
-npm run knowledge:ui
-npm start
-```
+## Restore from a bundle
 
-The browser checks use Playwright WebKit and installed Chrome. Install engines in a test environment if needed. CHECK_LIVE=1 npm run knowledge contacts UCSD. The UI suite requires a live course lookup. LOCAL_QWEN=1 FIELD_PORT=0 node verification/catalog-ui.mjs exercises real mobile inference in a disposable test origin and removes its downloaded test model. The full comparative suite is npm test and needs additional local storage, WebGPU and a model download. Use npm ci --offline only with a primed npm cache.
-
-Open the printed URL with open.html. A ZIP build displays archive in place of Git HEAD. The local server implements the same bounded function as the review candidate. No production change is authorized. To restore the last public version, use the v0.2.1-rc.14-site.1 tag or the previous published Netlify deployment.
-
-# Recover Fieldnote 0.2.1-rc.14
-
-[Download the release](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.14) into an empty directory. For the complete checksum check download all named release attachments, including SHA256SUMS. GitHub’s automatically generated source archives are separate.
+Download the named release files to the same folder. Use Node.js 22.12 or newer and npm.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
 git clone Fieldnote.bundle barros-fieldnote
 cd barros-fieldnote
 git bundle verify ../Fieldnote.bundle
-git switch --detach v0.2.1-rc.14
-```
-
-Alternatively, clone `https://github.com/Apotheosys1982/barros-fieldnote.git` and check out the same tag. The attached ZIP also works without Git. Use Node.js 22.12 or newer. These public checkpoints begin with a reviewed source export. Earlier engineering hashes in historical reports identify original trials outside the public history.
-
-## Build and verify
-
-```sh
+git switch --detach v0.2.1-rc.15
 npm ci
 npm run build
-node verification/product.mjs
-node verification/procedures.mjs
-node verification/dialogue.mjs
+npm run knowledge
 npm start
 ```
 
-The public build records its own checkout in version.json. The hosted build records the original engineering revision. Compare the application version, runtime version, packageSHA256 and appSHA256 with [the hosted manifest](https://barros-fieldnote.netlify.app/version.json) and [the release baseline](deployed.json). A ZIP build without Git records archive as the revision. Never put credentials in dist.
+The ZIP works from the installation step onward. A ZIP build displays archive instead of a Git revision. Use npm ci --offline only if the package cache has been populated. The printed local URL supports open.html and the restricted UCSD function. Serve the complete project for live lookup support.
 
-## Browser checks
+## Verification
 
-For the browser checks install Chrome and run `npx playwright-core install webkit`. Use `FIELD_PORT=0` to select a free local port. After building, run `node verification/consumer.mjs`, `node verification/host-ui.mjs` and `node verification/thinking.mjs`. The latter uses a delayed worker for repeatable pixel sampling. Run `MODEL_OFF=1 node verification/threads.mjs` to test the guide without a model.
+Run CHECK_LIVE=1 npm run knowledge to include all seven permitted UCSD heading checks. Use Chrome and Playwright WebKit for npm run knowledge:ui. Install the test browser with npx playwright-core install webkit if needed. The live checks need internet access. Use disposable profiles with adequate storage. LOCAL_QWEN=1 FIELD_PORT=0 node verification/catalog-ui.mjs downloads and exercises the mobile model. The full npm test comparison also requires WebGPU and the desktop model. See [the receipt](../BLACKBOX.md) for the distinction between fresh trials and replays.
 
-A full `npm test` includes a model download and temporary browser profiles. Run `node verification/live-product.mjs` for the separate mobile model test. Review the [download requirements](Start.md) first. WebKit with a phone profile does not certify a physical iPhone.
-
-## Static hosting
-
-The included netlify.toml builds with npm run build and publishes only dist. Preserve the worker headers and asset integrity checks. The status panel displays the app and runtime versions. Keep model data, exports and test logs outside hosting.
+Compare dist/version.json with the [live manifest](https://barros-fieldnote.netlify.app/version.json) and the [deployment snapshot at publication](deployed.json). At release the demo remained on v0.2.1-rc.14-site.1. That tag and its earlier downloads remain available for rollback. Publication of this source does not deploy the application.

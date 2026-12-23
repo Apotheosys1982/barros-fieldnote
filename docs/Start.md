@@ -1,5 +1,7 @@
 # Local start
 
+For authorized users. Review the [bundled runtime terms](../vendor/CognitionForge-LICENSE.txt). To inspect the new pathways and sources, see [San Diego computer science](Knowledge.md).
+
 Use Node 22.12 or newer. Run `npm ci`, `npm run build` and `npm start`. Open the loopback address printed by the server. A sibling repository and an inference service are unnecessary. The locked vendor tarball is the entire runtime dependency. Install dependencies online before disconnecting.
 
 Try “I earned 51 credits in Data Science. How many remain? Plan DS310 at 7 credits per term.” Then try “What if four credits per term?” and “I completed DS220.” Check the source labels and schedule. Ask “Plan DS290 at 8 credits per term” in a new conversation to see a source conflict.

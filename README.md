@@ -1,6 +1,12 @@
 # Fieldnote by BARROS
 
-A browser-based study assistant that helps you explore subjects, check prerequisites and plan a course sequence. Try it before choosing a school or a degree.
+Explore a computer science pathway, check what a course requires and build a semester plan. Fieldnote works in your browser with a built-in guide and optional on-device AI.
+
+**Latest prerelease · [0.2.1-rc.15](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.15)** · [CognitionForge 0.1.0-rc.8](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.8) · [Changelog](CHANGELOG.md)
+
+[Open Fieldnote on Netlify](https://barros-fieldnote.netlify.app/open.html) · [Check the live version](https://barros-fieldnote.netlify.app/version.json)
+
+At publication the hosted demo runs **0.2.1-rc.14** with CognitionForge **0.1.0-rc.7**. The San Diego catalog features below are in the GitHub prerelease.
 
 <p align="center">
   <a href="docs/Start.md"><img src="docs/badges/start.svg" alt="Start Fieldnote locally"></a>
@@ -8,63 +14,52 @@ A browser-based study assistant that helps you explore subjects, check prerequis
   <a href="docs/Restore.md"><img src="docs/badges/restore.svg" alt="Restore and verify the application"></a>
 </p>
 
-[Live Fieldnote](https://barros-fieldnote.netlify.app/open.html) · [Live version](https://barros-fieldnote.netlify.app/version.json) · [CognitionForge 0.1.0-rc.7](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.7)
-
 ## What’s new in Fieldnote 0.2.1-rc.15
 
-- **Explore two real CS pathways.** Ask about UC San Diego, then ask about starting at San Diego Miramar College. Compare catalog requirements, check course groups and try a limited semester plan.
-- **Inspect the evidence.** Each record links to its institution. Fieldnote distinguishes the Miramar AS-T from UCSD transfer preparation and flags the missing articulation agreement.
-- **Keep working offline.** The reviewed edition travels with Fieldnote. Seven additional UCSD course headings can be checked online and reused locally. See [coverage and limitations](docs/Knowledge.md).
-- **Review candidate only.** Live links still point to the earlier public build. The candidate uses CognitionForge 0.1.0-rc.8.
+- **Compare two CS pathways.** Explore UC San Diego and San Diego Miramar College using 22 reviewed records. The guide keeps semester and quarter units separate and flags the missing transfer agreement.
+- **Try a two-course limit.** See one possible sequence for the Miramar CS major. Prior coursework stays hypothetical until you supply specific course and grade information.
+- **Check the source.** Follow dated citations, look up seven additional UCSD course titles and unit counts online, and revisit cached results offline.
+- **Recognize uncertainty.** The guide explains when evidence is missing, stale or disputed. Restoring a conversation rebuilds evidence locally without sending questions to the retrieval service.
 
-## What’s new in Fieldnote 0.2.1-rc.14
+## Try a conversation
 
-- **Share or save Fieldnote.** Shared links include a branded preview. Use Add to Home Screen for a green book icon that opens the study guide. This site update keeps the same application and runtime versions.
+Start with “I’m thinking about computer science at UCSD.” Then ask the following in the same chat.
 
-- **Ask about the app.** Ask what Fieldnote does or whether your chat is saved. Fieldnote checks its capabilities and current settings before deciding whether it needs the model.
-- **Ask for another explanation.** A request for an analogy can send the recent conversation and relevant facts to the local model. The coordinator checks the draft before displaying it.
-- **Return to your plan.** Leave a course plan to ask a different question, then change the credit limit. Fieldnote keeps the original objective.
-- **See when a reply is pending.** Three dots light up in sequence beside **Thinking**. Reduced motion slows the sequence. Every reply, including restored messages, uses the Fieldnote name.
+1. “What if I start at Miramar College?”
+2. “What classes would I need?”
+3. “Can I take two courses per semester?”
+4. “Where did you get that information?”
 
-## Try it
+The example covers major coursework only. It assumes placement and passing grades. It excludes general education and live seat availability. Miramar’s AS-T is a CSU pathway. No Miramar-to-UCSD course equivalency has been verified. Check the relevant year on [ASSIST](https://assist.org/).
 
-[Open Fieldnote](https://barros-fieldnote.netlify.app/open.html) and acknowledge the welcome screen. Try these messages in the same chat.
+[UCSD catalog](https://catalog.ucsd.edu/curric/CSE-ug.html) · [UCSD transfer preparation](https://admissions.ucsd.edu/transfer/transfer-major-preparation.html) · [Miramar catalog](https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/Miramar2026_2027.pdf) · [Coverage and evidence](docs/Knowledge.md)
 
-1. “Plan DS310 at seven credits per term.”
-2. “What does this app do?”
-3. “Explain that with an analogy.”
-4. “What if four credits per term?”
+The separate Data Science and Visual Design examples remain fictional. For a sample calculation, try “Plan DS310 at seven credits per term” and then “What if four credits per term?”
 
-The sample schedule changes from four terms to five. You can also explore interests before enrolling. The Data Science and Visual Design catalog is fictional. Links to MIT OpenCourseWare point to independent study materials. Only an institution can confirm requirements or transfer credit.
+## Run and verify
 
-## Run locally
+[Setup](docs/Start.md) · [Runtime integration](docs/Dependency.md) · [Recovery instructions](docs/Restore.md) · [Agent instructions](AGENTS.md)
 
-Use Node.js 22.12 or newer and npm. The exact CognitionForge archive is already in `vendor/`.
+Fieldnote includes the proprietary CognitionForge runtime. Public inspection does not grant a license to use that runtime. Read the [runtime terms](vendor/CognitionForge-LICENSE.txt) and [notices](NOTICE.md) before installing. Authorized users can start with Node.js 22.12 or newer and npm.
 
 ```sh
-git clone Fieldnote.bundle barros-fieldnote
+git clone --branch v0.2.1-rc.15 https://github.com/Apotheosys1982/barros-fieldnote.git
 cd barros-fieldnote
 npm ci
 npm run build
 npm start
 ```
 
-Open the printed loopback URL. [Setup and browser support](docs/Start.md) · [Runtime integration](docs/Dependency.md) · [Catalog provenance](knowledge/provenance.json)
+Open the printed local URL. The server includes the restricted UCSD lookup. A static-only upload cannot provide that function.
 
-## Device and privacy
+## Privacy and device support
 
-The built-in guide works without a model. Supported browsers start downloading local AI automatically unless previously disabled. Allow about 753 MB for the Apple mobile profile or 986 MB for the desktop profile, plus working memory. Cancel setup on the welcome screen or turn it off in the status panel. The browser may evict cached assets.
+Messages stay on the device unless exported. Remember is optional. The gateway receives only a public course code and ordinary HTTP metadata. Reset clears saved conversations, the local gap registry, cached public lookups and downloaded models.
 
-Messages stay on the device unless exported. Remember is optional. Model and application hosts receive asset requests. Public lookups send only a course code and normal HTTP metadata. Predefined knowledge gaps stay local and Reset clears them. Avoid entering real student records.
+Supported browsers automatically begin local AI setup. Allow about 986 MB for the desktop model or 753 MB for the mobile model, plus working memory. Cancel setup to use the built-in guide alone. Browser storage can be evicted. Avoid entering private student records.
 
-## Previous public release and recovery
+## Results and downloads
 
-[Release notes and downloads](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.14) · [Public Git bundle](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.14/Fieldnote.bundle) · [Source ZIP](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.14/Fieldnote-v0.2.1-rc.14.zip) · [SHA-256 checksums](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.14/SHA256SUMS)
+The six-turn planning conversation passed in Chrome and a WebKit phone profile. All 315 scheduler checks passed. The first held-out review scored 7/10, the corrected rerun 10/10 and a separate set 11/11. Physical iPhone acceptance and hosted gateway qualification remain open.
 
-Use the [recovery guide](docs/Restore.md) to restore this release in an empty directory. The bundle contains the public branches and tags. Model weights, personal chats, credentials and private development history are excluded.
-
-## Verification
-
-A controlled WebKit phone profile passed 23 conversation turns with inference disabled and 27 turns with the cached mobile model ready. Eleven worker requests occurred in the latter run. Chrome and WebKit passed the three-dot display and changed-settings checks. Physical iPhone acceptance remains open.
-
-[Verification record](BLACKBOX.md) · [Changelog](CHANGELOG.md) · [Agent instructions](AGENTS.md) · [Rights and third-party notices](NOTICE.md)
+[Verification record](BLACKBOX.md) · [Engineering ledger](LEDGER.md) · [Source ZIP](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.15/Fieldnote-v0.2.1-rc.15.zip) · [Git bundle](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.15/Fieldnote.bundle) · [SHA-256 checksums](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.15/SHA256SUMS)

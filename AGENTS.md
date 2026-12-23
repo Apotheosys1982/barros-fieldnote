@@ -1,6 +1,6 @@
 # Fieldnote contributor instructions
 
-Start with README.md, docs/Restore.md, BLACKBOX.md and CHANGELOG.md. Keep the three local ShieldCN badges and sources. For each release refresh the README highlights, changelog and GitHub release notes together. Preserve the versioned runtime boundary, protect user data and keep inference optional. Use disposable profiles for browser tests. Publish only when authorized.
+Respect the proprietary runtime terms in vendor/CognitionForge-LICENSE.txt. Start with README.md, docs/Restore.md, BLACKBOX.md and CHANGELOG.md. Keep the three local ShieldCN badges and sources. For each release refresh the README highlights, changelog and GitHub release notes together. Preserve the versioned runtime boundary, protect user data and keep inference optional. Use disposable profiles for browser tests. Publish only when authorized.
 
 Read README.md, docs/Dependency.md and docs/Restore.md. Use the locked archive. Keep the UI, privacy controls and acceptance history independent of CognitionForge. Run the consumer and discovery checks for discovery, sources, gaps and denial. Keep private evidence outside exports. Full browser tests download model assets. Preserve ShieldCN artwork and verify the candidate tree. Release requires operator approval.
 

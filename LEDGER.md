@@ -22,4 +22,4 @@ Codex verified the public parent 9423e09 and runtime dd06953 and retained both h
 | Concurrent shell installation stalled under storage pressure | Reproduced the failed Cache.addAll request in Chrome. Changed to serial insertion with cleanup on failure and bounded the test wait. Offline installation and replay succeeded. |
 | An initial two-class example left an avoidable fifth term | Prioritized classes that unlock other requirements. The illustrated branch now fits four terms excluding GE. |
 
-Automated receipts are distinct from institutional review, physical iPhone testing and release approval. No human acceptance is recorded.
+Automated receipts are distinct from institutional review, physical iPhone testing and release approval. The operator authorized GitHub publication and restricted CognitionForge use. The Netlify deployment remains a separate decision.
