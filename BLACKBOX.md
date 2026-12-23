@@ -1,3 +1,26 @@
+# Fieldnote 0.2.1-rc.15 · FN-KNOWLEDGE-003 candidate
+
+Operator acceptance pending. Production remained at 9423e09 with runtime dd06953. The candidate code at e441817 uses the rc.8 runtime package from 5861d30. See [scope](docs/Knowledge.md), [implementation ledger](LEDGER.md) and [recovery](docs/Restore.md). Evidence was collected on macOS with Node 22.22.3, Chrome 159 and Playwright WebKit with an iPhone 15 profile. No physical iPhone or Safari acceptance.
+
+## Results and reproduction
+
+| Check | Evidence |
+| --- | --- |
+| Real public sources | Five fresh HTTP downloads matched the recorded hashes. The reviewed edition includes 22 local records and seven separately pinned online headings. All seven matched on live retrieval via the local gateway handler. |
+| Provider contract | CognitionForge increased from 28 to 32 passing tests, including freight, cache expiry, missing and conflicting evidence and gap resolution. All 84 prior comparison decisions were replayed. Independent inventory passed 500 checks, workshop 135 positive and 10 negative. |
+| Academic domain | CHECK_LIVE=1 npm run knowledge passed all six groups. Includes AND/OR, grade handling, cap checks from 1 to 8, input limits, prompt injection, duplicate source records, expired data and invalid model proposals. |
+| Held-out prompts | The first 10 scored 8 mechanically and 7 after manual review. Corrections and a stronger alternative-group assertion passed 10/10 on rerun. A second set of 11 turns in six conversations passed on first execution. Developer-authored, not independent human validation. |
+| Operator conversation | All six turns passed in Chrome and WebKit with model disabled. Zero model calls, 24 local reads and zero gateway requests per conversation. Median submit-to-render was 48 ms and 78.5 ms respectively under reduced motion. The conditional example uses four two-course semesters for one AS-T major branch only. No credit given for unspecified prior work. No unsupported transfer equivalence observed. |
+| Availability and integrity | npm run knowledge:ui verified retrieval, no offline HTTP on tested turns, offline cache reuse before and after reload, uncached refusal, injected disagreement, 92-day expiry, no forged content or fetch on import, local persistence and Reset. Two cache hits per disabled browser for one live lookup. |
+| Established checks | Both parent and candidate passed the seven deterministic baseline suites. All 315 scheduler combinations passed, including 35 correctly blocked. Consumer, host identity, animated status, welcome, restoration and 23 fixed model-disabled dialogue turns passed. |
+| Prior synthetic comparison | A pre-final integration build ran 291 fresh Chrome turns. Standalone Qwen3, guide, hybrid each ran 97. Calls were 97, 0 and 41. Median elapsed times were 4606, 10 and 12 ms. All original regression assertions including six procedures passed. This measures execution and invariants, not 291 correct academic answers. |
+| Browser performance | Chrome Qwen3 1.7B, 986150347 model bytes. Cold setup 36565 ms, cached 3612 ms. Browser cache usage about 1056 MB for the test origin including shell. The offline probe returned 23 tokens with first output at 1031 ms and decode at 27.1 tokens/s. A separate intentional offline negative control failed as expected. |
+| Match to final investigator | The conditional schedule ordering, CS deadline, concurrency note, matching refinements and runtime documentation changed after the comparison build. All 194 guide and hybrid outputs replayed identically with recorded worker responses on the final investigator. The replay checks text, route, decision and invocation count. This is not a second 291-turn inference run. |
+
+The final source archive build passed the operator conversation with Qwen2.5 1.5B ready in WebKit emulation. The six turns made zero model calls and took a median 60.5 ms. The 752880160-byte model initialized cold in 24318 ms. An ambiguous question about approaching the major elicited a validated requirements proposal, one offline worker call, five output tokens, 7279 ms to first output and 7694 ms total. Earlier warm setup took 5444 ms. There was no observed HTTP during these offline turns.
+
+The representative academic tests are narrow. The reviewed sources do not establish individual credit, enrollment or transfer. Disagreement tests used altered fixtures. The simulated WebKit profile cannot establish physical iPhone performance. The local gateway used public upstream documents. A hosted function has not been published or qualified. Remote source changes require human review. No conversational analytics or personal test record was exported.
+
 # Fieldnote 0.2.1-rc.14 · Application knowledge
 
 A controlled WebKit phone profile passed 23 conversation turns with inference disabled and 27 turns with the cached mobile model ready. Eleven worker requests occurred in the latter run. Chrome and WebKit passed the three-dot display and changed-settings checks. Physical iPhone acceptance remains open.

@@ -1,5 +1,12 @@
 # Fieldnote changelog
 
+## What’s new in Fieldnote 0.2.1-rc.15
+
+- **Explore two real CS pathways.** Ask about UC San Diego, then ask about starting at San Diego Miramar College. Compare catalog requirements, check course groups and try a limited semester plan.
+- **Inspect the evidence.** Each record links to its institution. Fieldnote distinguishes the Miramar AS-T from UCSD transfer preparation and flags the missing articulation agreement.
+- **Keep working offline.** The reviewed edition travels with Fieldnote. Seven additional UCSD course headings can be checked online and reused locally. See [coverage and limitations](docs/Knowledge.md).
+- **Review candidate only.** Live links still point to the earlier public build. The candidate uses CognitionForge 0.1.0-rc.8.
+
 ## What’s new in Fieldnote 0.2.1-rc.14
 
 - **Share or save Fieldnote.** Shared links include a branded preview. Use Add to Home Screen for a green book icon that opens the study guide. This site update keeps the same application and runtime versions.

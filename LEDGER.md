@@ -1,0 +1,25 @@
+# FN-KNOWLEDGE-003 · Implementation ledger
+
+## Operator direction
+
+John P. Barros III directed a reusable evidence provider, local knowledge gaps, a bounded UCSD and Miramar computer science vertical, continued local inference and release acceptance before publication. The review panel described in the order was simulated.
+
+## Engineering
+
+Codex verified the public parent 9423e09 and runtime dd06953 and retained both histories. The implementation uses the existing coordinator, conversation and procedure contracts. The candidate uses the 5861d30 package. The app implementation checkpoint is e441817. No remote model, student account or new application was added.
+
+| Observation | Corrective action and result |
+| --- | --- |
+| An initial catalog URL returned 404 | Followed the district’s public catalog index to the dated Miramar PDF. |
+| Direct UCSD browser retrieval lacked a usable cross-origin grant | Registered a fixed-destination server handler. Seven live headings matched the reviewed projections. |
+| A duplicate manifest binding broke the first build | Renamed the binding. The first browser pass ran against the prior build and the version check failed. Discarded that pass and rebuilt before rerunning. |
+| Prior missing grades affected an independent prerequisite result | Scoped the uncertainty to affected procedures. CSE 12 passed as verified. |
+| First local-model probe expected inference for a covered degree question | Retained the deterministic case and added an ambiguous follow-up. A real worker proposed a validated operation offline. |
+| The passive “taken alongside” was read as completed study | Limited completion interpretation and tested the actual laboratory corequisite. |
+| An unsupported major elicited CS clarification | Checked explicit major scope before domain selection. |
+| An alternative course test passed on a mere mention of MATH 109 | Reviewed the first response manually, counted a miss, tightened the assertion and used the degree group expression. |
+| The first stale browser test replaced the clock after construction | Installed a controllable clock before app initialization. A 92-day cache triggered a dated warning. |
+| Concurrent shell installation stalled under storage pressure | Reproduced the failed Cache.addAll request in Chrome. Changed to serial insertion with cleanup on failure and bounded the test wait. Offline installation and replay succeeded. |
+| An initial two-class example left an avoidable fifth term | Prioritized classes that unlock other requirements. The illustrated branch now fits four terms excluding GE. |
+
+Automated receipts are distinct from institutional review, physical iPhone testing and release approval. No human acceptance is recorded.

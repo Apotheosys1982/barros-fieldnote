@@ -10,6 +10,13 @@ A browser-based study assistant that helps you explore subjects, check prerequis
 
 [Live Fieldnote](https://barros-fieldnote.netlify.app/open.html) · [Live version](https://barros-fieldnote.netlify.app/version.json) · [CognitionForge 0.1.0-rc.7](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.7)
 
+## What’s new in Fieldnote 0.2.1-rc.15
+
+- **Explore two real CS pathways.** Ask about UC San Diego, then ask about starting at San Diego Miramar College. Compare catalog requirements, check course groups and try a limited semester plan.
+- **Inspect the evidence.** Each record links to its institution. Fieldnote distinguishes the Miramar AS-T from UCSD transfer preparation and flags the missing articulation agreement.
+- **Keep working offline.** The reviewed edition travels with Fieldnote. Seven additional UCSD course headings can be checked online and reused locally. See [coverage and limitations](docs/Knowledge.md).
+- **Review candidate only.** Live links still point to the earlier public build. The candidate uses CognitionForge 0.1.0-rc.8.
+
 ## What’s new in Fieldnote 0.2.1-rc.14
 
 - **Share or save Fieldnote.** Shared links include a branded preview. Use Add to Home Screen for a green book icon that opens the study guide. This site update keeps the same application and runtime versions.
@@ -35,7 +42,7 @@ The sample schedule changes from four terms to five. You can also explore intere
 Use Node.js 22.12 or newer and npm. The exact CognitionForge archive is already in `vendor/`.
 
 ```sh
-git clone https://github.com/Apotheosys1982/barros-fieldnote.git
+git clone Fieldnote.bundle barros-fieldnote
 cd barros-fieldnote
 npm ci
 npm run build
@@ -48,9 +55,9 @@ Open the printed loopback URL. [Setup and browser support](docs/Start.md) · [Ru
 
 The built-in guide works without a model. Supported browsers start downloading local AI automatically unless previously disabled. Allow about 753 MB for the Apple mobile profile or 986 MB for the desktop profile, plus working memory. Cancel setup on the welcome screen or turn it off in the status panel. The browser may evict cached assets.
 
-Messages stay on the device unless exported. Remember is optional. Model and application hosts receive asset requests. Avoid entering real student records.
+Messages stay on the device unless exported. Remember is optional. Model and application hosts receive asset requests. Public lookups send only a course code and normal HTTP metadata. Predefined knowledge gaps stay local and Reset clears them. Avoid entering real student records.
 
-## Release and recovery
+## Previous public release and recovery
 
 [Release notes and downloads](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.14) · [Public Git bundle](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.14/Fieldnote.bundle) · [Source ZIP](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.14/Fieldnote-v0.2.1-rc.14.zip) · [SHA-256 checksums](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.14/SHA256SUMS)
 

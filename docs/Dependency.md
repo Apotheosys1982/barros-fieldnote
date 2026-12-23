@@ -1,3 +1,7 @@
+# Candidate dependency
+
+Fieldnote e441817 installs @barros/cooperative-runtime 0.1.0-rc.8 from vendor with a locked integrity value. Source checkpoint 5861d30 supplies conversation, registry, executive, KnowledgeProviderInterface and KnowledgeBoundaryAwareness. Fieldnote owns the academic records, semantic projection, calculation rules, web storage adapter, gateway and rendering. The forecast and sources are rebuilt from reviewed records during restore. See [the integration guide](Knowledge.md) and the dependency's docs/Knowledge.md.
+
 # Application and runtime boundary
 
 The Fieldnote a4757c4 tree maintained its own coordinator, registry, guide and academic logic. The old CognitionForge harness swapped one file in a temporary archive. The actual app had no runtime dependency. The 7a2996d application replaces local implementations with compatibility re-exports. npm installs @barros/cooperative-runtime 0.1.0-rc.7 from vendor with SHA-512 integrity in the lock. There is no development symlink. The app owns the catalog authoring files. The build compiles and checks both catalog and pathway values against the installed edition, rejecting a mismatch. Change the domain edition, repack, relock and requalify both products together when editing knowledge.
