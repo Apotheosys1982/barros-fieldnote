@@ -1,0 +1,346 @@
+{
+  "edition": "FN-S1",
+  "kind": "fictional",
+  "sources": {
+    "P": "Fieldnote sample program handbook",
+    "C": "Fieldnote sample course register",
+    "X": "Sample department amendment, unresolved",
+    "G": "Fieldnote study guide",
+    "T": "Sample semester template"
+  },
+  "programs": [
+    {
+      "id": "DS",
+      "title": "Data Science",
+      "aliases": [
+        "data science",
+        "analytics",
+        "ds"
+      ],
+      "focus": "analysis and statistical models",
+      "blocks": {
+        "general education": 36,
+        "major": 48,
+        "electives": 24,
+        "capstone": 12
+      },
+      "total": 120,
+      "alternatives": [
+        "DS210",
+        "DS220"
+      ],
+      "source": "P"
+    },
+    {
+      "id": "VD",
+      "title": "Visual Design",
+      "aliases": [
+        "visual design",
+        "design degree",
+        "vd"
+      ],
+      "focus": "typography and visual communication",
+      "blocks": {
+        "general education": 30,
+        "major": 42,
+        "electives": 12,
+        "capstone": 6
+      },
+      "total": 90,
+      "alternatives": [
+        "VD210",
+        "VD220"
+      ],
+      "source": "P"
+    }
+  ],
+  "courses": [
+    [
+      "MAT100",
+      "Quantitative Foundations",
+      3,
+      [],
+      "algebra and ratios",
+      "C"
+    ],
+    [
+      "DS101",
+      "Programming Fundamentals",
+      4,
+      [],
+      "writing Python programs",
+      "C"
+    ],
+    [
+      "DS150",
+      "Statistics",
+      3,
+      [
+        "MAT100"
+      ],
+      "probability and sampling",
+      "C"
+    ],
+    [
+      "DS210",
+      "Data Visualization",
+      3,
+      [
+        "DS101"
+      ],
+      "charts and interactive dashboards",
+      "C"
+    ],
+    [
+      "DS220",
+      "Predictive Modeling",
+      4,
+      [
+        "DS101",
+        "DS150"
+      ],
+      "forecasting future outcomes from data",
+      "C"
+    ],
+    [
+      "DS310",
+      "Applied Analytics",
+      4,
+      [
+        "DS220"
+      ],
+      "evaluating predictive models",
+      "C"
+    ],
+    [
+      "VD101",
+      "Studio Foundations",
+      3,
+      [],
+      "composition and color",
+      "C"
+    ],
+    [
+      "VD210",
+      "Typography",
+      3,
+      [
+        "VD101"
+      ],
+      "letterforms and type layout",
+      "C"
+    ],
+    [
+      "VD220",
+      "Illustration",
+      4,
+      [
+        "VD101"
+      ],
+      "drawing characters and scenes",
+      "C"
+    ],
+    [
+      "VD260",
+      "Portfolio Studio",
+      3,
+      null,
+      "portfolio review",
+      "C"
+    ],
+    [
+      "DS290",
+      "Field Lab",
+      3,
+      [
+        "DS101"
+      ],
+      "field observation",
+      "C"
+    ],
+    [
+      "DS290",
+      "Field Lab",
+      4,
+      [
+        "DS101"
+      ],
+      "field observation",
+      "X"
+    ]
+  ],
+  "answers": {
+    "study": "Pick one topic. Close your notes and write down what you remember. Check for gaps, work through one example, and try it again tomorrow without looking.",
+    "semester": "For a sample 15-credit semester, combine two major courses, two general education courses and one elective at three credits each. Check actual course loads and prerequisites first.",
+    "privacy": "Questions stay on this device. Saving is optional. The status panel lets you export, restore or reset local data. Enabling AI retrieves assets from this site and Hugging Face.",
+    "limits": "I can’t approve transfers, access student records or make official decisions. Contact your institution.",
+    "unknown": "I don’t have a reviewed record for that. Ask about a sample program or course, or check with your institution."
+  },
+  "capabilities": {
+    "programs": "Which programs are available?",
+    "requirements": "Degree requirements for Data Science",
+    "catalog": "List courses",
+    "prerequisites": "What do I need before DS220?",
+    "remaining": "I completed 57 credits in Data Science. How many remain?",
+    "comparison": "Compare DS210 and DS220",
+    "choice": "Which Data Science option fits my interest in forecasting?",
+    "explanation": "Explain why DS310 has prerequisites",
+    "semester": "Plan a semester",
+    "study": "Study tips",
+    "sources": "Show sources",
+    "privacy": "Privacy",
+    "backup": "Export chat",
+    "restore": "Restore chat",
+    "reset": "Reset data"
+  },
+  "intents": {
+    "programs": [
+      "programs",
+      "degrees",
+      "majors",
+      "pathways",
+      "program options",
+      "program discovery",
+      "what can i study",
+      "fields of study",
+      "study options",
+      "what do you offer",
+      "program list"
+    ],
+    "requirements": [
+      "requirements",
+      "degree",
+      "required",
+      "credits",
+      "breakdown",
+      "major",
+      "capstone",
+      "electives",
+      "units",
+      "general education"
+    ],
+    "prerequisites": [
+      "prerequisite",
+      "prerequisites",
+      "prereq",
+      "prereqs",
+      "before",
+      "prior",
+      "first",
+      "required",
+      "require",
+      "requires",
+      "take",
+      "enroll",
+      "need",
+      "needed",
+      "precedes",
+      "qualify",
+      "eligible",
+      "to get into",
+      "up front",
+      "pre reqs",
+      "pre requisite",
+      "pre requisites"
+    ],
+    "remaining": [
+      "left",
+      "remain",
+      "remaining",
+      "still need",
+      "short",
+      "to go",
+      "outstanding",
+      "completed",
+      "earned",
+      "finished",
+      "banked",
+      "toward",
+      "already have",
+      "passed",
+      "owe",
+      "done",
+      "towards"
+    ],
+    "comparison": [
+      "compare",
+      "versus",
+      "vs",
+      "difference",
+      "differ",
+      "alternatives",
+      "either",
+      "instead"
+    ],
+    "choice": [
+      "which",
+      "recommend",
+      "prefer",
+      "best",
+      "fit",
+      "suit",
+      "interested",
+      "rather",
+      "suggest",
+      "choose",
+      "pick",
+      "option",
+      "want",
+      "enjoy",
+      "like to",
+      "better",
+      "would you take"
+    ],
+    "explanation": [
+      "why",
+      "explain",
+      "walk me through",
+      "how does",
+      "help me understand",
+      "plain english",
+      "plain language",
+      "builds on",
+      "prepares",
+      "prepare"
+    ],
+    "study": [
+      "study tips",
+      "how to study",
+      "study advice",
+      "study strategies",
+      "revision tips",
+      "study skills"
+    ],
+    "semester": [
+      "plan a semester",
+      "course load",
+      "semester plan",
+      "class schedule",
+      "plan my semester",
+      "term plan",
+      "plan a term"
+    ]
+  },
+  "topics": {
+    "MAT100": "math mathematics mathematical quantitative arithmetic ratios algebra numbers",
+    "DS101": "coding scripting python programming software algorithms functions",
+    "DS150": "statistics statistical probability sampling distributions inference hypothesis",
+    "DS210": "visualisation visualization visualize visualizing display graph graphs plotting plot charts chart dashboards dashboard infographics plots",
+    "DS220": "prediction predictions predict predicting forecasts forecast forecasting predictive regression modeling modelling future",
+    "VD101": "color palette composition layout contrast",
+    "VD210": "type typography typographic fonts typefaces letters lettering text typesetting letterforms",
+    "VD220": "illustration illustrations drawing draw sketch sketching sketches artwork characters cartoons cartoon animation comics paintings"
+  },
+  "provenance": {
+    "catalogYear": "2026–27",
+    "effectiveFrom": "2026-08-01",
+    "effectiveThrough": "2027-07-31",
+    "scenarioDate": "2026-12-23",
+    "reviewedAt": "2026-12-23T01:02:05.551235+00:00",
+    "retrievedAt": null,
+    "origin": "Locally authored synthetic scenario. No external retrieval.",
+    "corrections": [
+      "Initial sample. DS290 remains intentionally unresolved."
+    ]
+  }
+}

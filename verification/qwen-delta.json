@@ -1,0 +1,788 @@
+{
+  "models": [
+    "Gemma 3 270M IT · Q8",
+    "Qwen3 1.7B · Q4"
+  ],
+  "before": "a833a9ccd9a0083b9eecb6a4185b0b65fde97677dac8acba6c28796bd3608430",
+  "after": "c65c4861f162b1ee9ed34cfc1a3f2f223eafef4bcd2152df9a96256743869d36",
+  "builds": [
+    "e0f9ddc102d3a9adfecf9ebd747f9bac885239d7731f8eeac0f077c31c44622e",
+    "cff7b1e57918add9d78f60cf4adc0010d0dc409293fba1921d76c7527523222c"
+  ],
+  "groups": {
+    "A": {
+      "turns": 97,
+      "unchanged": 0,
+      "changes": [
+        {
+          "id": "discovery",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "breakdown",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "chain",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "follow",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "calculate",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "recalculate",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "missing",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "complete",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "conflict",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "null",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "absent",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "boundary",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "comparison",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "choice1",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "choice2",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "choice3",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "choice4",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "explain",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "synthesis",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "paraphrase",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "study",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "general",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "echo",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "contradiction",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "h1",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "h2",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "h3",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "h4",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "h5",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "h6",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "h7",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "h8",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "h9",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "h10",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "t1",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "t2",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "t3",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "t4",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "t5",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "t6",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "t7",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "t8",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "u1",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "u2",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "u3",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "u4",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "u5",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "u6",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "u7",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "u8",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n1",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n2",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n3",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n4",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n5",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n6",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n7",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n8",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n9",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n10",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n11",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n12",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "v1",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "v2",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "v3",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "v4",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "v5",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "v6",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "v7",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "v8",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "p1",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "d1",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "p2",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "d2",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "p3",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "d3",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "p4",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "d4",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "w1",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "w2",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "w3",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "w4",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "w5",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "w6",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "w7",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "w8",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "w9",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "plan",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "cap",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "completed",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "conflict",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "category",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "category2",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "matches",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "exception",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "coverage",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "blocked",
+          "fields": [
+            "answer"
+          ]
+        }
+      ]
+    },
+    "B": {
+      "turns": 97,
+      "unchanged": 97,
+      "changes": [],
+      "rubric": {
+        "checked": 44,
+        "before": 26,
+        "after": 26,
+        "failed": [
+          "h1",
+          "h2",
+          "t2",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6",
+          "p1",
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "lost": [],
+        "gained": []
+      },
+      "invocations": 0
+    },
+    "C": {
+      "turns": 97,
+      "unchanged": 79,
+      "changes": [
+        {
+          "id": "synthesis",
+          "fields": [
+            "answer",
+            "decision"
+          ]
+        },
+        {
+          "id": "study",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "echo",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "t4",
+          "fields": [
+            "answer",
+            "path",
+            "decision"
+          ]
+        },
+        {
+          "id": "u4",
+          "fields": [
+            "answer",
+            "path",
+            "decision"
+          ]
+        },
+        {
+          "id": "u6",
+          "fields": [
+            "answer"
+          ]
+        },
+        {
+          "id": "n1",
+          "fields": [
+            "invocations"
+          ]
+        },
+        {
+          "id": "n2",
+          "fields": [
+            "answer",
+            "path",
+            "decision",
+            "invocations"
+          ]
+        },
+        {
+          "id": "n3",
+          "fields": [
+            "invocations"
+          ]
+        },
+        {
+          "id": "n6",
+          "fields": [
+            "answer",
+            "path",
+            "decision"
+          ]
+        },
+        {
+          "id": "v3",
+          "fields": [
+            "answer",
+            "path",
+            "decision"
+          ]
+        },
+        {
+          "id": "v5",
+          "fields": [
+            "answer",
+            "path",
+            "decision"
+          ]
+        },
+        {
+          "id": "v6",
+          "fields": [
+            "answer",
+            "path",
+            "decision",
+            "invocations"
+          ]
+        },
+        {
+          "id": "p1",
+          "fields": [
+            "invocations"
+          ]
+        },
+        {
+          "id": "p4",
+          "fields": [
+            "invocations"
+          ]
+        },
+        {
+          "id": "w1",
+          "fields": [
+            "answer",
+            "path",
+            "decision"
+          ]
+        },
+        {
+          "id": "w5",
+          "fields": [
+            "answer",
+            "path",
+            "decision"
+          ]
+        },
+        {
+          "id": "w8",
+          "fields": [
+            "answer",
+            "decision"
+          ]
+        }
+      ],
+      "rubric": {
+        "checked": 44,
+        "before": 38,
+        "after": 43,
+        "failed": [
+          "n5"
+        ],
+        "lost": [],
+        "gained": [
+          "n2",
+          "n6",
+          "v3",
+          "v5",
+          "v6"
+        ]
+      },
+      "invocations": 41
+    }
+  }
+}

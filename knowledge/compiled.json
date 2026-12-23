@@ -1,0 +1,677 @@
+{
+  "edition": "FN-S1",
+  "kind": "fictional",
+  "provenance": {
+    "catalogYear": "2026–27",
+    "effectiveFrom": "2026-08-01",
+    "effectiveThrough": "2027-07-31",
+    "scenarioDate": "2026-12-23",
+    "reviewedAt": "2026-12-23T01:02:05.551235+00:00",
+    "retrievedAt": null,
+    "origin": "Locally authored synthetic scenario. No external retrieval.",
+    "corrections": [
+      "Initial sample. DS290 remains intentionally unresolved."
+    ]
+  },
+  "topics": {
+    "MAT100": [
+      "math",
+      "mathematics",
+      "mathematical",
+      "quantitative",
+      "arithmetic",
+      "ratios",
+      "algebra",
+      "numbers"
+    ],
+    "DS101": [
+      "coding",
+      "scripting",
+      "python",
+      "programming",
+      "software",
+      "algorithms",
+      "functions"
+    ],
+    "DS150": [
+      "statistics",
+      "statistical",
+      "probability",
+      "sampling",
+      "distributions",
+      "inference",
+      "hypothesis"
+    ],
+    "DS210": [
+      "visualisation",
+      "visualization",
+      "visualize",
+      "visualizing",
+      "display",
+      "graph",
+      "graphs",
+      "plotting",
+      "plot",
+      "charts",
+      "chart",
+      "dashboards",
+      "dashboard",
+      "infographics",
+      "plots"
+    ],
+    "DS220": [
+      "prediction",
+      "predictions",
+      "predict",
+      "predicting",
+      "forecasts",
+      "forecast",
+      "forecasting",
+      "predictive",
+      "regression",
+      "modeling",
+      "modelling",
+      "future"
+    ],
+    "VD101": [
+      "color",
+      "palette",
+      "composition",
+      "layout",
+      "contrast"
+    ],
+    "VD210": [
+      "type",
+      "typography",
+      "typographic",
+      "fonts",
+      "typefaces",
+      "letters",
+      "lettering",
+      "text",
+      "typesetting",
+      "letterforms"
+    ],
+    "VD220": [
+      "illustration",
+      "illustrations",
+      "drawing",
+      "draw",
+      "sketch",
+      "sketching",
+      "sketches",
+      "artwork",
+      "characters",
+      "cartoons",
+      "cartoon",
+      "animation",
+      "comics",
+      "paintings"
+    ]
+  },
+  "degrees": {
+    "DS": {
+      "id": "DS",
+      "title": "Data Science",
+      "aliases": [
+        "data science",
+        "analytics",
+        "ds"
+      ],
+      "focus": "analysis and statistical models",
+      "blocks": {
+        "general education": 36,
+        "major": 48,
+        "electives": 24,
+        "capstone": 12
+      },
+      "total": 120,
+      "alternatives": [
+        "DS210",
+        "DS220"
+      ],
+      "source": "P"
+    },
+    "VD": {
+      "id": "VD",
+      "title": "Visual Design",
+      "aliases": [
+        "visual design",
+        "design degree",
+        "vd"
+      ],
+      "focus": "typography and visual communication",
+      "blocks": {
+        "general education": 30,
+        "major": 42,
+        "electives": 12,
+        "capstone": 6
+      },
+      "total": 90,
+      "alternatives": [
+        "VD210",
+        "VD220"
+      ],
+      "source": "P"
+    }
+  },
+  "aliases": {
+    "data science": "DS",
+    "analytics": "DS",
+    "ds": "DS",
+    "visual design": "VD",
+    "design degree": "VD",
+    "vd": "VD"
+  },
+  "pairs": {
+    "DS210": [
+      "DS210",
+      "DS220"
+    ],
+    "DS220": [
+      "DS210",
+      "DS220"
+    ],
+    "VD210": [
+      "VD210",
+      "VD220"
+    ],
+    "VD220": [
+      "VD210",
+      "VD220"
+    ]
+  },
+  "index": {
+    "MAT100": [
+      {
+        "id": "MAT100",
+        "title": "Quantitative Foundations",
+        "units": 3,
+        "needs": [],
+        "topic": "algebra and ratios",
+        "source": "C"
+      }
+    ],
+    "DS101": [
+      {
+        "id": "DS101",
+        "title": "Programming Fundamentals",
+        "units": 4,
+        "needs": [],
+        "topic": "writing Python programs",
+        "source": "C"
+      }
+    ],
+    "DS150": [
+      {
+        "id": "DS150",
+        "title": "Statistics",
+        "units": 3,
+        "needs": [
+          "MAT100"
+        ],
+        "topic": "probability and sampling",
+        "source": "C"
+      }
+    ],
+    "DS210": [
+      {
+        "id": "DS210",
+        "title": "Data Visualization",
+        "units": 3,
+        "needs": [
+          "DS101"
+        ],
+        "topic": "charts and interactive dashboards",
+        "source": "C"
+      }
+    ],
+    "DS220": [
+      {
+        "id": "DS220",
+        "title": "Predictive Modeling",
+        "units": 4,
+        "needs": [
+          "DS101",
+          "DS150"
+        ],
+        "topic": "forecasting future outcomes from data",
+        "source": "C"
+      }
+    ],
+    "DS310": [
+      {
+        "id": "DS310",
+        "title": "Applied Analytics",
+        "units": 4,
+        "needs": [
+          "DS220"
+        ],
+        "topic": "evaluating predictive models",
+        "source": "C"
+      }
+    ],
+    "VD101": [
+      {
+        "id": "VD101",
+        "title": "Studio Foundations",
+        "units": 3,
+        "needs": [],
+        "topic": "composition and color",
+        "source": "C"
+      }
+    ],
+    "VD210": [
+      {
+        "id": "VD210",
+        "title": "Typography",
+        "units": 3,
+        "needs": [
+          "VD101"
+        ],
+        "topic": "letterforms and type layout",
+        "source": "C"
+      }
+    ],
+    "VD220": [
+      {
+        "id": "VD220",
+        "title": "Illustration",
+        "units": 4,
+        "needs": [
+          "VD101"
+        ],
+        "topic": "drawing characters and scenes",
+        "source": "C"
+      }
+    ],
+    "VD260": [
+      {
+        "id": "VD260",
+        "title": "Portfolio Studio",
+        "units": 3,
+        "needs": null,
+        "topic": "portfolio review",
+        "source": "C"
+      }
+    ],
+    "DS290": [
+      {
+        "id": "DS290",
+        "title": "Field Lab",
+        "units": 3,
+        "needs": [
+          "DS101"
+        ],
+        "topic": "field observation",
+        "source": "C"
+      },
+      {
+        "id": "DS290",
+        "title": "Field Lab",
+        "units": 4,
+        "needs": [
+          "DS101"
+        ],
+        "topic": "field observation",
+        "source": "X"
+      }
+    ]
+  },
+  "terms": {
+    "programs": [
+      "programs"
+    ],
+    "degrees": [
+      "programs"
+    ],
+    "majors": [
+      "programs"
+    ],
+    "pathways": [
+      "programs"
+    ],
+    "program options": [
+      "programs"
+    ],
+    "program discovery": [
+      "programs"
+    ],
+    "what can i study": [
+      "programs"
+    ],
+    "fields of study": [
+      "programs"
+    ],
+    "study options": [
+      "programs"
+    ],
+    "what do you offer": [
+      "programs"
+    ],
+    "program list": [
+      "programs"
+    ],
+    "requirements": [
+      "requirements"
+    ],
+    "degree": [
+      "requirements"
+    ],
+    "required": [
+      "requirements",
+      "prerequisites"
+    ],
+    "credits": [
+      "requirements"
+    ],
+    "breakdown": [
+      "requirements"
+    ],
+    "major": [
+      "requirements"
+    ],
+    "capstone": [
+      "requirements"
+    ],
+    "electives": [
+      "requirements"
+    ],
+    "units": [
+      "requirements"
+    ],
+    "general education": [
+      "requirements"
+    ],
+    "prerequisite": [
+      "prerequisites"
+    ],
+    "prerequisites": [
+      "prerequisites"
+    ],
+    "prereq": [
+      "prerequisites"
+    ],
+    "prereqs": [
+      "prerequisites"
+    ],
+    "before": [
+      "prerequisites"
+    ],
+    "prior": [
+      "prerequisites"
+    ],
+    "first": [
+      "prerequisites"
+    ],
+    "require": [
+      "prerequisites"
+    ],
+    "requires": [
+      "prerequisites"
+    ],
+    "take": [
+      "prerequisites"
+    ],
+    "enroll": [
+      "prerequisites"
+    ],
+    "need": [
+      "prerequisites"
+    ],
+    "needed": [
+      "prerequisites"
+    ],
+    "precedes": [
+      "prerequisites"
+    ],
+    "qualify": [
+      "prerequisites"
+    ],
+    "eligible": [
+      "prerequisites"
+    ],
+    "to get into": [
+      "prerequisites"
+    ],
+    "up front": [
+      "prerequisites"
+    ],
+    "pre reqs": [
+      "prerequisites"
+    ],
+    "pre requisite": [
+      "prerequisites"
+    ],
+    "pre requisites": [
+      "prerequisites"
+    ],
+    "left": [
+      "remaining"
+    ],
+    "remain": [
+      "remaining"
+    ],
+    "remaining": [
+      "remaining"
+    ],
+    "still need": [
+      "remaining"
+    ],
+    "short": [
+      "remaining"
+    ],
+    "to go": [
+      "remaining"
+    ],
+    "outstanding": [
+      "remaining"
+    ],
+    "completed": [
+      "remaining"
+    ],
+    "earned": [
+      "remaining"
+    ],
+    "finished": [
+      "remaining"
+    ],
+    "banked": [
+      "remaining"
+    ],
+    "toward": [
+      "remaining"
+    ],
+    "already have": [
+      "remaining"
+    ],
+    "passed": [
+      "remaining"
+    ],
+    "owe": [
+      "remaining"
+    ],
+    "done": [
+      "remaining"
+    ],
+    "towards": [
+      "remaining"
+    ],
+    "compare": [
+      "comparison"
+    ],
+    "versus": [
+      "comparison"
+    ],
+    "vs": [
+      "comparison"
+    ],
+    "difference": [
+      "comparison"
+    ],
+    "differ": [
+      "comparison"
+    ],
+    "alternatives": [
+      "comparison"
+    ],
+    "either": [
+      "comparison"
+    ],
+    "instead": [
+      "comparison"
+    ],
+    "which": [
+      "choice"
+    ],
+    "recommend": [
+      "choice"
+    ],
+    "prefer": [
+      "choice"
+    ],
+    "best": [
+      "choice"
+    ],
+    "fit": [
+      "choice"
+    ],
+    "suit": [
+      "choice"
+    ],
+    "interested": [
+      "choice"
+    ],
+    "rather": [
+      "choice"
+    ],
+    "suggest": [
+      "choice"
+    ],
+    "choose": [
+      "choice"
+    ],
+    "pick": [
+      "choice"
+    ],
+    "option": [
+      "choice"
+    ],
+    "want": [
+      "choice"
+    ],
+    "enjoy": [
+      "choice"
+    ],
+    "like to": [
+      "choice"
+    ],
+    "better": [
+      "choice"
+    ],
+    "would you take": [
+      "choice"
+    ],
+    "why": [
+      "explanation"
+    ],
+    "explain": [
+      "explanation"
+    ],
+    "walk me through": [
+      "explanation"
+    ],
+    "how does": [
+      "explanation"
+    ],
+    "help me understand": [
+      "explanation"
+    ],
+    "plain english": [
+      "explanation"
+    ],
+    "plain language": [
+      "explanation"
+    ],
+    "builds on": [
+      "explanation"
+    ],
+    "prepares": [
+      "explanation"
+    ],
+    "prepare": [
+      "explanation"
+    ],
+    "study tips": [
+      "study"
+    ],
+    "how to study": [
+      "study"
+    ],
+    "study advice": [
+      "study"
+    ],
+    "study strategies": [
+      "study"
+    ],
+    "revision tips": [
+      "study"
+    ],
+    "study skills": [
+      "study"
+    ],
+    "plan a semester": [
+      "semester"
+    ],
+    "course load": [
+      "semester"
+    ],
+    "semester plan": [
+      "semester"
+    ],
+    "class schedule": [
+      "semester"
+    ],
+    "plan my semester": [
+      "semester"
+    ],
+    "term plan": [
+      "semester"
+    ],
+    "plan a term": [
+      "semester"
+    ]
+  },
+  "answers": {
+    "study": "Pick one topic. Close your notes and write down what you remember. Check for gaps, work through one example, and try it again tomorrow without looking.",
+    "semester": "For a sample 15-credit semester, combine two major courses, two general education courses and one elective at three credits each. Check actual course loads and prerequisites first.",
+    "privacy": "Questions stay on this device. Saving is optional. The status panel lets you export, restore or reset local data. Enabling AI retrieves assets from this site and Hugging Face.",
+    "limits": "I can’t approve transfers, access student records or make official decisions. Contact your institution.",
+    "unknown": "I don’t have a reviewed record for that. Ask about a sample program or course, or check with your institution."
+  },
+  "capabilities": {
+    "programs": "Which programs are available?",
+    "requirements": "Degree requirements for Data Science",
+    "catalog": "List courses",
+    "prerequisites": "What do I need before DS220?",
+    "remaining": "I completed 57 credits in Data Science. How many remain?",
+    "comparison": "Compare DS210 and DS220",
+    "choice": "Which Data Science option fits my interest in forecasting?",
+    "explanation": "Explain why DS310 has prerequisites",
+    "semester": "Plan a semester",
+    "study": "Study tips",
+    "sources": "Show sources",
+    "privacy": "Privacy",
+    "backup": "Export chat",
+    "restore": "Restore chat",
+    "reset": "Reset data"
+  },
+  "sources": {
+    "P": "Fieldnote sample program handbook",
+    "C": "Fieldnote sample course register",
+    "X": "Sample department amendment, unresolved",
+    "G": "Fieldnote study guide",
+    "T": "Sample semester template"
+  },
+  "sha256": "1a3281c9eddcaea1c57b667bead154bc6e1e8aac2e1866a05a6502ccaac081a2"
+}

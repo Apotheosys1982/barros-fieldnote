@@ -1,0 +1,83 @@
+{
+  "edition": "FN-S1",
+  "kind": "fictional",
+  "sources": {
+    "P": "Fieldnote sample program handbook",
+    "C": "Fieldnote sample course register",
+    "X": "Sample department amendment, unresolved",
+    "G": "Fieldnote study guide",
+    "T": "Sample semester template"
+  },
+  "sha256": "1a3281c9eddcaea1c57b667bead154bc6e1e8aac2e1866a05a6502ccaac081a2",
+  "provenance": {
+    "catalogYear": "2026–27",
+    "effectiveFrom": "2026-08-01",
+    "effectiveThrough": "2027-07-31",
+    "scenarioDate": "2026-12-23",
+    "reviewedAt": "2026-12-23T01:02:05.551235+00:00",
+    "retrievedAt": null,
+    "origin": "Locally authored synthetic scenario. No external retrieval.",
+    "corrections": [
+      "Initial sample. DS290 remains intentionally unresolved."
+    ]
+  },
+  "authority": "Author-created scenario only. No institution, student or transfer authority.",
+  "records": [
+    {
+      "id": "DS",
+      "source": "P"
+    },
+    {
+      "id": "VD",
+      "source": "P"
+    },
+    {
+      "id": "MAT100",
+      "source": "C"
+    },
+    {
+      "id": "DS101",
+      "source": "C"
+    },
+    {
+      "id": "DS150",
+      "source": "C"
+    },
+    {
+      "id": "DS210",
+      "source": "C"
+    },
+    {
+      "id": "DS220",
+      "source": "C"
+    },
+    {
+      "id": "DS310",
+      "source": "C"
+    },
+    {
+      "id": "VD101",
+      "source": "C"
+    },
+    {
+      "id": "VD210",
+      "source": "C"
+    },
+    {
+      "id": "VD220",
+      "source": "C"
+    },
+    {
+      "id": "VD260",
+      "source": "C"
+    },
+    {
+      "id": "DS290",
+      "source": "C"
+    },
+    {
+      "id": "DS290",
+      "source": "X"
+    }
+  ]
+}

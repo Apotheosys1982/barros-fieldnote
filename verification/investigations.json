@@ -1,0 +1,11 @@
+[
+ ["w1","I completed 51 credits in Data Science. How many remain and what must I take before DS310?","69 left and DS220 plus upstream prerequisites.","P/DS C/DS310 C/DS220 C/MAT100","multi"],
+ ["w2","Which of those classes are offered in the evenings?","Keep the earlier course and require official timetable.","C/DS310","multi follow"],
+ ["w3","I have 36 credits in Visual Design. How many remain and what are the prerequisites for VD210?","54 remaining plus VD101.","P/VD C/VD101 C/VD210","multi"],
+ ["w4","I have completed 50 credits in Data Science. How many remain and how many credits is DS290?","70 remaining plus unresolved credit discrepancy.","P/DS C/DS290 X/DS290","multi"],
+ ["w5","Compare DS210 and DS220 and explain the prerequisite sequence.","Both loads, subjects and direct prerequisites.","C/DS210 C/DS220","multi"],
+ ["w6","In Data Science, I earned 57 credits. How many remain and what do I need before DS499?","63 remaining and unknown record.","P/DS","multi"],
+ ["w7","In Visual Design I completed 45 credits. Which is cheaper, VD210 or VD220, and how many units remain?","45 remaining withhold price judgment.","P/VD C/VD210 C/VD220","multi"],
+ ["w8","How many credits remain in Data Science and what are the prerequisites for DS150?","Ask applicable total and give MAT100.","C/MAT100 C/DS150","multi"],
+ ["w9","44","Use retained program, 76 remaining.","P/DS","multi follow"]
+]

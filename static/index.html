@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcf8f0"><meta name="robots" content="noindex">
+<title>Fieldnote by BARROS · Local study assistant</title>
+<meta name="description" content="Explore a sample degree plan and ask study questions with an on-device Qwen model.">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body class="locked">
+<header>
+<div class="brand"><img src="/mark.svg" alt="">Fieldnote<span>by BARROS</span></div>
+<nav hidden><button id="status"><i></i><span>Study guide ready</span></button><button id="clear" aria-label="New chat"><svg viewBox="0 0 28 28"><rect x="1" y="1" width="26" height="26" rx="6"/><path d="M14 8v12M8 14h12"/></svg><b>New chat</b></button></nav>
+</header>
+<main>
+<section id="intro"><canvas aria-hidden="true" width="2040" height="408"></canvas>
+<h1>What are you studying?</h1>
+<p>Explore a sample degree plan or get help studying.</p></section>
+<section id="welcome" aria-labelledby="welcome-title">
+<h2 id="welcome-title">Before we begin</h2>
+<p>Fieldnote helps you explore what to study and plan classes. The degree plans are fictional examples. Open courses are for independent study.</p>
+<p>AI can make mistakes. Confirm requirements, deadlines and transfer credit with your school.</p>
+<p>Answers run on your device. Setup can download up to <span id="amount"></span>. Your messages stay here unless you export them.</p>
+<div class="boot"><span id="boot-label" role="status">Preparing Fieldnote…</span><button id="boot-stop" type="button" hidden>Cancel download</button></div>
+<progress id="boot-progress" aria-label="Local AI setup" max="100" hidden></progress>
+<button id="accept" type="button">I understand, continue <span aria-hidden="true">→</span></button>
+</section>
+<section id="history"  role="log" aria-label="Conversation" aria-live="polite" tabindex="0"></section>
+<form inert><textarea aria-label="Ask a study question" maxlength="700" placeholder="What would you like to explore?" rows="2" required></textarea>
+<div class="tools"><button id="setup" type="button"><svg viewBox="0 0 24 24"><path d="m9 4 2.5 6.5L18 13l-6.5 2.5L9 22l-2.5-6.5L0 13l6.5-2.5ZM19 1l1.4 3.6L24 6l-3.6 1.4L19 11l-1.4-3.6L14 6l3.6-1.4Z"/></svg><span>Study guide</span></button>
+<small id="size">986 MB</small>
+<button id="send" aria-label="Send" type="submit"><svg viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></button></div>
+<progress max="100" value="0" hidden aria-label="Model download"></progress></form>
+<div id="suggest">
+<button><svg viewBox="0 0 28 28"><path d="M1 10 14 5l13 5-13 5ZM6 12v7q8 6 16 0v-7m4-1v7"/></svg>Degree requirements</button>
+<button><svg viewBox="0 0 28 28"><rect x="3" y="5" width="22" height="20" rx="3"/><path d="M8 2v6m12-6v6M3 12h22"/></svg>Plan a semester</button>
+<button><svg viewBox="0 0 28 28"><path d="M10 19c0-4-4-4-4-9a8 8 0 0 1 16 0c0 5-4 5-4 9Zm0 3h8m-6 3h4M1 10h2m22 0h2M3 2l2 2m18 0 2-2"/></svg>Study tips</button>
+</div>
+</main>
+<footer><div id="startup" hidden>Automatic setup · up to <span id="payload">986 MB</span> · <a href="/Apache-2.0.txt" target="_blank" rel="noopener">Model license</a> · <button id="pause" type="button">Cancel</button></div><button id="privacy"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3"/></svg>Your conversations stay on this device</button></footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><h2 id="title">Local intelligence</h2>
+<p id="build-info">__BUILD__</p><p id="details" aria-live="polite"></p><div id="stats"></div>
+<p>The built-in study guide works independently. Both sample programs are fictional. Check degree decisions with your school.</p>
+<p id="model-note">Qwen3 1.7B runs on WebGPU. On supported devices this browser automatically downloads the model from Hugging Face and the model runtime from GitHub. These hosts see asset requests. Messages stay in this tab unless you choose to save them. New chat clears this conversation, including the saved copy.</p>
+<p id="terms">Qwen runs locally. The <a href="/Apache-2.0.txt" target="_blank" rel="noopener">model license</a> and <a href="/Notice.txt" target="_blank" rel="noopener">component notices</a> are available offline. Generated responses can be incorrect.</p>
+<button id="enable">Resume automatic startup</button><button id="remove" hidden>Turn off and remove model</button>
+<section id="data">
+<h3>On this device</h3>
+<label><input type="checkbox" id="remember"> Remember the last 80 exchanges</label>
+<p>Export includes questions, answers and sources. Restore replaces this chat and recalculates answers from the guide without running AI.</p>
+<div><button id="export">Export chat</button><button id="restore">Restore chat</button><button id="erase">Reset data</button></div>
+<input id="file" type="file" accept=".json" hidden>
+<p id="notice" role="status"></p>
+</section></dialog>
+</body></html>

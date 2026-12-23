@@ -1,0 +1,25 @@
+{
+  "name": "fieldnote-hybrid",
+  "private": true,
+  "version": "0.2.1-rc.14",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node verification/unit.mjs && node verification/executive.mjs && node verification/procedures.mjs && node verification/interests.mjs && node verification/intake.mjs && node verification/dialogue.mjs && node verification/product.mjs && node verification/host-ui.mjs && node verification/thinking.mjs && node verification/consumer.mjs && node verification/qualify.mjs && node verification/regression.mjs",
+    "start": "node verification/serve.mjs",
+    "discovery": "node verification/discovery.mjs"
+  },
+  "dependencies": {
+    "@barros/cooperative-runtime": "file:vendor/barros-cooperative-runtime-0.1.0-rc.7.tgz",
+    "@fontsource-variable/playfair-display": "5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "@mlc-ai/web-llm": "0.2.89",
+    "@noble/hashes": "2.0.1",
+    "@wllama/wllama": "4.1.0",
+    "@wllama/wllama-compat": "4.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.2"
+  }
+}

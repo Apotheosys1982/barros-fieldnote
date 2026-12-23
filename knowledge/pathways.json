@@ -1,0 +1,12 @@
+{
+  "id": "FN-TRANSFER-1",
+  "kind": "fictional",
+  "catalog": "FN-S1",
+  "effectiveFrom": "2026-08-01",
+  "effectiveThrough": "2027-07-31",
+  "origin": "Authored test scenario. Each fictional campus counts the listed source courses at their catalog credit values toward a sample preparation block. No other equivalencies are established.",
+  "destinations": [
+    {"id":"BAY","title":"Bay Campus","accepts":["MAT100","DS101","DS150","VD101"]},
+    {"id":"RIDGE","title":"Ridge Campus","accepts":["DS101","DS210","VD101","VD220"]}
+  ]
+}

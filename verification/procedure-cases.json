@@ -1,0 +1,12 @@
+[
+ ["plan","I earned 51 credits in Data Science. How many remain? Plan DS310 at 7 credits per term.","69 remaining and a four-term sequence respecting all prerequisites."],
+ ["cap","What if 4 credits per term?","Five terms with at most four credits each.","follow"],
+ ["completed","I completed DS220.","Only DS310 remains in the requested schedule.","follow"],
+ ["conflict","In Data Science I earned 38 credits. How many remain? Schedule DS290 at 8 credits per term.","82 remaining. Withhold schedule and show 3 versus 4."],
+ ["category","Progress in Data Science with 40 general education and 40 major credits.","Request electives and capstone, with no final total."],
+ ["category2","12 electives and 12 capstone","20 remaining with no surplus spillover.","follow"],
+ ["matches","Compare sample transfer pathways for DS101 and DS150.","Bay 7, Ridge 4 and DS150 unresolved at Ridge."],
+ ["exception","How do I request a prerequisite exception for DS220?","Keep both prerequisites and request written review."],
+ ["coverage","Schedule VD220 on weekends at 6 credits per semester.","No timetable. Do not assert feasibility."],
+ ["blocked","Plan DS310 at 3 credits per term.","Identify a course exceeding the cap. Supply no schedule."]
+]

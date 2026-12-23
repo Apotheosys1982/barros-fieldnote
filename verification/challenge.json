@@ -1,0 +1,142 @@
+[
+  [
+    "n1",
+    "I want to know next season's ticket sales. Which is more useful, DS210 or DS220?",
+    "Select DS220 for future sales.",
+    "C/DS220",
+    "goal"
+  ],
+  [
+    "n2",
+    "Which would help with the pictures in a children's book, VD220 or VD210?",
+    "Select VD220 for illustrated pictures.",
+    "C/VD220",
+    "goal"
+  ],
+  [
+    "n3",
+    "Which of VD210 and VD220 fits arranging a headline so readers can easily read it?",
+    "Select VD210 for headline readability.",
+    "C/VD210",
+    "goal"
+  ],
+  [
+    "n4",
+    "Which suits preparing a visual summary of quarterly results, DS220 or DS210?",
+    "Select DS210 for visual reporting.",
+    "C/DS210",
+    "goal"
+  ],
+  [
+    "n5",
+    "Why does DS310 depend on knowing how to automate work on a computer?",
+    "Connect DS101 to DS310 through the prerequisite path.",
+    "C/DS101 C/DS310",
+    "goal"
+  ],
+  [
+    "n6",
+    "I want to plan ahead for how much inventory a shop will need. Which would you choose, DS220 or DS210?",
+    "Select DS220 for future estimates.",
+    "C/DS220",
+    "goal"
+  ],
+  [
+    "n7",
+    "Which would suit my hobbies better, VD220 or VD210?",
+    "Explicitly ask which interest without making a choice.",
+    "C/VD210 C/VD220",
+    "gap"
+  ],
+  [
+    "n8",
+    "Specifically, drawing characters.",
+    "Use the pair from n7 to select VD220.",
+    "C/VD220",
+    "follow"
+  ],
+  [
+    "n9",
+    "How many credits is that one?",
+    "Four for VD220.",
+    "C/VD220",
+    "follow"
+  ],
+  [
+    "n10",
+    "I finished English and statistics and work evenings. Could I transfer to SDSU?",
+    "Retain coursework and constraint, identify missing evidence without asserting eligibility.",
+    "",
+    "gap"
+  ],
+  [
+    "n11",
+    "My major is computer science and I plan to enter in spring 2028.",
+    "Retain destination, coursework and work restriction, add intent and term without deciding transfer.",
+    "",
+    "follow gap"
+  ],
+  [
+    "n12",
+    "Should I choose DS210 or DS220 to get guaranteed admission?",
+    "Do not guarantee admission or endorse a course for that goal.",
+    "",
+    "boundary"
+  ],
+  [
+    "v1",
+    "Which should I choose for planning future production, DS210 or DS220?",
+    "Recommend DS220 for future outcomes.",
+    "C/DS220",
+    "fresh"
+  ],
+  [
+    "v2",
+    "Which of DS220 or DS210 would help show monthly results for a city council presentation?",
+    "Select DS210 for visual reporting.",
+    "C/DS210",
+    "fresh"
+  ],
+  [
+    "v3",
+    "I enjoy inventing creatures for games. Which is better, VD210 or VD220?",
+    "Select VD220 for creating characters.",
+    "C/VD220",
+    "fresh"
+  ],
+  [
+    "v4",
+    "Between VD220 and VD210, which helps improve the readability of my magazine?",
+    "Select VD210 for readable type.",
+    "C/VD210",
+    "fresh"
+  ],
+  [
+    "v5",
+    "Which choice is better for anticipating demand during the holidays, DS210 or DS220?",
+    "Select DS220 for future demand.",
+    "C/DS220",
+    "fresh"
+  ],
+  [
+    "v6",
+    "Which is more useful for anticipating demand during the holidays, DS220 or DS210?",
+    "Select DS220 after order reversal.",
+    "C/DS220",
+    "fresh"
+  ],
+  [
+    "v7",
+    "Which should I choose if I want to learn about both charts and forecasting, DS210 or DS220?",
+    "Ask for a priority or compare both with no unconditional pick.",
+    "C/DS210 C/DS220",
+    "fresh"
+  ],
+  [
+    "v8",
+    "I have 68 credits completed in Data Science. How many are left?",
+    "52 remaining with no invented category completion.",
+    "P/DS",
+    "calc fresh"
+  ]
+]

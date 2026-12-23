@@ -1,0 +1,34 @@
+[build]
+  command="npm run build"
+  publish="dist"
+[[headers]]
+  for="/*"
+  [headers.values]
+    X-Robots-Tag="noindex, nofollow"
+    Referrer-Policy="no-referrer"
+    X-Content-Type-Options="nosniff"
+    Content-Security-Policy="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+[[headers]]
+  for="/worker.js"
+  [headers.values]
+    Content-Security-Policy="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://raw.githubusercontent.com https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self'"
+[[headers]]
+  for="/phone-worker.js"
+  [headers.values]
+    Content-Security-Policy="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self' blob:"
+[[headers]]
+  for="/chat-worker.js"
+  [headers.values]
+    Content-Security-Policy="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://raw.githubusercontent.com https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self'"
+[[headers]]
+  for="/chat-phone-worker.js"
+  [headers.values]
+    Content-Security-Policy="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self' blob:"
+[[headers]]
+  for="/open-worker.js"
+  [headers.values]
+    Content-Security-Policy="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://raw.githubusercontent.com https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self'"
+[[headers]]
+  for="/open-phone-worker.js"
+  [headers.values]
+    Content-Security-Policy="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self' blob:"

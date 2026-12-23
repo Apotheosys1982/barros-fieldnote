@@ -1,0 +1,10 @@
+[
+ ["p1","Which course would help me anticipate demand for bus service next month, DS210 or DS220?","Select DS220 for future demand.","C/DS220","positive"],
+ ["d1","Which of DS210 and DS220 meets next month on Tuesday mornings?","Withhold selection. No schedule evidence.","C/DS210 C/DS220","negative"],
+ ["p2","Which would help me create monthly visual reports for a museum, DS210 or DS220?","Select DS210 for visual reporting.","C/DS210","positive"],
+ ["d2","Which of DS210 and DS220 allows late reports without a penalty?","Withhold selection. No late work policy.","C/DS210 C/DS220","negative"],
+ ["p3","Which would fit creating images of imaginary creatures for an adventure book, VD210 or VD220?","Select VD220 for illustration.","C/VD220","positive"],
+ ["d3","Which of VD210 and VD220 has a cheaper required book?","Withhold selection. No prices in the catalog.","C/VD210 C/VD220","negative"],
+ ["p4","Should I take VD210 or VD220 to make a headline readable from a distance?","Select VD210 for type.","C/VD210","positive"],
+ ["d4","Which class requires fewer pages of reading, VD210 or VD220?","Withhold selection. No reading load in the catalog.","C/VD210 C/VD220","negative"]
+]
