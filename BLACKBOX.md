@@ -1,5 +1,15 @@
 # Release verification · Fieldnote 0.2.1-rc.18 and CognitionForge 0.1.0-rc.10
 
+## Public deployment receipt
+
+[Fieldnote rc.18](https://github.com/Apotheosys1982/barros-fieldnote/tree/v0.2.1-rc.18) at `8d4bc6f` is deployed with [CognitionForge rc.10](https://github.com/Apotheosys1982/barros-cognitionforge/tree/v0.1.0-rc.10) at `5068c89`. Check the [live manifest](https://barros-fieldnote.netlify.app/version.json) against [the public snapshot](docs/deployed.json). The receipt on main was added after deployment. Build the release tag to reproduce its revision.
+
+The public build matched ten static assets byte for byte and both HTML entry points after accounting for two verified Netlify additions. All seven supported UCSD lookups matched their reviewed hashes. Extra parameters, an unsupported course and POST were rejected. The hosted application then passed 10 offline turns with AI disabled and 14 with a simulated worker in each of Chrome and a WebKit phone profile. These 48 hosted turns did not download or run Qwen. The actual inference measurements below come from the local build.
+
+The previous [rc.15 release](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.15) and [manifest](docs/previous-deployment.json) remain available. Both new Git bundles recovered cleanly. Anonymous downloads of all seven release assets matched the local files.
+
+## Prepublication tests
+
 The published runtime archive differs from the tested candidate only in README.md, QUICKSTART.md and RECOVERY.md. See [the package digest](docs/Dependency.md).
 
 On 4053c79 with cba3248, one WebKit tab using iPhone 15 emulation passed the same ten offline turns with the cached Qwen2.5 1.5B model. Four calls included two classifications and two chat drafts. The two-word title was “Luminous Fox” and the corrected title was “Luminous Owl”. Both were accepted on the first attempt. The coordinator recalled the edit in 56 ms without generation, resumed the fictional DS310 plan at four credits per term and identified the sample sources. Zero observed external requests. No physical iPhone trial.

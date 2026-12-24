@@ -4,6 +4,8 @@
 
 [Open Fieldnote](https://barros-fieldnote.netlify.app/open.html) · [Read the live manifest without starting AI](https://barros-fieldnote.netlify.app/version.json) · [Fieldnote rc.18](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.18) · [CognitionForge rc.10](https://github.com/Apotheosys1982/barros-cognitionforge/tree/v0.1.0-rc.10)
 
+The [deployment receipt](BLACKBOX.md) records the exact tested tags. For a hosted comparison, check the release tag against docs/deployed.json. Documentation commits on main can follow deployment.
+
 Follow a message from src/app.js to src/explore.js and the installed runtime’s conversation controller. Read docs/Dependency.md for the package digest and docs/Reviewer.md for reproducible tests. Fieldnote owns academic records, UI, product facts and worker transport. Shared conversation decisions and draft checks belong upstream. Keep reviewed and sample data separate.
 
 For authorized releases, publish the source, agent instructions, versioned GitHub release, checksums and recovery bundle. Deploy the same tagged Fieldnote build to the existing Netlify project with its bounded function. Verify the public URL, live manifest, runtime digest and test results. Do not mark a release complete on local tests alone.
