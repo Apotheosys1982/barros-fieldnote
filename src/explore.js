@@ -216,10 +216,7 @@ const productClaim=/\b(?:fieldnote|cognition ?forge|barros|(?:i|we) (?:was|were|
 async function smallTalk(question,ask){
  if(academic.test(question))return
  if(!ask)return 'I can help with study planning now. Open-ended conversation needs local AI.'
- const raw=await ask()
- if(typeof raw!=='string'||/https?:|^\s*[[{]|\b(?:I|we)(?:’ve| have)? (?:saved|deleted|sent|scheduled|changed|updated)\b/i.test(raw))return
- if(/\b(?:[a-z]{2,5}\s*\d{3}|ucsd|miramar|credits?|tuition|admission|prerequisites?|acceptance rate|enrollment|transcripts?|financial aid)\b/i.test(raw))return
- return raw.trim().slice(0,900)
+ return ask()
 }
 // The domain supplies evidence labels and claim policy. CognitionForge
 // owns pointer lifetime, packet scope, draft review and resumable state.
@@ -231,6 +228,10 @@ function sourceOwner(r){
 }
 export const investigate=conversation({
  application,domain:subjects(concepts),answer,describe,smallTalk,sourceOwner,
- acceptDraft:({text})=>!productClaim.test(text),
+ repair:true,
+ // Enforce academic and product authority on the original draft, before
+ // extraction or rewrites. Trusted application paraphrases use their own hook.
+ acceptDraft:({text})=>text.length<=900&&!productClaim.test(text)&&
+   !/\b(?:[a-z]{2,5}\s*\d{3}|ucsd|miramar|credits?|tuition|admissions?|prerequisites?|acceptance rate|enrollment|transcripts?|financial aid|transferable|transfer credit|degree requirements?|guaranteed admission|course equivalenc\w*)\b/i.test(text),
  replyMetadata:{revision,catalog:pack.sha256}
 })

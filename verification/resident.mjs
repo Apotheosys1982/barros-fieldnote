@@ -74,10 +74,11 @@ try{
    const trace=JSON.parse(await row.getAttribute('data-workspace')).trace
    const generated=await page.evaluate(n=>probe.done.slice(n),before)
    const history=trace.calls?await page.evaluate(()=>probe.history.at(-1)):null
-   console.log(JSON.stringify({q,answer,calls:trace.calls,generated,history,ms:Date.now()-start}))
+   const review=trace.dialogue?.attempts
+   console.log(JSON.stringify({q,answer,calls:trace.calls,generated,history,review,ms:Date.now()-start}))
    if(pattern)assert.match(answer,pattern)
    if(count!==undefined){assert.equal(trace.calls,count);assert.equal(generated.length,count)}
-   return {answer,history}
+   return {answer,history,calls:trace.calls,review}
  }
  if(process.argv.includes('--continuity')){
    // Keep all turns for semantic review even if a particular assertion fails.
@@ -98,7 +99,13 @@ try{
    assert.match(turns[2].answer,/before enrolling/i)
    assert.match(turns[3].answer,/DS101[\s\S]*DS220/)
    assert.match(turns[4].answer,/Term 4.*DS310/)
-   assert.deepEqual(turns.slice(5,8).map(t=>t.history),[0,1,2])
+   assert.deepEqual(turns.slice(5,8).map(t=>t.history),[0,1,null])
+   for(const t of turns.slice(5,7)){
+     assert.ok(t.calls>=1&&t.calls<=2)
+     assert.equal(t.review.length,t.calls)
+     assert.equal(t.answer.trim().split(/\s+/).length,2)
+   }
+   assert.equal(turns[7].calls,0)
    assert.match(turns[6].answer,/owl/i)
    assert.match(turns[7].answer,/fox[\s\S]*owl/i)
    assert.match(turns[8].answer,/Term 5.*DS310/)

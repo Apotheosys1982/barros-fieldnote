@@ -120,7 +120,12 @@ async function load(allow){
         break
       case 'restart':case 'chunk':break // buffer until validation
       case 'empty':case 'length':job?.reply?.(null);break
-      case 'done':metrics=d;stats();job?.reply?.(d.answer);break
+      case 'done':{
+        const {answer,...usage}=d
+        metrics=usage;stats()
+        job?.reply?.(answer)
+        break
+      }
       case 'error':fail(d.message);break
     }
   }

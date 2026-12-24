@@ -75,7 +75,16 @@ await turn('I’m not in school yet. I’m interested in learning AI.',/before e
 await turn('Plan DS310 at 7 credits per term.',/Term 4/)
 await turn('Off topic, give a fox puzzle game a two-word title.',/Fox/,'Fox Cove')
 await turn('Actually, make the fox an owl. What’s a better title now?',/Owl/,'Owl Cove')
-await turn('What animal did I start with, and what did I change it to?',/fox.*owl/i,'From a fox to an owl.')
+// The controller has the user edit and needs no untrusted paraphrase.
+const recalled=await turn('What animal did I start with, and what did I change it to?',/fox.*owl/i,'Incorrect')
+assert.equal(recalled.workspace.trace.calls,0)
+assert.equal(recalled.workspace.trace.events[0].operation,'recall-change')
+assert.deepEqual(calls.slice(-2).map(p=>[p.kind,p.recent.length]),[['chat',0],['chat',1]])
+// Independently exercise an open-ended third chat call with two prior pairs.
+context=recalled.context
+await turn('New topic, suggest a dessert.',/cake/,'Lemon cake.')
+await turn('Can you make it fruity?',/berries/,'Add berries.')
+await turn('How would I serve that?',/slices/,'Serve in slices.')
 assert.deepEqual(calls.slice(-3).map(p=>[p.kind,p.recent.length]),[['chat',0],['chat',1],['chat',2]])
 assert(!calls.at(-1).receipt)
 await turn('Back to the plan. What if four credits per term?',/Term 5.*DS310/)

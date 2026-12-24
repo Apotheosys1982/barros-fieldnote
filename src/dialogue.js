@@ -34,6 +34,17 @@ export function messagesFor(payload,phone=false){
    const facts=safe(host.summary)
    const task=host.task==='analogy'?'Use a familiar comparison, such as a guidebook or map.':'Use the requested style.'
    messages.push({role:'user',content:request+'\n'+task+' Explain this in one sentence, including the name and catalog: '+facts})
- }else messages.push({role:'user',content:request})
+ }else{
+   // Only controller-derived fields are rendered. Do not replay rejected
+   // model output or turn a user's text into a system instruction.
+   const hints=[]
+   if(payload.repair)hints.push('Give one new, specific answer. Do not repeat the question or explain your choice.')
+   if(payload.format){
+     const {item,words,replacement}=payload.format
+     hints.push('Return only the '+item+' in exactly '+words+' words. No explanation.')
+     if(replacement)hints.push('Include the word '+safe(replacement.to)+' instead of '+safe(replacement.from)+'.')
+   }
+   messages.push({role:'user',content:[request,...hints].join('\n')})
+ }
  return messages
 }
