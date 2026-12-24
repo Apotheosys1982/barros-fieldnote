@@ -7,7 +7,10 @@ John P. Barros III requested explainable provenance, an institutional review per
 3. A Miramar follow-up selected the product overview instead of the specific citation. Separating last evidence owner from active task restored the recorded prerequisite check.
 4. A colloquial biology interest missed the self-study resources. The intake now recognizes that interest construction. The source follow-up checks the independent reading list.
 5. A broader check found that ordinary phrases could trigger credit planning and that one type of product question could crowd out another. The guide checks for a relevant academic referent, keeps separate subject and evidence roles and composes compatible facts.
-6. See [verification](BLACKBOX.md) for the scope of the candidate tests. Human acceptance is separate.
+6. Repeated tests used distinct origins and duplicated cached weights. The operator directed one tab and same-origin reloads. Codex pinned the model test origin, blocked weight downloads in routine verification, removed routine cache deletion and isolated the destructive benchmarks. A warm reload and offline generation succeeded.
+7. An initial Chrome offline check caught a loopback request during startup. Waiting for service worker control, fonts and network idle before the offline boundary preserved the zero-request assertion. Chrome and WebKit passed the rerun.
+8. Two Qwen food answers were too generic despite passing topic checks. Keep this limitation open.
+9. See [verification](BLACKBOX.md) for the scope of the candidate tests. Human acceptance is separate.
 
 # FN-KNOWLEDGE-003 · Implementation ledger
 

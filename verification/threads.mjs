@@ -1,3 +1,4 @@
+import {cacheOnly,modelPort} from './model-session.mjs'
 // Synthetic trials only. No page telemetry outside the disposable browser.
 import {webkit,chromium,devices} from 'playwright-core'
 import {serve} from './serve.mjs'
@@ -5,11 +6,12 @@ import {threads} from './dialogue.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-const local=process.argv[2]?null:await serve()
+const local=process.argv[2]?null:await serve(process.env.MODEL_OFF?undefined:modelPort())
 const base=local?.url||process.argv[2]
 const mobile=!process.env.DESKTOP
 const off=!!process.env.MODEL_OFF
 const ctx=await (mobile?webkit:chromium).launchPersistentContext('',{...(mobile?devices['iPhone 15']:{channel:'chrome'}),headless:true,reducedMotion:'reduce'})
+await cacheOnly(ctx)
 const page=ctx.pages()[0]
 const errors=[],http=[]
 let offline=false
@@ -49,6 +51,9 @@ try{
  await page.goto(base+'chat.html');await page.click('#accept')
  if(!off)await page.waitForFunction(()=>document.querySelector('#status span').textContent==='Local AI ready',null,{timeout:430000})
  console.log(await page.textContent('#build-info'))
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller)
+ await page.evaluate(async()=>{await document.fonts.ready})
+ await page.waitForLoadState('networkidle')
  await ctx.setOffline(true);offline=true
  for(const [i,t] of threads.entries())await run('thread'+i,t)
  if(!off)await run('procedure-aside',[

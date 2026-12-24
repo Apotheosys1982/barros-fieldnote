@@ -1,10 +1,12 @@
+import {cacheOnly,modelPort} from './model-session.mjs'
 import {webkit,chromium,devices} from 'playwright-core'
 import {serve} from './serve.mjs'
 import assert from 'node:assert/strict'
-const local=process.argv[2]?null:await serve()
+const local=process.argv[2]?null:await serve(modelPort())
 const base=local?.url||process.argv[2]
 const mobile=!process.env.DESKTOP
 const ctx=await (mobile?webkit:chromium).launchPersistentContext('',{...(mobile?devices['iPhone 15']:{channel:'chrome'}),headless:true,reducedMotion:'reduce'})
+await cacheOnly(ctx)
 const page=ctx.pages()[0]
 const requests=[]
 let offline=false

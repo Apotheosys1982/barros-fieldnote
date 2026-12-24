@@ -1,12 +1,12 @@
 # Fieldnote contributor instructions
 
-Respect the proprietary runtime terms in vendor/CognitionForge-LICENSE.txt. Start with README.md, docs/Restore.md, BLACKBOX.md and CHANGELOG.md. Keep the three local ShieldCN badges and sources. For each release refresh the README highlights, changelog and GitHub release notes together. Preserve the versioned runtime boundary, protect user data and keep inference optional. Use disposable profiles for browser tests. Publish only when authorized.
+Respect the proprietary runtime terms in vendor/CognitionForge-LICENSE.txt. Start with README.md, docs/Restore.md, BLACKBOX.md and CHANGELOG.md. Keep the three local ShieldCN badges and sources. For each release refresh the README highlights, changelog and GitHub release notes together. Preserve the versioned runtime boundary, protect user data and keep inference optional. Use disposable profiles for tests with inference disabled or simulated. Publish only when authorized.
 
-Read README.md, docs/Dependency.md and docs/Restore.md. Use the locked archive. Keep the UI, privacy controls and acceptance history independent of CognitionForge. Run the consumer and discovery checks for discovery, sources, gaps and denial. Keep private evidence outside exports. Full browser tests download model assets. Preserve ShieldCN artwork and verify the candidate tree. Release requires operator approval.
+Read README.md, docs/Dependency.md and docs/Restore.md. Use the locked archive. Keep the UI, privacy controls and acceptance history independent of CognitionForge. Run the consumer and discovery checks for discovery, sources, gaps and denial. Keep private evidence outside exports. Cold benchmarks are gated. Preserve ShieldCN artwork and verify the candidate tree. Release requires operator approval.
 
 For 0.2.1-rc.7 run the welcome and intake checks in docs/Restore.md and preserve the Qwen manifest and integrity checks. Keep opt-out across model changes. Check both startup and model-free use, record inference counts, and run the model-change comparison only after independent regression for each worker. Publish only dist to hosting. Publication of a source repository is a separate decision.
 
-See docs/Dependency.md for application facts and delegation. Run verification/product.mjs, verification/host-ui.mjs and verification/thinking.mjs with Node. Live inference qualification uses verification/live-product.mjs in a disposable profile. Preserve the authority of the current settings, catalog and coordinator.
+See docs/Dependency.md for application facts and delegation. Run verification/product.mjs, verification/host-ui.mjs and verification/thinking.mjs with Node. Use the cached inference workflow below. Preserve the authority of the current settings, catalog and coordinator.
 
 
 ## FN-KNOWLEDGE-003
@@ -16,3 +16,7 @@ Read docs/Knowledge.md and the packaged runtime contract. Keep sample calculatio
 ## Product and reviewer knowledge
 
 Read docs/Reviewer.md. Use the public profile and approved links. Do not infer credentials, prices, partners, personal information or compliance. A new product fact needs an evidence owner and a test. Check both the general source question and the specific follow-up after a course. Run npm run reviewer after building. Keep worker simulations separate from live inference.
+
+## Reuse the model
+
+For real Qwen tests, use one dedicated test profile, one stable origin and one tab. Refresh that tab to load the cached model after a build. Use npm run reviewer:live -- --interactive for additional synthetic turns. Do not change ports, create new profiles, use preview URLs for model tests, or clear weights to get around a cache miss. Stop and report the miss. Leave personal browsers alone. Never run download or removal benchmarks without separate explicit operator authorization. See docs/Restore.md for the test commands.

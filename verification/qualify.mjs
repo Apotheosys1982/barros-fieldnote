@@ -1,3 +1,4 @@
+import {requireColdTest} from './model-session.mjs'
 import {chromium} from 'playwright-core'
 import {execFileSync} from 'node:child_process'
 import {readFileSync,writeFileSync,mkdirSync,readdirSync} from 'node:fs'
@@ -11,7 +12,7 @@ import challenge from './challenge.json' with {type:'json'}
 import contrast from './contrast.json' with {type:'json'}
 import investigations from './investigations.json' with {type:'json'}
 const tests=[...prior,...challenge,...contrast,...investigations]
-const {server,url}=await serve()
+const {server,url}=await serve(requireColdTest(),'cold')
 const dir=process.env.FIELD_OUT||'verification/latest'
 mkdirSync(dir,{recursive:true})
 const hash=path=>createHash('sha256').update(readFileSync(path)).digest('hex')

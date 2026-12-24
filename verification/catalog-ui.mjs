@@ -1,12 +1,14 @@
+import {cacheOnly,modelPort} from './model-session.mjs'
 import {webkit,chromium,devices} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {serve} from './serve.mjs'
 import {scenario} from './scenario.mjs'
 const model=!!process.env.LOCAL_QWEN
-const {server,url}=await serve()
+const {server,url}=await serve(model?modelPort():undefined)
 try{
  for(const mobile of model?[true]:[false,true]){
   const ctx=await (mobile?webkit:chromium).launchPersistentContext('',{...mobile?devices['iPhone 15']:{channel:'chrome'},headless:true,reducedMotion:'reduce'})
+  await cacheOnly(ctx)
   try{
    const page=ctx.pages()[0],http=[],external=[],errors=[]
    let offline=false
@@ -69,11 +71,6 @@ try{
     await ask('How should I approach this major?',/major|degree|course/)
     console.log('inference',await page.evaluate(()=>events.filter(e=>e.type==='done')))
     assert.ok(await page.evaluate(()=>events.some(e=>e.type==='done')))
-    if(!process.env.FIELD_PORT||process.env.FIELD_PORT==='0')await page.evaluate(async()=>{
-      const root=await navigator.storage.getDirectory()
-      const cache=await root.getDirectoryHandle('cache')
-      await cache.removeEntry('fieldnote-qwen25-1.5b-5ede348e.gguf')
-    })
    }
    assert.deepEqual(http,[])
    console.log('offline outgoing requests',http.length,'gateway',external)

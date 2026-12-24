@@ -1,11 +1,13 @@
+import {cacheOnly,modelPort} from './model-session.mjs'
 // Exercise the same UI with a cold deterministic guide and a ready cached worker.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {serve} from './serve.mjs'
-const local=process.argv[2]?null:await serve()
+const local=process.argv[2]?null:await serve(modelPort())
 const url=local?.url||process.argv[2]
 const questions=['I am a prospective student curious about machine learning.','Which classes fit my interests?']
 const ctx=await chromium.launchPersistentContext('',{channel:'chrome',headless:true})
+await cacheOnly(ctx)
 const p=ctx.pages()[0]
 const report={runs:[],errors:[]}
 let during=false
@@ -46,7 +48,8 @@ try{
  await run('conversation-on',interruption)
  await run('unmatched',['I want to learn to estimate how many visitors will arrive next winter.'])
  await run('open',['Explain evaporation in one sentence.'])
- await p.click('#setup');await p.click('#remove')
+ // Disable inference without deleting the shared model cache. Removal belongs to the cold suite.
+ await p.evaluate(()=>localStorage.setItem('fieldnote-gemma-v1','no'))
  await p.waitForFunction(()=>localStorage.getItem('fieldnote-gemma-v1')==='no')
  await ctx.setOffline(false);await p.reload();await p.click('#accept')
  assert.equal(await p.innerText('#setup span'),'Study guide')

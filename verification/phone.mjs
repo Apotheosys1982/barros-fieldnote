@@ -1,9 +1,11 @@
+import {requireColdTest} from './model-session.mjs'
 import {webkit,devices} from 'playwright-core'
 import {serve} from './serve.mjs'
 import assert from 'node:assert/strict'
 import {phoneModel} from '../src/phone-model.js'
-const local=process.argv[2]?null:await serve()
-const base=local?.url||process.argv[2]
+if(process.argv[2])throw Error('Cold-start tests require an isolated local origin.')
+const local=await serve(requireColdTest(),'cold')
+const base=local.url
 const ctx=await webkit.launchPersistentContext('',{...devices['iPhone 15'],headless:true})
 const page=ctx.pages()[0]
 const errors=[],network=[]

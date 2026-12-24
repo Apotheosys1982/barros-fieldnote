@@ -1,3 +1,12 @@
+# Fieldnote 0.2.1-rc.16 · Candidate verification
+
+Tested application commit ae945b4 with CognitionForge 0.1.0-rc.8. The preview manifest and open.js SHA-256 matched the local build. No production change or physical iPhone acceptance.
+
+- In Playwright WebKit with iPhone 15 emulation, one tab loaded the existing Qwen2.5 1.5B model in 4.744 s and reloaded it in 4.552 s. Both worker reports confirmed a warm cache and the pinned 752,880,160-byte model digest. The test blocked model downloads. All 11 offline turns completed, including three actual generations. No external requests were observed. The source, author and pilot answers used zero inference calls. Source follow-up identified the UCSD record. After unrelated turns, the assistant resumed the UCSD topic and subsequently recalculated the fictional schedule.
+- The dinner suggestion and follow-up repeated the premise without concrete advice. They passed the topic checks but failed a usefulness review. General conversation quality remains open.
+- The local suite passed including 315 scheduler combinations, 34 reviewer cases per configuration (disabled and simulated), and 40 offline reviewer UI turns. The disabled conversation suite passed 23 turns each on Chrome and WebKit after waiting for shell readiness. Both destructive benchmarks refused to start without authorization. No fresh download benchmark or desktop neural comparison was run.
+- Run the [cached checks](docs/Restore.md) separately from the [reviewer fixtures](docs/Reviewer.md). The following receipts describe earlier releases.
+
 # Fieldnote 0.2.1-rc.15 · FN-KNOWLEDGE-003 public prerelease
 
 GitHub publication and Netlify deployment authorized. The licensed release archive replaces the candidate package metadata and documentation without changing the browser application logic. The previous production release used 9423e09 with runtime dd06953. The candidate code at e441817 uses the rc.8 runtime package from 5861d30. See [scope](docs/Knowledge.md), [implementation ledger](LEDGER.md) and [recovery](docs/Restore.md). Evidence was collected on macOS with Node 22.22.3, Chrome 159 and Playwright WebKit with an iPhone 15 profile. No physical iPhone or Safari acceptance.

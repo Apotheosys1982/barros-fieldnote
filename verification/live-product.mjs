@@ -1,3 +1,4 @@
+import {cacheOnly,modelPort} from './model-session.mjs'
 // Use only a disposable profile created for this test. Runs offline after startup.
 import {webkit,devices} from 'playwright-core'
 import {serve} from './serve.mjs'
@@ -5,8 +6,9 @@ import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {question} from './product.mjs'
 import assert from 'node:assert/strict'
-const {server,url}=await serve()
+const {server,url}=await serve(modelPort())
 const ctx=await webkit.launchPersistentContext(process.env.TEST_PROFILE||'',{...devices['iPhone 15'],headless:true,reducedMotion:'reduce',serviceWorkers:'block'})
+await cacheOnly(ctx)
 const page=ctx.pages()[0]
 const network=[],errors=[]
 let offline=false
