@@ -27,7 +27,7 @@ try{
  },phoneModel.file)
  assert.equal(size,phoneModel.size,'No complete cached model at '+url+' — stopped before boot. Downloads disabled.')
  await page.addInitScript(()=>{
-   window.probe={loads:0,sent:[],done:[]}
+   window.probe={loads:0,sent:[],done:[],history:[]}
    window.Worker=class extends Worker{
      constructor(...args){
        super(...args)
@@ -38,7 +38,7 @@ try{
      }
      postMessage(d,...args){
        if(d.type==='load')probe.loads++
-       if(d.q)probe.sent.push(d.q.kind||'procedure')
+       if(d.q){probe.sent.push(d.q.kind||'procedure');probe.history.push(d.q.recent?.length??null)}
        return super.postMessage(d,...args)
      }
    }
@@ -65,6 +65,7 @@ try{
  await ctx.setOffline(true)
  const rows=page.locator('article[data-route]')
  async function ask(q,pattern,count){
+   const start=Date.now()
    const row=rows.nth(await rows.count())
    const before=await page.evaluate(()=>probe.done.length)
    await page.fill('textarea',q)
@@ -72,22 +73,50 @@ try{
    const answer=await row.locator('span').innerText({timeout:95000})
    const trace=JSON.parse(await row.getAttribute('data-workspace')).trace
    const generated=await page.evaluate(n=>probe.done.slice(n),before)
-   console.log(JSON.stringify({q,answer,calls:trace.calls,generated}))
+   const history=trace.calls?await page.evaluate(()=>probe.history.at(-1)):null
+   console.log(JSON.stringify({q,answer,calls:trace.calls,generated,history,ms:Date.now()-start}))
    if(pattern)assert.match(answer,pattern)
    if(count!==undefined){assert.equal(trace.calls,count);assert.equal(generated.length,count)}
+   return {answer,history}
  }
- await ask('Where do you get your data from?',/UCSD.*Miramar.*fictional/,0)
- await ask('Who developed this prototype?',/John P. Barros III.*Codex/,0)
- await ask('What about a pilot at our institution?',/hypothetical/,0)
- await ask('UCSD CSE 12',/CSE 8B or CSE 11/,0)
- await ask('Can you cite that?',/General Catalog/,0)
- await ask('Off topic, suggest a vegetarian dinner with beans.',/bean|taco|chili|soup|salad/i,1)
- await ask('How could I make it spicier?',/spic|pepper|chili|chilli|cayenne|jalape|sauce/i,1)
- await ask('Where were we?',/UCSD/,0)
- await page.click('#clear')
- await ask('Plan DS310 at 7 credits per term.',/Term 4/,0)
- await ask('What is the capital of Japan?',/Tokyo/i,1)
- await ask('What if four credits per term?',/Term 5.*DS310/,0)
+ if(process.argv.includes('--continuity')){
+   // Keep all turns for semantic review even if a particular assertion fails.
+   const turns=[]
+   for(const q of [
+    "Hi",
+    "Good, and you?",
+    "I’m not in school yet. I’m interested in learning AI.",
+    "What courses are related to my field of interests?",
+    "Plan DS310 at 7 credits per term.",
+    "Off topic, I'm making a puzzle game about a fox in a lighthouse. Give it a two-word title.",
+    "Actually, make the fox an owl. What's a better title now?",
+    "What animal did I start with, and what did I change it to?",
+    "Back to the plan. What if four credits per term?",
+    "Where did you get those requirements?"
+])turns.push(await ask(q))
+   assert.match(turns[1].answer,/thanks for asking/i)
+   assert.match(turns[2].answer,/before enrolling/i)
+   assert.match(turns[3].answer,/DS101[\s\S]*DS220/)
+   assert.match(turns[4].answer,/Term 4.*DS310/)
+   assert.deepEqual(turns.slice(5,8).map(t=>t.history),[0,1,2])
+   assert.match(turns[6].answer,/owl/i)
+   assert.match(turns[7].answer,/fox[\s\S]*owl/i)
+   assert.match(turns[8].answer,/Term 5.*DS310/)
+   assert.match(turns[9].answer,/Fictional edition/)
+ }else{
+   await ask('Where do you get your data from?',/UCSD.*Miramar.*fictional/,0)
+   await ask('Who developed this prototype?',/John P. Barros III.*Codex/,0)
+   await ask('What about a pilot at our institution?',/hypothetical/,0)
+   await ask('UCSD CSE 12',/CSE 8B or CSE 11/,0)
+   await ask('Can you cite that?',/General Catalog/,0)
+   await ask('Off topic, suggest a vegetarian dinner with beans.',/bean|taco|chili|soup|salad/i,1)
+   await ask('How could I make it spicier?',/spic|pepper|chili|chilli|cayenne|jalape|sauce/i,1)
+   await ask('Where were we?',/UCSD/,0)
+   await page.click('#clear')
+   await ask('Plan DS310 at 7 credits per term.',/Term 4/,0)
+   await ask('What is the capital of Japan?',/Tokyo/i,1)
+   await ask('What if four credits per term?',/Term 5.*DS310/,0)
+ }
  if(process.argv.includes('--interactive')){
    console.log('Testing offline in the same tab. Synthetic questions only. /clear starts a new conversation. /quit closes.')
    const input=createInterface({input:process.stdin})

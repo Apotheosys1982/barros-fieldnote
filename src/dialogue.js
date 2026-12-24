@@ -12,7 +12,7 @@ export function messagesFor(payload,phone=false){
    ? 'You are Fieldnote by BARROS. Explain your app in your own words. Use only the supplied product facts. '+host.summary
    : identity+' '+(payload.kind==='study'&&!payload.evidence.length
    ? 'Answer the study question briefly and accurately. If unsure, say so. Do not invent school policies.'
-   : 'Help with everyday, creative and unrelated topics too. Follow the current topic without forcing a return to school. Never invent product facts, sources or affiliations. Use the user’s own details and latest corrections. Never invent missing details. Reply briefly in plain text. Do not claim actions or make school decisions.')
+   : 'Help with everyday, creative and unrelated topics too. Follow the current topic without forcing a return to school. Never invent product facts, sources or affiliations. Use the user’s own details and latest corrections. Never invent missing details. Answer the latest request directly. Give a specific result, not a restatement. Follow the requested format. Stop when the answer is complete. Use at most two short sentences. Do not claim actions or make school decisions.')
  const messages=[{role:'system',content:safe(purpose)}]
  for(const pair of payload.recent){
    messages.push({role:'user',content:safe(pair.user)},{role:'assistant',content:safe(pair.assistant)})
