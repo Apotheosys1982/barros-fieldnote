@@ -1,12 +1,12 @@
 # Fieldnote changelog
 
-## Candidate · Fieldnote 0.2.1-rc.18 with CognitionForge 0.1.0-rc.10
+## Fieldnote 0.2.1-rc.18 with CognitionForge 0.1.0-rc.10
 
-The controller can ask for a revised chat draft once, withhold unsupported claims about the app and answer explicit corrections from recent user messages. Rejected drafts stay out of the conversation. See [the review checks](docs/Reviewer.md) for limits. This is a local candidate.
+The controller can ask for a revised chat draft once, withhold unsupported claims about the app and answer explicit corrections from recent user messages. Rejected drafts stay out of the conversation. See [the review checks](docs/Reviewer.md) for limits.
 
 ## Candidate · Fieldnote 0.2.1-rc.17 with CognitionForge 0.1.0-rc.9
 
-A follow-up can stay with the current conversation while a previous study plan waits. The runtime now manages which exchanges go to local AI and keeps the last source separate from the active task. Fieldnote supplies its own catalog rules and checks claims about the product. The build checks the pinned archive against the lockfile. See the [paired verification notes](BLACKBOX.md). This is a local candidate.
+A follow-up can stay with the current conversation while a previous study plan waits. The runtime now manages which exchanges go to local AI and keeps the last source separate from the active task. Fieldnote supplies its own catalog rules and checks claims about the product. The build checks the pinned archive against the lockfile. See the [paired verification notes](BLACKBOX.md).
 
 ## What’s new in Fieldnote 0.2.1-rc.16
 

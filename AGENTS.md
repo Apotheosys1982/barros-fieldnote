@@ -1,5 +1,13 @@
 # Fieldnote contributor instructions
 
+## Start here
+
+[Open Fieldnote](https://barros-fieldnote.netlify.app/open.html) · [Read the live manifest without starting AI](https://barros-fieldnote.netlify.app/version.json) · [Fieldnote rc.18](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.18) · [CognitionForge rc.10](https://github.com/Apotheosys1982/barros-cognitionforge/tree/v0.1.0-rc.10)
+
+Follow a message from src/app.js to src/explore.js and the installed runtime’s conversation controller. Read docs/Dependency.md for the package digest and docs/Reviewer.md for reproducible tests. Fieldnote owns academic records, UI, product facts and worker transport. Shared conversation decisions and draft checks belong upstream. Keep reviewed and sample data separate.
+
+For authorized releases, publish the source, agent instructions, versioned GitHub release, checksums and recovery bundle. Deploy the same tagged Fieldnote build to the existing Netlify project with its bounded function. Verify the public URL, live manifest, runtime digest and test results. Do not mark a release complete on local tests alone.
+
 Respect the proprietary runtime terms in vendor/CognitionForge-LICENSE.txt. Start with README.md, docs/Restore.md, BLACKBOX.md and CHANGELOG.md. Keep the three local ShieldCN badges and sources. For each release refresh the README highlights, changelog and GitHub release notes together. Preserve the versioned runtime boundary, protect user data and keep inference optional. Use disposable profiles for tests with inference disabled or simulated. Publish only when authorized.
 
 Read README.md, docs/Dependency.md and docs/Restore.md. Use the locked archive. Keep the UI, privacy controls and acceptance history independent of CognitionForge. Run the consumer and discovery checks for discovery, sources, gaps and denial. Keep private evidence outside exports. Cold benchmarks are gated. Preserve ShieldCN artwork and verify the candidate tree. Release requires operator approval.

@@ -1,6 +1,6 @@
 # San Diego computer science guide
 
-Fieldnote 0.2.1-rc.16 uses CognitionForge 0.1.0-rc.8. Ask “Show catalog coverage”, “What does CSE 12 require at UCSD?”, “What if I start at Miramar?” or “Where did that come from?” No search toggle is required.
+Fieldnote 0.2.1-rc.18 uses CognitionForge 0.1.0-rc.10. Ask “Show catalog coverage”, “What does CSE 12 require at UCSD?”, “What if I start at Miramar?” or “Where did that come from?” No search toggle is required.
 
 ## What the guide can establish
 

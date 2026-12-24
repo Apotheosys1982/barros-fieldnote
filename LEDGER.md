@@ -45,3 +45,5 @@ Codex verified the public parent 9423e09 and runtime dd06953 and retained both h
 | An initial two-class example left an avoidable fifth term | Prioritized classes that unlock other requirements. The illustrated branch now fits four terms excluding GE. |
 
 Automated receipts are distinct from institutional review, physical iPhone testing and release approval. The operator authorized GitHub publication and restricted CognitionForge use. The operator subsequently authorized deployment of 25a9635. The preview and production checks passed after accounting separately for Netlify’s hosting markup and browser-dependent toolbar request. See [Netlify verification](BLACKBOX.md#netlify-verification).
+
+The rc.18 release pairs the approved application code with the rc.10 archive from 5068c89. Three documentation files changed in the archive. All runtime modules match the tested build. Release recovery uses the annotated version in the instructions and the previous public manifest remains in docs/previous-deployment.json.

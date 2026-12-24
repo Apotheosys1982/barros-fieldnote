@@ -1,4 +1,6 @@
-# Candidate review · Fieldnote 0.2.1-rc.18 and CognitionForge 0.1.0-rc.10
+# Release verification · Fieldnote 0.2.1-rc.18 and CognitionForge 0.1.0-rc.10
+
+The published runtime archive differs from the tested candidate only in README.md, QUICKSTART.md and RECOVERY.md. See [the package digest](docs/Dependency.md).
 
 On 4053c79 with cba3248, one WebKit tab using iPhone 15 emulation passed the same ten offline turns with the cached Qwen2.5 1.5B model. Four calls included two classifications and two chat drafts. The two-word title was “Luminous Fox” and the corrected title was “Luminous Owl”. Both were accepted on the first attempt. The coordinator recalled the edit in 56 ms without generation, resumed the fictional DS310 plan at four credits per term and identified the sample sources. Zero observed external requests. No physical iPhone trial.
 
@@ -6,7 +8,7 @@ Separate simulated Chrome and WebKit workers tested a bad title followed by a va
 
 # Fieldnote 0.2.1-rc.17 with CognitionForge 0.1.0-rc.9 · Local candidate
 
-Application 27ad434 and installed runtime 12d6380. The pinned archive and all 34 installed files matched the runtime checkout. See [dependency](docs/Dependency.md) and [reproduction](docs/Reviewer.md). Public versions remain rc.15 and rc.8.
+Application 27ad434 and installed runtime 12d6380. The pinned archive and all 34 installed files matched the runtime checkout. See [dependency](docs/Dependency.md) and [reproduction](docs/Reviewer.md). The public versions at the time of this earlier test were rc.15 and rc.8.
 
 One cached WebKit tab with iPhone 15 emulation completed the same 10 offline turns on the previous and revised pairs. On rc.16 with rc.8, the fox-to-owl correction went to an academic comparison, then recall returned AI courses. On the new pair, the three chat requests contained zero, one and two prior pairs. The assistant correctly recalled the original fox and its replacement, resumed DS310 at four credits per term and cited the fictional edition. Five Qwen calls included two interest classifications and three chat generations. The chat turns took 16.45, 9.42 and 6.89 seconds end to end on this Mac with other tests running. Zero external requests were observed. The initial title was one word instead of two. Later replies repeated themselves, miscounted words and ended mid-thought. This establishes continuity in the measured thread only. It does not establish reliable general chat, physical iPhone acceptance or a deployment.
 

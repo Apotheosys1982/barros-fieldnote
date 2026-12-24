@@ -1,8 +1,8 @@
 # Release dependency
 
-## Current local candidate
+## Published pair
 
-Fieldnote 0.2.1-rc.18 (4053c79) installs CognitionForge 0.1.0-rc.10 (cba3248). The archive SHA-256 is `4bb87b813d5355e44e79c403e98b1bc266b64d185f1048b2589df9d54b2b246d`. All 35 installed files matched the tested source revision. CognitionForge controls review and rewrite limits. Fieldnote supplies the academic and product policy and the local worker adapter.
+Fieldnote 0.2.1-rc.18 installs [CognitionForge 0.1.0-rc.10](https://github.com/Apotheosys1982/barros-cognitionforge/tree/v0.1.0-rc.10) (5068c89). The archive SHA-256 is `80d533007499c367922096d81ab5a9788cf3869e12efadbdb77c06506b56bfa2`. All 35 installed files matched the tested source revision. CognitionForge controls review and rewrite limits. Fieldnote supplies the academic and product policy and the local worker adapter.
 
 ## Earlier local candidate
 

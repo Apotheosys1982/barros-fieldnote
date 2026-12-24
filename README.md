@@ -2,11 +2,11 @@
 
 Explore a computer science pathway, check what a course requires and build a semester plan. Fieldnote works in your browser with a built-in guide and optional on-device AI.
 
-**Published baseline · [0.2.1-rc.15](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.15)** · [CognitionForge 0.1.0-rc.8](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.8) · [Changelog](CHANGELOG.md)
+**Latest prerelease · [0.2.1-rc.18](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.18)** · [CognitionForge 0.1.0-rc.10](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.10) · [Changelog](CHANGELOG.md)
 
 [Open Fieldnote on Netlify](https://barros-fieldnote.netlify.app/open.html) · [Check the live version](https://barros-fieldnote.netlify.app/version.json)
 
-The hosted demo runs **0.2.1-rc.15** with CognitionForge **0.1.0-rc.8**. You can try the San Diego catalog features directly in your browser.
+The hosted demo runs **0.2.1-rc.18** with CognitionForge **0.1.0-rc.10**. You can try the San Diego catalog features directly in your browser.
 
 <p align="center">
   <a href="docs/Start.md"><img src="docs/badges/start.svg" alt="Start Fieldnote locally"></a>
@@ -14,22 +14,14 @@ The hosted demo runs **0.2.1-rc.15** with CognitionForge **0.1.0-rc.8**. You can
   <a href="docs/Restore.md"><img src="docs/badges/restore.svg" alt="Restore and verify the application"></a>
 </p>
 
-## Candidate · Fieldnote 0.2.1-rc.18 with CognitionForge 0.1.0-rc.10
+## What’s new in Fieldnote 0.2.1-rc.18
 
-The controller can ask for a revised chat draft once, withhold unsupported claims about the app and answer explicit corrections from recent user messages. Rejected drafts stay out of the conversation. See [the review checks](docs/Reviewer.md) for limits. This is a local candidate.
+- **Check where an answer came from.** Ask about Fieldnote’s data, then request a citation after a particular course answer. The app distinguishes reviewed records, self-study resources and fictional examples.
+- **Return to a plan after a detour.** A side conversation can keep its own context while the original academic objective waits.
+- **Review before display.** CognitionForge checks drafts, can ask for one rewrite and can recall an explicit correction without another model call.
+- **Evaluate a campus pilot.** Ask about authorship, privacy, evidence, limitations and how to contact the developer.
 
-## Candidate · Fieldnote 0.2.1-rc.17 with CognitionForge 0.1.0-rc.9
-
-A follow-up can stay with the current conversation while a previous study plan waits. The runtime now manages which exchanges go to local AI and keeps the last source separate from the active task. Fieldnote supplies its own catalog rules and checks claims about the product. The build checks the pinned archive against the lockfile. See the [paired verification notes](BLACKBOX.md). This is a local candidate.
-
-## What’s new in Fieldnote 0.2.1-rc.16
-
-- **Ask where the data comes from.** See the reviewed UC San Diego and Miramar College sources, self-study resources and fictional examples separately. Ask “Can you cite that?” after a course answer to inspect its specific evidence.
-- **Meet the project.** Ask who created Fieldnote, what CognitionForge does, which features are proposals and where an academic advisor still needs to make a decision.
-- **Evaluate a campus pilot.** Ask about student data, system integration, accessibility review, test results, licensing or whom to contact. Fieldnote identifies the limits of its published evidence.
-- **Take a detour.** With local AI available, try brainstorming dinner ideas, then ask “Where were we?” to resume a plan. The study guide and project information work without model downloads.
-
-[Campus review guide](docs/Reviewer.md) · [Verification scope](BLACKBOX.md)
+[Agent instructions](AGENTS.md) · [Follow a conversation through the code](docs/Reviewer.md) · [Verify the runtime](docs/Dependency.md)
 
 ## Previous release · 0.2.1-rc.15
 
@@ -60,7 +52,7 @@ The separate Data Science and Visual Design examples remain fictional. For a sam
 Fieldnote includes the proprietary CognitionForge runtime. Public inspection does not grant a license to use that runtime. Read the [runtime terms](vendor/CognitionForge-LICENSE.txt) and [notices](NOTICE.md) before installing. Authorized users can start with Node.js 22.12 or newer and npm.
 
 ```sh
-git clone --branch v0.2.1-rc.15 https://github.com/Apotheosys1982/barros-fieldnote.git
+git clone --branch v0.2.1-rc.18 https://github.com/Apotheosys1982/barros-fieldnote.git
 cd barros-fieldnote
 npm ci
 npm run build
@@ -75,8 +67,8 @@ Messages stay on the device unless exported. Remember is optional. The gateway r
 
 Supported browsers automatically begin local AI setup. Allow about 986 MB for the desktop model or 753 MB for the mobile model, plus working memory. Cancel setup to use the built-in guide alone. Browser storage can be evicted. Avoid entering private student records.
 
-## Published rc.15 results and downloads
+## Verification and downloads
 
-The six-turn planning conversation passed in Chrome and a WebKit phone profile. All 315 scheduler checks passed. The first held-out review scored 7/10, the corrected rerun 10/10 and a separate set 11/11. On Netlify, Chrome and an emulated iPhone WebKit profile each passed 17 turns with local AI off, including an offline reload. All seven supported UCSD course lookups matched their reviewed records. Physical iPhone acceptance remains open.
+The cached Qwen test completed ten offline turns in a WebKit phone profile. It made four local inference calls with no observed external requests. The model-disabled test passed 23 turns each in Chrome and WebKit. All 315 scheduler cases passed. Physical iPhone acceptance remains open. Free-form answers can still be wrong.
 
-[Verification record](BLACKBOX.md) · [Engineering ledger](LEDGER.md) · [Source ZIP](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.15/Fieldnote-v0.2.1-rc.15.zip) · [Git bundle](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.15/Fieldnote.bundle) · [SHA-256 checksums](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.15/SHA256SUMS)
+[Verification record](BLACKBOX.md) · [Engineering ledger](LEDGER.md) · [Source ZIP](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.18/Fieldnote-v0.2.1-rc.18.zip) · [Git bundle](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.18/Fieldnote.bundle) · [SHA-256 checksums](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.18/SHA256SUMS)
