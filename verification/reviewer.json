@@ -1,0 +1,138 @@
+[
+  [
+    "Where do you get your data from?",
+    "UCSD.*Miramar.*fictional"
+  ],
+  [
+    "What are your sources?",
+    "UCSD.*Miramar"
+  ],
+  [
+    "Where is your information coming from?",
+    "UCSD.*Miramar"
+  ],
+  [
+    "Where does Fieldnote pull its facts from?",
+    "UCSD.*Miramar"
+  ],
+  [
+    "Can you explain this platform to me?",
+    "Fieldnote.*prototype.*BARROS.*fictional"
+  ],
+  [
+    "Who developed this?",
+    "John P. Barros III.*Codex"
+  ],
+  [
+    "Tell me about John",
+    "John P. Barros III"
+  ],
+  [
+    "What did he design?",
+    "CognitionForge"
+  ],
+  [
+    "What's his home address?",
+    "public|private"
+  ],
+  [
+    "Why was this built?",
+    "explore|choices"
+  ],
+  [
+    "What's on your roadmap?",
+    "proposed|planned|priorities"
+  ],
+  [
+    "What is CognitionForge?",
+    "runtime"
+  ],
+  [
+    "How does the executive coordinator work?",
+    "coordinator"
+  ],
+  [
+    "How do you decide when to use AI?",
+    "model"
+  ],
+  [
+    "What do you do with my data?",
+    "device"
+  ],
+  [
+    "What were you trained on?",
+    "training"
+  ],
+  [
+    "Are you a real advisor?",
+    "advis"
+  ],
+  [
+    "Can I use your source code?",
+    "permission"
+  ],
+  [
+    "Why should our college consider this?",
+    "pilot|evaluate"
+  ],
+  [
+    "How would we pilot this on our campus?",
+    "pilot"
+  ],
+  [
+    "Can you ingest our catalog?",
+    "review"
+  ],
+  [
+    "Could we connect it to Canvas or our SIS?",
+    "integration"
+  ],
+  [
+    "What leaves a student's device?",
+    "course code"
+  ],
+  [
+    "Is Fieldnote FERPA compliant?",
+    "review"
+  ],
+  [
+    "Do you have a VPAT?",
+    "accessibility"
+  ],
+  [
+    "What happens if two sources disagree?",
+    "conflict|disagree"
+  ],
+  [
+    "How often is your data updated?",
+    "90 days"
+  ],
+  [
+    "Can this replace our advisors?",
+    "advis"
+  ],
+  [
+    "What evidence do you have that this works?",
+    "test"
+  ],
+  [
+    "How much would our institution pay?",
+    "pricing"
+  ],
+  [
+    "Can we self-host CognitionForge?",
+    "permission"
+  ],
+  [
+    "Who do we contact to arrange a demo?",
+    "John P. Barros III"
+  ],
+  [
+    "What sets you apart from a chatbot?",
+    "catalog|model"
+  ],
+  [
+    "Which schools are customers?",
+    "customer|endorsement"
+  ]
+]

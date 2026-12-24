@@ -1,3 +1,14 @@
+# Fieldnote 0.2.1-rc.16 · Product evidence and conversation
+
+John P. Barros III requested explainable provenance, an institutional review perspective and general conversation alongside advising preparation. Codex implemented the product profile, context handling and tests. Product statements are limited to public project information.
+
+1. On rc.15 a question about data origin reached open chat while a paraphrase reached app facts. A replayed contradictory draft passed. Inspection found the worker left out the summary describing the reviewed sources. The source command could also default to the fictional catalog.
+2. The first change clipped a previous scope description in the analogy check. Supplying the summary directly in the system instruction restored it.
+3. A Miramar follow-up selected the product overview instead of the specific citation. Separating last evidence owner from active task restored the recorded prerequisite check.
+4. A colloquial biology interest missed the self-study resources. The intake now recognizes that interest construction. The source follow-up checks the independent reading list.
+5. A broader check found that ordinary phrases could trigger credit planning and that one type of product question could crowd out another. The guide checks for a relevant academic referent, keeps separate subject and evidence roles and composes compatible facts.
+6. See [verification](BLACKBOX.md) for the scope of the candidate tests. Human acceptance is separate.
+
 # FN-KNOWLEDGE-003 · Implementation ledger
 
 ## Operator direction

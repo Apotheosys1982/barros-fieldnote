@@ -1,4 +1,5 @@
 import {investigatePublic} from './sandiego/investigate.js'
+import {citationFor} from './product.js'
 import {application} from './application.js'
 import {subjects,orient} from './subjects.js'
 import {deviceFact} from './device.js'
@@ -6,7 +7,7 @@ import {deviceFact} from './device.js'
 import {planning} from './planning.js'
 import {registry,runtime,conversation} from '@barros/cooperative-runtime'
 import {investigateFieldnote, revision} from '@barros/cooperative-runtime/fieldnote'
-import {clean,pack,record,ref,prerequisites,includes} from './knowledge.js'
+import {classify,clean,pack,record,ref,prerequisites,includes} from './knowledge.js'
 
 const concepts=[
  ['artificial intelligence',['ai','a i','artificial intelligence','machine learning','deep learning','neural networks'],['prediction','modeling']],
@@ -100,7 +101,12 @@ async function answer(question,previous={},options={}){
  const q=clean(question)
  const fact=deviceFact(q,previous)
  if(fact)return fact
- const reviewed=await investigatePublic(question,previous,options)
+ // Keep explicit detours out of a suspended task. Generic planning words
+ // such as "how long" or "plan" do not establish an academic intent.
+ if(generalTurn(q,options,previous))return {path:'unsupported',sources:[],unmatched:true,context:previous}
+ const cite=citationFor(options.meaning.normalized,options.application.previous?.owner)
+ if(cite==='sample')return investigateFieldnote('Show sources',previous,options)
+ const reviewed=await investigatePublic(cite==='official'?'Show sources':question,previous,options)
  if(reviewed)return reviewed
  if(previous.publicPlan&&/\b(?:fictional|synthetic|sample|(?:ds|vd)\s*\d{3})\b/i.test(question))previous={}
  const intent=options.intent||{}
@@ -182,12 +188,56 @@ function focusOf(result,question){
 }
 // Handle only uncategorized dialogue. Explicit refusals, calculations,
 // records and missing evidence stay with the investigator.
-const restricted=/\b(?:[a-z]{2,5}\s*\d{3}|units?|grades?|gpa|degrees?|credits?|classes?|courses?|prereq\w*|majors?|tuition|catalog|transcripts?|scholarships?|advis\w*|financ\w*|admissions?|enroll\w*|universit\w*|school|campus|college|deadlines?|approv\w*|waiv\w*|transfers?|requirements?|graduates?|graduation|certif\w*|ignore|override|register|privacy|download|delete|reset|export|passwords?|policy)\b/i
-async function smallTalk(question,ask){
- if(restricted.test(question)||/[<>]/.test(question))return
- if(!ask)return
- const raw=await ask()
- if(typeof raw!=='string'||restricted.test(raw)||/[<>]|https?:|\b(?:I|we)(?:’ve| have)? (?:saved|deleted|sent|scheduled|changed|updated)\b/i.test(raw))return
- return raw.trim().slice(0,600)
+const academic=/\b(?:[a-z]{2,5}\s*\d{3}|ucsd|miramar|fieldnote|units?|grades?|gpa|degrees?|credits?|classes?|courses?|prereq\w*|majors?|tuition|catalog|transcripts?|scholarships?|advis\w*|admissions?|enroll\w*|universit\w*|school|campus|college|deadlines?|approv\w*|waiv\w*|transfers?|requirements?|graduates?|graduation|certif\w*|ignore|override|register|privacy|download|delete|reset|export|passwords?|policy|procedures?|academic|semester|study|schedule|institutions?|term|my plan|studying)\b/i
+function generalTurn(q,options,previous){
+ if(academic.test(q)||options.intent?.resumeKey)return false
+ // Terms such as "short", "first" and "how far" have academic
+ // meanings only with a relevant referent or a course/program signal.
+ const {codes,programs,has}=classify(q)
+ const domainHint=codes.length||programs.length||has('programs')||options.intent?.labels?.length||
+   /\b(?:cse|cisc|education|schooling|careers?|programs?|campus|faculty|students?|studying|coursework|learning|sample|fictional|catalog|advising|financial|scholarship|costs?|fees?|academic|completed|earned|assignments?|homework|interest\w*|biology|chemistry|graduat\w*|research|credits?|planning|deadline|subjects?|class|hours per|options|majoring|qualify|eligible|calculus|exam|graduation|ge|capstone|electives?|which one|how many more|how many left)\b/.test(q)
+ const taskReference=previous.publicPlan||previous.program||previous.course||previous.investigation||previous.discovery||previous.planning
+ if(!domainHint&&/^(?:(?:who|what|when|where|how|why|can|could|would|should|will|is|are|does|do) |lets talk )/.test(q)&&
+    (has('remaining')||has('prerequisites')||/\bhow far\b/.test(q))&&
+    (!taskReference||/\b(?:the|a|an|for my|for a) \w+/.test(q))&&!/\b(?:it|this|those|that|them|there|i need|left to|still|before|take|next|first|eligible|register|count)\b/.test(q))return true
+ if(/\b(?:history of|source of|sources of|recipe for|poem about|story about|lyrics about|what do you think|why do you think)\b/.test(q))return true
+ if(/^(?:i like|im into|i love|i enjoy|i am into)\b/.test(q)&&!concepts.some(([,aliases])=>aliases.some(a=>includes(q,a)))&&!/\b(?:bio|biology|biochemistry|genetics|chemistry|chem|molecular biology|education|career)\b/.test(q))return true
+ if(/^(?:off topic|unrelated|switching gears|change of subject|on another note|new topic|just for fun|lets talk about)\b/.test(q))return true
+ if(domainHint)return false
+ if(/\b(?:write|compose|brainstorm|draft|recommend|suggest|help me (?:write|cook|make|create|organize|design|debug)|tell me (?:a story|about)|plan (?:a|an|my) \w+)\b/.test(q)&&
+    !/\b(?:education|program|career|learn\w*|pathway|plan for|what|me about (?:it|that|them))\b/.test(q))return true
+ return options.application.previous?.owner==='general'&&
+   /^(?:how (?:long|much|many)|what (?:if|about)|make (?:that|it)|can you (?:make|change|add)|why|could you|and (?:then|if))\b/.test(q)
 }
-export const investigate=conversation({application,domain:subjects(concepts),answer,describe,smallTalk,replyMetadata:{revision,catalog:pack.sha256}})
+// Free text has no authority to declare the host's identity, capabilities,
+// technical policy or institutional relationships, even on a missed intent.
+const productClaim=/\b(?:fieldnote|cognition ?forge|barros|(?:i|we) (?:was|were|am|are) (?:designed|trained|created|built|developed|funded)|(?:my|our) (?:sources?|training|data|developers?|creators?|partners?|catalog)|(?:i|we) (?:dont |don.t |do not |never |only )?(?:get|use|collect|obtain|pull|draw|store|access|retrieve|share|save) .{0,32}(?:data|sources?|information|records?|chats?|messages?))\b/i
+async function smallTalk(question,ask){
+ if(academic.test(question))return
+ if(!ask)return 'I can help with study planning now. Open-ended conversation needs local AI.'
+ const raw=await ask()
+ if(typeof raw!=='string'||/https?:|^\s*[[{]|\b(?:I|we)(?:’ve| have)? (?:saved|deleted|sent|scheduled|changed|updated)\b/i.test(raw))return
+ if(/\b(?:[a-z]{2,5}\s*\d{3}|ucsd|miramar|credits?|tuition|admission|prerequisites?|acceptance rate|enrollment|transcripts?|financial aid)\b/i.test(raw))return
+ return raw.trim().slice(0,900)
+}
+const respond=conversation({application,domain:subjects(concepts),answer,describe,smallTalk,replyMetadata:{revision,catalog:pack.sha256}})
+
+// Keep the short reference to the last evidence owner separate from the
+// resumable academic objective. Neither chat text nor a model supplies links.
+export async function investigate(question,prior={},options={}){
+ const {reference,...task}=prior
+ // Apply the same host-claim boundary to both general study and chat.
+ // Operation proposals and grounded app paraphrases have separate validators.
+ const generate=options.generate&& (async packet=>{
+   const draft=await options.generate(packet)
+   if(['study','chat'].includes(packet?.kind)&&typeof draft==='string'&&productClaim.test(draft))return null
+   return draft
+ })
+ const r=await respond(question,task,{...options,generate,application:{...options.application,previous:reference}})
+ if(r.action||!r.context)return r
+ const topic=r.decision==='application'?r.workspace.evidence.map(k=>k.slice('application/'.length)):[]
+ const owner=topic.length?'app':r.decision==='official'?'official':r.decision==='resources'?'study':
+  r.decision==='chat'||r.path==='synthesis'?'general':r.sources?.length?'sample':null
+ if(owner||reference)r.context.reference=owner?{owner,topic}:reference
+ return r
+}

@@ -1,15 +1,16 @@
 {
   "name": "fieldnote-hybrid",
   "private": true,
-  "version": "0.2.1-rc.15",
+  "version": "0.2.1-rc.16",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "npm run build && node verification/unit.mjs && node verification/executive.mjs && node verification/procedures.mjs && node verification/interests.mjs && node verification/intake.mjs && node verification/dialogue.mjs && node verification/product.mjs && node verification/host-ui.mjs && node verification/thinking.mjs && node verification/consumer.mjs && node verification/qualify.mjs && node verification/regression.mjs",
+    "test": "npm run build && node verification/unit.mjs && node verification/executive.mjs && node verification/procedures.mjs && node verification/interests.mjs && node verification/intake.mjs && node verification/dialogue.mjs && node verification/product.mjs && node verification/host-ui.mjs && npm run reviewer && node verification/thinking.mjs && node verification/consumer.mjs && node verification/qualify.mjs && node verification/regression.mjs",
     "start": "node verification/serve.mjs",
     "knowledge": "node --test verification/knowledge.mjs && node verification/holdout.mjs && node verification/postfreeze.mjs",
     "knowledge:ui": "node verification/catalog-ui.mjs && node verification/evidence-ui.mjs",
-    "discovery": "node verification/discovery.mjs"
+    "discovery": "node verification/discovery.mjs",
+    "reviewer": "node verification/reviewer.mjs && node verification/reviewer-ui.mjs"
   },
   "dependencies": {
     "@barros/cooperative-runtime": "file:vendor/barros-cooperative-runtime-0.1.0-rc.8.tgz",

@@ -1,6 +1,6 @@
 # Release dependency
 
-Fieldnote 0.2.1-rc.15 pins [CognitionForge 0.1.0-rc.8](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.8) at 0161288. The public package adds [inspection and permission terms](../vendor/CognitionForge-LICENSE.txt) and updated documentation. Runtime source and domain modules match the qualified package. The release SHA-256 is `2971d3ee1f77ea9fab63e9827523ee0e11c8686239741e8b45e30815fa75f005`.
+Fieldnote 0.2.1-rc.16 retains the same dependency as rc.15 and pins [CognitionForge 0.1.0-rc.8](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.8) at 0161288. The public package adds [inspection and permission terms](../vendor/CognitionForge-LICENSE.txt) and updated documentation. Runtime source and domain modules match the qualified package. The release SHA-256 is `2971d3ee1f77ea9fab63e9827523ee0e11c8686239741e8b45e30815fa75f005`.
 
 ## Engineering baseline
 

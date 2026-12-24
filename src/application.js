@@ -1,15 +1,16 @@
 // Public product knowledge. Neither prior messages nor saved client settings
 // supply identity, permission, catalog scope or current readiness.
+import {profile,resolveProduct} from './product.js'
 import {pack} from './knowledge.js'
 
 const name='Fieldnote'
-const identity='I’m '+name+', a study assistant by BARROS.'
-const summary=name+' helps people plan classes with a fictional catalog and separate UCSD and Miramar CS records.'
+const identity='I’m '+name+', a prototype study assistant by BARROS.'
+const summary=name+' is a BARROS study prototype for planning classes with a fictional catalog and separate reviewed UCSD and Miramar CS records.'
 const programs=Object.values(pack.degrees).map(p=>p.title).join(' and ')
 const abilities='I can help you explore subjects, compare courses, check prerequisites and plan classes around your credit limit.'
-const scope='My '+programs+' catalog is fictional, so check official requirements with your school.'
+const scope='I use reviewed UCSD and Miramar computer science records. My separate '+programs+' catalog is fictional.'
 const example='For example, try “'+pack.capabilities.prerequisites+'”'
-const operation='I check the sample catalog and calculate plans on your device. Local AI can help with open-ended questions.'
+const operation=profile.architecture.text
 const start='You can start with a subject you like, even if you haven’t enrolled yet.'
 const modelStates={
  ready:'Local AI is ready on this device.',loading:'Local AI is loading. You can already use the study guide.',
@@ -19,14 +20,13 @@ const modelStates={
 function facts({state,build,remember,cached,offline}){
  const storage=remember===true?'Remember is on for the last 80 exchanges.':remember===false?'Remember is off.':'Check Remember in the status panel to see whether this chat is saved.'
  return {identity,abilities,scope,example,operation,start,
-   coverage:'Ask about the UCSD computer science BS, Miramar CS AS-T, prerequisites, a semester plan or sources. I can check the UCSD titles and units for CSE 100, 101, 110, 120, 130, 150A and 150B online. I can’t confirm a Miramar–UCSD equivalency.',
-   limits:'I can’t enroll you, approve transfers or access school records.',
+   coverage:'Ask about the UCSD computer science BS, Miramar CS AS-T, prerequisites, a semester plan or sources. '+profile.web.text+' I can’t confirm a Miramar–UCSD equivalency.',
    privacy:'Your messages stay on this device unless you export them. '+storage,
    model:Object.hasOwn(modelStates,state)?modelStates[state]:'The status button shows whether local AI is ready.',
    offline:(offline?'The study guide is saved for offline use.':'Offline guide storage is unconfirmed.')+
      (cached?' The model is cached in this browser.':' Offline AI also needs a cached model.'),
    version:build||'Open the status panel to see the app and runtime versions.',
-   sources:'Ask about UCSD or Miramar computer science for reviewed catalog links. The sample catalog is fictional. The linked MIT OpenCourseWare materials are for independent study.',
+   ...Object.fromEntries(Object.entries(profile).map(([id,record])=>[id,record.text])),
    controls:'Open the status panel for Remember, Export chat, Restore chat and Reset data.'}
 }
 
@@ -66,7 +66,8 @@ const evidence={
 }
 export function application({meaning,follow,status={}}){
  const all=facts(status)
- const intent=request(meaning.normalized,follow)
+ const facets=resolveProduct(meaning.normalized,status,follow)
+ const intent=facets?{keys:facets,unresolved:[]}:request(meaning.normalized,follow)
  const keys=intent?.keys||['identity','abilities','scope']
  const selected=Object.fromEntries(keys.map(k=>[k,all[k]]))
  // A model may rephrase educational guidance. Status, policy and numerical
@@ -74,10 +75,11 @@ export function application({meaning,follow,status={}}){
  const canAdapt=keys.every(k=>Object.hasOwn(evidence,k))
  const analogy=/\b(?:analogy|metaphor)\b/.test(meaning.normalized)
  return {
-   public:{name,identity,summary,capabilities:abilities,scope,localAI:all.model,facts:selected,
+   public:{name,identity,summary,creator:profile.creator.text,capabilities:abilities,scope,localAI:all.model,facts:selected,
      ...(intent?.unresolved.length?{task:analogy?'analogy':'adapt'}:{})},
    explanation:intent&&{keys,unresolved:canAdapt?intent.unresolved:[],accept(text){
      if(analogy&&!/\b(?:like|imagine|think of|similar|as a|as an)\b/i.test(text))return false
+     if(/(?:created|developed|built|trained|owned|funded) by|(?:no|never|only|don.t|doesn.t|not) .{0,36}(?:sources?|real|official|catalog|data)|(?:invent|fabricat)\w*/i.test(text))return false
      if(/fictional (?:app|platform|assistant)|fieldnote is fictional/i.test(text))return false
      return text.length<=500&&/[.!?]$/.test(text)&&keys.every(k=>evidence[k].test(text))&&
        !/\b(?:approve\w*|enroll\w*|admissions?|transfers?|official|guarantee\w*|real courses?|certif\w*|tuition|fees?|gpt\w*|qwen\w*|gemma|which platform|what platform|cloud|internet|access|saved?|sent|deleted|[a-z]+\d+|\d+)\b|[{}]/i.test(text)

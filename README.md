@@ -2,7 +2,7 @@
 
 Explore a computer science pathway, check what a course requires and build a semester plan. Fieldnote works in your browser with a built-in guide and optional on-device AI.
 
-**Latest prerelease · [0.2.1-rc.15](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.15)** · [CognitionForge 0.1.0-rc.8](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.8) · [Changelog](CHANGELOG.md)
+**Published baseline · [0.2.1-rc.15](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.15)** · [CognitionForge 0.1.0-rc.8](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.8) · [Changelog](CHANGELOG.md)
 
 [Open Fieldnote on Netlify](https://barros-fieldnote.netlify.app/open.html) · [Check the live version](https://barros-fieldnote.netlify.app/version.json)
 
@@ -14,7 +14,16 @@ The hosted demo runs **0.2.1-rc.15** with CognitionForge **0.1.0-rc.8**. You can
   <a href="docs/Restore.md"><img src="docs/badges/restore.svg" alt="Restore and verify the application"></a>
 </p>
 
-## What’s new in Fieldnote 0.2.1-rc.15
+## What’s new in Fieldnote 0.2.1-rc.16
+
+- **Ask where the data comes from.** See the reviewed UC San Diego and Miramar College sources, self-study resources and fictional examples separately. Ask “Can you cite that?” after a course answer to inspect its specific evidence.
+- **Meet the project.** Ask who created Fieldnote, what CognitionForge does, which features are proposals and where an academic advisor still needs to make a decision.
+- **Evaluate a campus pilot.** Ask about student data, system integration, accessibility review, test results, licensing or whom to contact. Fieldnote identifies the limits of its published evidence.
+- **Take a detour.** With local AI available, try brainstorming dinner ideas, then ask “Where were we?” to resume a plan. The study guide and project information work without model downloads.
+
+[Campus review guide](docs/Reviewer.md) · [Verification scope](BLACKBOX.md)
+
+## Previous release · 0.2.1-rc.15
 
 - **Compare two CS pathways.** Explore UC San Diego and San Diego Miramar College using 22 reviewed records. The guide keeps semester and quarter units separate and flags the missing transfer agreement.
 - **Try a two-course limit.** See one possible sequence for the Miramar CS major. Prior coursework stays hypothetical until you supply specific course and grade information.
@@ -58,7 +67,7 @@ Messages stay on the device unless exported. Remember is optional. The gateway r
 
 Supported browsers automatically begin local AI setup. Allow about 986 MB for the desktop model or 753 MB for the mobile model, plus working memory. Cancel setup to use the built-in guide alone. Browser storage can be evicted. Avoid entering private student records.
 
-## Results and downloads
+## Published rc.15 results and downloads
 
 The six-turn planning conversation passed in Chrome and a WebKit phone profile. All 315 scheduler checks passed. The first held-out review scored 7/10, the corrected rerun 10/10 and a separate set 11/11. On Netlify, Chrome and an emulated iPhone WebKit profile each passed 17 turns with local AI off, including an offline reload. All seven supported UCSD course lookups matched their reviewed records. Physical iPhone acceptance remains open.
 

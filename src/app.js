@@ -1,3 +1,4 @@
+import {linksFor} from './product.js'
 import {manifest} from './sandiego/provider.js'
 import {resetPublic} from './sandiego/investigate.js'
 import {clearCoverage} from './sandiego/state.js'
@@ -186,7 +187,17 @@ function display(span,r){
   el.dataset.inference=r.inference||'none'
   el.dataset.decision=r.decision||''
   span.textContent=visibleText(r)
-  if(r.decision==='official'){
+  if(r.decision==='application'){
+    for(const [label,url] of linksFor(r.workspace.evidence.map(k=>k.slice('application/'.length)))){
+      const link=document.createElement('a')
+      link.className='source'
+      link.href=url
+      link.textContent=label
+      link.target='_blank'
+      link.rel='noopener noreferrer'
+      el.append(link)
+    }
+  }else if(r.decision==='official'){
     for(const s of manifest.sources.filter(s=>r.sources.includes(s.id))){
       const link=document.createElement('a')
       link.className='source'

@@ -1,5 +1,12 @@
 # Fieldnote changelog
 
+## What’s new in Fieldnote 0.2.1-rc.16
+
+- **Ask where the data comes from.** See the reviewed UC San Diego and Miramar College sources, self-study resources and fictional examples separately. Ask “Can you cite that?” after a course answer to inspect its specific evidence.
+- **Meet the project.** Ask who created Fieldnote, what CognitionForge does, which features are proposals and where an academic advisor still needs to make a decision.
+- **Evaluate a campus pilot.** Ask about student data, system integration, accessibility review, test results, licensing or whom to contact. Fieldnote identifies the limits of its published evidence.
+- **Take a detour.** With local AI available, try brainstorming dinner ideas, then ask “Where were we?” to resume a plan. The study guide and project information work without model downloads.
+
 ## What’s new in Fieldnote 0.2.1-rc.15
 
 - **Compare two CS pathways.** Explore UC San Diego and San Diego Miramar College using 22 reviewed records. The guide keeps semester and quarter units separate and flags the missing transfer agreement.

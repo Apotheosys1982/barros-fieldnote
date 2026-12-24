@@ -7,23 +7,24 @@ export function messagesFor(payload,phone=false){
  if(payload.version!==1||!['chat','study','application'].includes(payload.kind)||!Array.isArray(payload.recent)||
     payload.recent.length>4||typeof payload.message!=='string')throw Error('Invalid conversation')
  const host=payload.application
- const identity=host?host.identity+' '+host.capabilities+' '+host.scope+' '+host.localAI:'You are Fieldnote, a study assistant.'
+ const identity=host?host.identity+' '+host.capabilities+' '+host.scope+' '+(host.creator||'')+' '+host.localAI:'You are Fieldnote, a study assistant.'
  const purpose=payload.kind==='application'
-   ? 'You are Fieldnote by BARROS. Explain your app in your own words. Use only the supplied product facts.'
+   ? 'You are Fieldnote by BARROS. Explain your app in your own words. Use only the supplied product facts. '+host.summary
    : identity+' '+(payload.kind==='study'&&!payload.evidence.length
    ? 'Answer the study question briefly and accurately. If unsure, say so. Do not invent school policies.'
-   : 'Continue the conversation naturally. Use the user’s own details and latest corrections. Never invent missing details. Reply briefly in plain text. Do not claim actions or make school decisions.')
+   : 'Help with everyday, creative and unrelated topics too. Follow the current topic without forcing a return to school. Never invent product facts, sources or affiliations. Use the user’s own details and latest corrections. Never invent missing details. Reply briefly in plain text. Do not claim actions or make school decisions.')
  const messages=[{role:'system',content:safe(purpose)}]
  for(const pair of payload.recent){
    messages.push({role:'user',content:safe(pair.user)},{role:'assistant',content:safe(pair.assistant)})
  }
- const focus=payload.objective&&!payload.recent.some(t=>t.assistant.includes(payload.objective))
+ const includeTask=payload.kind!=='chat'
+ const focus=includeTask&&payload.objective&&!payload.recent.some(t=>t.assistant.includes(payload.objective))
    ?'Context for this conversation: '+safe(payload.objective)+'\n':''
- const pending=payload.pendingQuestion&&!payload.recent.at(-1)?.assistant.endsWith(payload.pendingQuestion)
+ const pending=includeTask&&payload.pendingQuestion&&!payload.recent.at(-1)?.assistant.endsWith(payload.pendingQuestion)
    ?'Previous question from the assistant: '+safe(payload.pendingQuestion)+'\n':''
- const metadata=payload.objective&&payload.receipt&&payload.recent.every(t=>!t.assistant.startsWith(payload.receipt.summary))
+ const metadata=includeTask&&payload.objective&&payload.receipt&&payload.recent.every(t=>!t.assistant.startsWith(payload.receipt.summary))
    ?'Earlier guide result (context only): '+safe(payload.receipt.summary)+'\n':''
- const context=payload.objective?[...payload.preferences,...payload.constraints].join(', '):''
+ const context=includeTask&&payload.objective?[...payload.preferences,...payload.constraints].join(', '):''
  const hints=context?'Background: '+safe(context)+'\n':''
  const quotes=payload.evidence.map(e=>safe(e.quote))
  const evidence=quotes.length?'My earlier statements: '+JSON.stringify(quotes)+'\nUse those facts to answer my question: ':''

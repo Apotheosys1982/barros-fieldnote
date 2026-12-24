@@ -15,7 +15,7 @@ export function openStudy(q,previous){
  const matches=readings.filter(r=>r.tags.some(tag=>(' '+q+' ').includes(' '+tag+' ')))
  const prior=previous.planning?.subject
  const follow=prior&&/^(?:(?:what|which) (?:are my |are the )?(?:other |related )?(?:courses?|classes|subjects|options|resources|ones)\b.*|what about that|show (?:me )?(?:those|sources|the courses)|sources|where (?:do|should|can) i (?:start|begin)|independent study|self study|tell me more|both|the first one|the second one|which one.*|more)$/.test(q)
- const request=/\b(?:classes|class|courses?|studying|study|learn\w*|interested|explore|thinking about|plan\w*|curious about|what about|how about|major|resources?)\b/.test(q)
+ const request=/\b(?:classes|class|courses?|studying|study|learn\w*|interested|im into|i am into|explore|thinking about|plan\w*|curious about|what about|how about|major|resources?)\b/.test(q)
  if(!follow&&(!matches.length||!(request||matches.some(m=>m.tags.includes(q)))))return
  if(!matches.length&&/\b(?:in|about|for|at|on)\b/.test(q))return
  const items=matches.length?matches:readings.filter(r=>r.subject===prior)

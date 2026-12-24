@@ -12,3 +12,7 @@ See docs/Dependency.md for application facts and delegation. Run verification/pr
 ## FN-KNOWLEDGE-003
 
 Read docs/Knowledge.md and the packaged runtime contract. Keep sample calculations separate from dated institutional evidence. Review the official sources again before altering academic predicates. Never infer equivalence from titles, transferability or similar units. Exercise both acquisition paths with npm run knowledge and npm run knowledge:ui. Set CHECK_LIVE=1 to include all seven real UCSD projections. Record held-out misses before changes. Never send a transcript, conversation or model request to the gateway. Do not publish dist alone for this candidate.
+
+## Product and reviewer knowledge
+
+Read docs/Reviewer.md. Use the public profile and approved links. Do not infer credentials, prices, partners, personal information or compliance. A new product fact needs an evidence owner and a test. Check both the general source question and the specific follow-up after a course. Run npm run reviewer after building. Keep worker simulations separate from live inference.
