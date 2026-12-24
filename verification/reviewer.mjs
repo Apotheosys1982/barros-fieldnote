@@ -66,3 +66,18 @@ for(const q of ['Explain photosynthesis','I was at the lake today.']){
  assert.doesNotMatch(r.text,/real sources/)
 }
 console.log('PASS reference ownership, history, open conversation, resumed plan and draft rejection')
+
+// Domain selection must preserve the active thread even when an unrelated
+// question uses comparison language or an ambiguous reference.
+context={}
+calls.length=0
+await turn('I’m not in school yet. I’m interested in learning AI.',/before enrolling/,'explore')
+await turn('Plan DS310 at 7 credits per term.',/Term 4/)
+await turn('Off topic, give a fox puzzle game a two-word title.',/Fox/,'Fox Cove')
+await turn('Actually, make the fox an owl. What’s a better title now?',/Owl/,'Owl Cove')
+await turn('What animal did I start with, and what did I change it to?',/fox.*owl/i,'From a fox to an owl.')
+assert.deepEqual(calls.slice(-3).map(p=>[p.kind,p.recent.length]),[['chat',0],['chat',1],['chat',2]])
+assert(!calls.at(-1).receipt)
+await turn('Back to the plan. What if four credits per term?',/Term 5.*DS310/)
+await turn('Where did you get those requirements?',/Fictional edition/)
+console.log('PASS active chat correction, scoped model history, resumed schedule and source')

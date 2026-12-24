@@ -27,6 +27,10 @@ const manifest=file=>JSON.parse(fs.readFileSync(file+'/package.json'))
 const app=manifest('.'), core=manifest('node_modules/@barros/cooperative-runtime')
 const artifact=app.dependencies[core.name].slice(5)
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
+const lock=JSON.parse(fs.readFileSync('package-lock.json','utf8')).packages['node_modules/'+core.name]
+assert.equal(lock.version,core.version,'Runtime version mismatch')
+assert.equal(lock.resolved,'file:'+artifact,'Runtime archive mismatch')
+assert.equal(lock.integrity,'sha512-'+createHash('sha512').update(fs.readFileSync(artifact)).digest('base64'),'Runtime digest mismatch')
 let commit='archive'
 try{commit=execFileSync('git',['rev-parse','--verify','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()}catch{}
 const version={application:app.version,runtime:core.version,revision:commit,packageSHA256:digest(fs.readFileSync(artifact)),appSHA256:digest(fs.readFileSync('dist/app.js'))}

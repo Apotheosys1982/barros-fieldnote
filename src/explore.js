@@ -202,12 +202,13 @@ function generalTurn(q,options,previous){
     (!taskReference||/\b(?:the|a|an|for my|for a) \w+/.test(q))&&!/\b(?:it|this|those|that|them|there|i need|left to|still|before|take|next|first|eligible|register|count)\b/.test(q))return true
  if(/\b(?:history of|source of|sources of|recipe for|poem about|story about|lyrics about|what do you think|why do you think)\b/.test(q))return true
  if(/^(?:i like|im into|i love|i enjoy|i am into)\b/.test(q)&&!concepts.some(([,aliases])=>aliases.some(a=>includes(q,a)))&&!/\b(?:bio|biology|biochemistry|genetics|chemistry|chem|molecular biology|education|career)\b/.test(q))return true
- if(/^(?:off topic|unrelated|switching gears|change of subject|on another note|new topic|just for fun|lets talk about)\b/.test(q))return true
+ if(options.meaning.detour)return true
  if(domainHint)return false
  if(/\b(?:write|compose|brainstorm|draft|recommend|suggest|help me (?:write|cook|make|create|organize|design|debug)|tell me (?:a story|about)|plan (?:a|an|my) \w+)\b/.test(q)&&
     !/\b(?:education|program|career|learn\w*|pathway|plan for|what|me about (?:it|that|them))\b/.test(q))return true
- return options.application.previous?.owner==='general'&&
-   /^(?:how (?:long|much|many)|what (?:if|about)|make (?:that|it)|can you (?:make|change|add)|why|could you|and (?:then|if))\b/.test(q)
+ // A broad comparison or discovery match cannot displace an active
+ // aside. Explicit academic and protected requests still win above.
+ return options.meaning.continuation&&!options.meaning.resume
 }
 // Free text has no authority to declare the host's identity, capabilities,
 // technical policy or institutional relationships, even on a missed intent.
@@ -220,24 +221,16 @@ async function smallTalk(question,ask){
  if(/\b(?:[a-z]{2,5}\s*\d{3}|ucsd|miramar|credits?|tuition|admission|prerequisites?|acceptance rate|enrollment|transcripts?|financial aid)\b/i.test(raw))return
  return raw.trim().slice(0,900)
 }
-const respond=conversation({application,domain:subjects(concepts),answer,describe,smallTalk,replyMetadata:{revision,catalog:pack.sha256}})
-
-// Keep the short reference to the last evidence owner separate from the
-// resumable academic objective. Neither chat text nor a model supplies links.
-export async function investigate(question,prior={},options={}){
- const {reference,...task}=prior
- // Apply the same host-claim boundary to both general study and chat.
- // Operation proposals and grounded app paraphrases have separate validators.
- const generate=options.generate&& (async packet=>{
-   const draft=await options.generate(packet)
-   if(['study','chat'].includes(packet?.kind)&&typeof draft==='string'&&productClaim.test(draft))return null
-   return draft
- })
- const r=await respond(question,task,{...options,generate,application:{...options.application,previous:reference}})
- if(r.action||!r.context)return r
+// The domain supplies evidence labels and claim policy. CognitionForge
+// owns pointer lifetime, packet scope, draft review and resumable state.
+function sourceOwner(r){
  const topic=r.decision==='application'?r.workspace.evidence.map(k=>k.slice('application/'.length)):[]
  const owner=topic.length?'app':r.decision==='official'?'official':r.decision==='resources'?'study':
   r.decision==='chat'||r.path==='synthesis'?'general':r.sources?.length?'sample':null
- if(owner||reference)r.context.reference=owner?{owner,topic}:reference
- return r
+ return owner?{owner,topic}:null
 }
+export const investigate=conversation({
+ application,domain:subjects(concepts),answer,describe,smallTalk,sourceOwner,
+ acceptDraft:({text})=>!productClaim.test(text),
+ replyMetadata:{revision,catalog:pack.sha256}
+})

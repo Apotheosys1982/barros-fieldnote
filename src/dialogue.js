@@ -17,14 +17,13 @@ export function messagesFor(payload,phone=false){
  for(const pair of payload.recent){
    messages.push({role:'user',content:safe(pair.user)},{role:'assistant',content:safe(pair.assistant)})
  }
- const includeTask=payload.kind!=='chat'
- const focus=includeTask&&payload.objective&&!payload.recent.some(t=>t.assistant.includes(payload.objective))
+ const focus=payload.objective&&!payload.recent.some(t=>t.assistant.includes(payload.objective))
    ?'Context for this conversation: '+safe(payload.objective)+'\n':''
- const pending=includeTask&&payload.pendingQuestion&&!payload.recent.at(-1)?.assistant.endsWith(payload.pendingQuestion)
+ const pending=payload.pendingQuestion&&!payload.recent.at(-1)?.assistant.endsWith(payload.pendingQuestion)
    ?'Previous question from the assistant: '+safe(payload.pendingQuestion)+'\n':''
- const metadata=includeTask&&payload.objective&&payload.receipt&&payload.recent.every(t=>!t.assistant.startsWith(payload.receipt.summary))
+ const metadata=payload.objective&&payload.receipt&&payload.recent.every(t=>!t.assistant.startsWith(payload.receipt.summary))
    ?'Earlier guide result (context only): '+safe(payload.receipt.summary)+'\n':''
- const context=includeTask&&payload.objective?[...payload.preferences,...payload.constraints].join(', '):''
+ const context=payload.objective?[...payload.preferences,...payload.constraints].join(', '):''
  const hints=context?'Background: '+safe(context)+'\n':''
  const quotes=payload.evidence.map(e=>safe(e.quote))
  const evidence=quotes.length?'My earlier statements: '+JSON.stringify(quotes)+'\nUse those facts to answer my question: ':''

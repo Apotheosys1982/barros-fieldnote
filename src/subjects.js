@@ -21,8 +21,10 @@ export function subjects(concepts){
      const {planning,discovery,publicPlan,...rest}=c
      return {...rest,...p,discovery:{...p.discovery,prospect:discovery?.prospect??p.discovery?.prospect}}
    },
-   interpret({normalized:q,reference,resume,correction},c,focus,keys){
-     const prior=c.discovery?.labels||[]
+   interpret({normalized:q,reference,resume,correction,continuation,detour},c,focus,keys){
+     // Only an explicit academic reference can reach across an unrelated aside.
+     // A pronoun alone refers to the conversation in progress.
+     const prior=(continuation||detour)&&!resume&&!/\b(?:courses?|class(?:es)?|study|school|subject|my interests?|my field|programs?|major|careers?)\b/.test(q)?[]:c.discovery?.labels||[]
      const academic=classes.test(q)||degree.test(q)||careers.test(q)
      if(school.test(q)&&academic&&!guarded.test(q))return {gap:true}
      if(guarded.test(q))return {}

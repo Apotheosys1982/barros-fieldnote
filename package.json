@@ -1,7 +1,7 @@
 {
   "name": "fieldnote-hybrid",
   "private": true,
-  "version": "0.2.1-rc.16",
+  "version": "0.2.1-rc.17",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
@@ -16,7 +16,7 @@
     "reviewer:live": "npm run build && node verification/resident.mjs"
   },
   "dependencies": {
-    "@barros/cooperative-runtime": "file:vendor/barros-cooperative-runtime-0.1.0-rc.8.tgz",
+    "@barros/cooperative-runtime": "file:vendor/barros-cooperative-runtime-0.1.0-rc.9.tgz",
     "@fontsource-variable/playfair-display": "5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "5.3.1",
     "@mlc-ai/web-llm": "0.2.89",

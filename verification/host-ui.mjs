@@ -24,7 +24,7 @@ try{
     assert.equal(await row.locator('small').textContent(),'Fieldnote')
    }
    await check(question,/Fieldnote.*BARROS.*fictional/)
-   await check('What version is this?',/rc.16.*rc.8/)
+   await check('What version is this?',/rc\.17.*rc\.9/)
    await check('Are you saving my chats?',/off/)
    await p.click('#status');await p.check('#remember');await p.click('#close')
    await check('Are you saving my chats?',/Remember is on/)
