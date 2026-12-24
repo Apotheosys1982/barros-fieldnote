@@ -1,3 +1,11 @@
+# Fieldnote 0.2.1-rc.17 with CognitionForge 0.1.0-rc.9 · Local candidate
+
+Application 27ad434 and installed runtime 12d6380. The pinned archive and all 34 installed files matched the runtime checkout. See [dependency](docs/Dependency.md) and [reproduction](docs/Reviewer.md). Public versions remain rc.15 and rc.8.
+
+One cached WebKit tab with iPhone 15 emulation completed the same 10 offline turns on the previous and revised pairs. On rc.16 with rc.8, the fox-to-owl correction went to an academic comparison, then recall returned AI courses. On the new pair, the three chat requests contained zero, one and two prior pairs. The assistant correctly recalled the original fox and its replacement, resumed DS310 at four credits per term and cited the fictional edition. Five Qwen calls included two interest classifications and three chat generations. The chat turns took 16.45, 9.42 and 6.89 seconds end to end on this Mac with other tests running. Zero external requests were observed. The initial title was one word instead of two. Later replies repeated themselves, miscounted words and ended mid-thought. This establishes continuity in the measured thread only. It does not establish reliable general chat, physical iPhone acceptance or a deployment.
+
+The disabled suite passed 23 turns each in Chrome and WebKit. The local checks included 315 scheduling combinations, reviewer cases, 11 held-out questions, offline catalog use, evidence recovery, the cache guard and UI checks. No new model downloads or cold benchmarks.
+
 # Fieldnote 0.2.1-rc.16 · Candidate verification
 
 Tested application commit ae945b4 with CognitionForge 0.1.0-rc.8. The preview manifest and open.js SHA-256 matched the local build. No production change or physical iPhone acceptance.

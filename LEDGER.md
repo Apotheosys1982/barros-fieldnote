@@ -1,3 +1,7 @@
+# Fieldnote 0.2.1-rc.17 · Paired conversation verification
+
+John P. Barros III directed shared capability work in CognitionForge before integration into Fieldnote. Codex reproduced a correction routed to a course comparison and a follow-up routed to discovery. Runtime scope fixed the correction. Fieldnote still inherited an earlier academic interest for an ambiguous reference, so the subject adapter now checks for an academic referent across detours. The original interests test caught a missing pending question. CognitionForge restored ordinary rolling history and Fieldnote reinstalled the corrected package. A second instruction variant at ecd4293 repeated a title and made an incorrect animal claim. Reverting that variant restored the original chat instruction without relaxing the correction test. See [BLACKBOX](BLACKBOX.md) for remaining failures and measured results.
+
 # Fieldnote 0.2.1-rc.16 · Product evidence and conversation
 
 John P. Barros III requested explainable provenance, an institutional review perspective and general conversation alongside advising preparation. Codex implemented the product profile, context handling and tests. Product statements are limited to public project information.

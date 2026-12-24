@@ -14,6 +14,10 @@ The hosted demo runs **0.2.1-rc.15** with CognitionForge **0.1.0-rc.8**. You can
   <a href="docs/Restore.md"><img src="docs/badges/restore.svg" alt="Restore and verify the application"></a>
 </p>
 
+## Candidate · Fieldnote 0.2.1-rc.17 with CognitionForge 0.1.0-rc.9
+
+A follow-up can stay with the current conversation while a previous study plan waits. The runtime now manages which exchanges go to local AI and keeps the last source separate from the active task. Fieldnote supplies its own catalog rules and checks claims about the product. The build checks the pinned archive against the lockfile. See the [paired verification notes](BLACKBOX.md). This is a local candidate.
+
 ## What’s new in Fieldnote 0.2.1-rc.16
 
 - **Ask where the data comes from.** See the reviewed UC San Diego and Miramar College sources, self-study resources and fictional examples separately. Ask “Can you cite that?” after a course answer to inspect its specific evidence.

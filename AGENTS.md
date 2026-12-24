@@ -20,3 +20,7 @@ Read docs/Reviewer.md. Use the public profile and approved links. Do not infer c
 ## Reuse the model
 
 For real Qwen tests, use one dedicated test profile, one stable origin and one tab. Refresh that tab to load the cached model after a build. Use npm run reviewer:live -- --interactive for additional synthetic turns. Do not change ports, create new profiles, use preview URLs for model tests, or clear weights to get around a cache miss. Stop and report the miss. Leave personal browsers alone. Never run download or removal benchmarks without separate explicit operator authorization. See docs/Restore.md for the test commands.
+
+## Shared conversation release order
+
+Implement and qualify reusable behavior in CognitionForge first. Install the verified archive offline, confirm that the lockfile, build manifest and packaged code match the tested source, then run both application regressions and the cached continuity test. Presentation and academic records are Fieldnote responsibilities. Never imply a paired rollout from the application version alone. Record both source revisions and distinguish an application candidate from production.

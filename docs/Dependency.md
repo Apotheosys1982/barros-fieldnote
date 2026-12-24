@@ -1,5 +1,11 @@
 # Release dependency
 
+## Local candidate
+
+Fieldnote 0.2.1-rc.17 (27ad434) installs CognitionForge 0.1.0-rc.9 (12d6380) offline from the vendor archive with SHA-256 `e598861706a13b60b29072a1d0db9c723260bd20d07a61faaf0f94b58473044b`. All 34 files were compared with source and installed bytes. CognitionForge tracks topic transitions, selects paired turns, carries an evidence reference and enforces the trusted host review policy. Fieldnote determines the academic meaning of a request, selects the source labels, supplies the claim check and formats the browser model messages. The app and runtime have independent version numbers.
+
+## Prior candidate
+
 Fieldnote 0.2.1-rc.16 retains the same dependency as rc.15 and pins [CognitionForge 0.1.0-rc.8](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.8) at 0161288. The public package adds [inspection and permission terms](../vendor/CognitionForge-LICENSE.txt) and updated documentation. Runtime source and domain modules match the qualified package. The release SHA-256 is `2971d3ee1f77ea9fab63e9827523ee0e11c8686239741e8b45e30815fa75f005`.
 
 ## Engineering baseline
