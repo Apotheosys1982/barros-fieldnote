@@ -1,6 +1,10 @@
 # Release dependency
 
-## Local candidate
+## Current local candidate
+
+Fieldnote 0.2.1-rc.18 (4053c79) installs CognitionForge 0.1.0-rc.10 (cba3248). The archive SHA-256 is `4bb87b813d5355e44e79c403e98b1bc266b64d185f1048b2589df9d54b2b246d`. All 35 installed files matched the tested source revision. CognitionForge controls review and rewrite limits. Fieldnote supplies the academic and product policy and the local worker adapter.
+
+## Earlier local candidate
 
 Fieldnote 0.2.1-rc.17 (27ad434) installs CognitionForge 0.1.0-rc.9 (12d6380) offline from the vendor archive with SHA-256 `e598861706a13b60b29072a1d0db9c723260bd20d07a61faaf0f94b58473044b`. All 34 files were compared with source and installed bytes. CognitionForge tracks topic transitions, selects paired turns, carries an evidence reference and enforces the trusted host review policy. Fieldnote determines the academic meaning of a request, selects the source labels, supplies the claim check and formats the browser model messages. The app and runtime have independent version numbers.
 

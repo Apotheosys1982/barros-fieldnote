@@ -34,3 +34,9 @@ Run `npm run build` and `npm run reviewer` in an authorized checkout. This cover
 ## Paired conversation test
 
 Use a previously populated WebKit test profile and the same local origin. Run `npm run reviewer:live -- --continuity`. This checks a greeting, a prospective student's AI interests, a fictional plan, a creative interruption, a correction, recall, a revised constraint and provenance. The model runs offline after cached initialization and reload. A missing model stops the run. Add `--interactive` to continue in that tab. Review the actual answers as well as the assertions. The history counters measure prior pairs sent in each request. They do not establish that a model used those pairs correctly. A title can be topical but fail the requested format.
+
+## Draft review
+
+Fieldnote waits for the coordinator to return a complete decision before revealing an answer. In rc.18, the host opts into at most one chat rewrite for eligible quality failures. The worker receives a format or repair instruction derived by the runtime. A failed authority check is terminal. When a single recent change is explicit in the user's own words, the controller can recall it with no generation. The correction test now requires zero calls on this turn, checks the requested length of both titles and verifies the return to the sample schedule. A separate third open turn checks receipt of two prior pairs in the simulated suite.
+
+The browser fixture injects a rejected title, an unapproved chunk, a false execution claim and a false academic claim. It checks that these remain outside the visible exchange and subsequent model context. The real cached Qwen test is independent. Inspect the content for relevance and accuracy. A successful review cannot certify an unrelated general fact.

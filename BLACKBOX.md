@@ -1,3 +1,9 @@
+# Candidate review · Fieldnote 0.2.1-rc.18 and CognitionForge 0.1.0-rc.10
+
+On 4053c79 with cba3248, one WebKit tab using iPhone 15 emulation passed the same ten offline turns with the cached Qwen2.5 1.5B model. Four calls included two classifications and two chat drafts. The two-word title was “Luminous Fox” and the corrected title was “Luminous Owl”. Both were accepted on the first attempt. The coordinator recalled the edit in 56 ms without generation, resumed the fictional DS310 plan at four credits per term and identified the sample sources. Zero observed external requests. No physical iPhone trial.
+
+Separate simulated Chrome and WebKit workers tested a bad title followed by a valid rewrite, an execution claim, an unsupported academic claim and an unapproved chunk. The tests observed no rejected text on screen or in subsequent model packets. Also passed 23 model-disabled turns per browser, 315 scheduler combinations, the reviewer and catalog suites and 11 held-out questions. The live run did not exercise a second generation. The checks cannot establish general factual accuracy.
+
 # Fieldnote 0.2.1-rc.17 with CognitionForge 0.1.0-rc.9 · Local candidate
 
 Application 27ad434 and installed runtime 12d6380. The pinned archive and all 34 installed files matched the runtime checkout. See [dependency](docs/Dependency.md) and [reproduction](docs/Reviewer.md). Public versions remain rc.15 and rc.8.

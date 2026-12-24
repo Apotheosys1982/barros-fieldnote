@@ -1,3 +1,7 @@
+# Fieldnote 0.2.1-rc.18 · Executive review
+
+John P. Barros III requested hardening the existing coordinator. Codex installed the tested rc.10 archive, supplied format and repair instructions to the local adapters and extended browser verification. The prior fixture expected another model call to recall a change. The new check requires zero calls for an explicit supported edit and tests the third open-ended handoff separately. The same ten live prompts remain. See [verification](BLACKBOX.md) for the distinction between live generation and rejection fixtures.
+
 # Fieldnote 0.2.1-rc.17 · Paired conversation verification
 
 John P. Barros III directed shared capability work in CognitionForge before integration into Fieldnote. Codex reproduced a correction routed to a course comparison and a follow-up routed to discovery. Runtime scope fixed the correction. Fieldnote still inherited an earlier academic interest for an ambiguous reference, so the subject adapter now checks for an academic referent across detours. The original interests test caught a missing pending question. CognitionForge restored ordinary rolling history and Fieldnote reinstalled the corrected package. A second instruction variant at ecd4293 repeated a title and made an incorrect animal claim. Reverting that variant restored the original chat instruction without relaxing the correction test. See [BLACKBOX](BLACKBOX.md) for remaining failures and measured results.

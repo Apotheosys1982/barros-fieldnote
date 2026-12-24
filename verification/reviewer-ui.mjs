@@ -19,7 +19,8 @@ try{
        postMessage({type,q}){
          if(q)window.calls.push(q)
          const response=type==='load'?{type:'ready',warm:true,cached:true,setupMs:4}:
-           {type:'done',answer:'Try bean tacos with avocado.',firstMs:10,tps:10,tokens:6,elapsed:100}
+           {type:'done',answer:window.proposals?.shift()??'Try bean tacos with avocado.',firstMs:10,tps:10,tokens:6,elapsed:100}
+         if(q&&window.proposals)this.onmessage({data:{type:'chunk',text:'UNREVIEWED_CHUNK'}})
          queueMicrotask(()=>this.onmessage({data:response}))
        }
        terminate(){}
@@ -57,6 +58,26 @@ try{
     await ask('Off topic, help me plan a meal',ready?/tacos/:/local AI/,Number(ready))
     await ask('Where were we?',/UCSD/)
     assert.equal(await p.evaluate(()=>calls.length),Number(ready))
+    if(ready){
+     await p.evaluate(()=>{
+       window.proposals=['HIDDENREJECT','Quiet Pages','I have submitted an application.','Fieldnote guarantees 100 credits.']
+       window.leak=false
+       const watch=new MutationObserver(records=>{
+         for(const r of records){
+           for(const node of [...r.addedNodes,r.target]){
+             if(/UNREVIEWED_CHUNK|HIDDENREJECT|I have submitted|guarantees 100/.test(node.textContent))window.leak=true
+           }
+         }
+       })
+       watch.observe(document.body,{subtree:true,childList:true,characterData:true})
+     })
+     await ask('Off topic, create a two-word title for a library event.',/^Quiet Pages$/,2)
+     await ask('Could you suggest another one?',/not sure|verify|example/,1)
+     await ask('New topic, suggest a picnic idea.',/verify|example/,1)
+     await ask('Where were we?',/UCSD/,0)
+     const check=await p.evaluate(()=>({leak,remaining:proposals.length,recycled:JSON.stringify(calls).includes('HIDDENREJECT')}))
+     assert.deepEqual(check,{leak:false,remaining:0,recycled:false})
+    }
     assert.deepEqual(errors,[])
     console.log('PASS',mobile?'WebKit phone profile':'Chrome',ready?'worker fixture':'disabled',await rows.count(),'offline turns',await p.textContent('#build-info'))
     await p.context().close()
