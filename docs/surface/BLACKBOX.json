@@ -1,0 +1,39 @@
+{
+  "work": "BRS-SURFACE-ROLLOUT-002",
+  "product": "Fieldnote",
+  "version": "v0.2.1-rc.19",
+  "upstream": "9647939851cfebfcbb6fac9b7ac0165e146857a2",
+  "surface": "cded9061060dd1646ea1ddb68174a91eb2a36584",
+  "url": "https://barros-fieldnote.netlify.app/open.html",
+  "netlify": "6b3046be69538745811b89d4",
+  "verifiedFiles": 43,
+  "method": "Fresh Chrome contexts, service workers blocked, original Netlify production paths and byte inventory compared by file SHA-1. Screenshot digests use SHA-256.",
+  "publicChecks": {
+    "desktop": {
+      "actions": [
+        "theme keyboard toggle and return",
+        "chat privacy response without inference"
+      ],
+      "widthChecks": 8,
+      "chrome": "159.0.8154.113",
+      "screenshot": "771d8e3f876122d01c012d888e093a688d64aa4c5530aa2fa17fc21745e33fdc"
+    },
+    "mobile": {
+      "actions": [
+        "theme keyboard toggle and return",
+        "chat privacy response without inference"
+      ],
+      "widthChecks": 8,
+      "chrome": "159.0.8154.113",
+      "screenshot": "4a07d23824a65bc6d6022a22d3c606094bc315a35ea931cce452b1977e7263d4"
+    }
+  },
+  "local": "Local browser layout and deterministic guide checks.",
+  "boundaries": "Public smoke tests used the built-in guide with model acquisition disabled. Live model quality and installed iPhone sessions were outside this release check.",
+  "notExercised": [
+    "Physical iPhone",
+    "Existing device cache migration",
+    "Screen reader"
+  ],
+  "buildCommit": "10f0aac5c0553b84706e8108615467b590bcbdc0"
+}

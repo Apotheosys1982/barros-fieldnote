@@ -1,3 +1,9 @@
+## What’s new in Fieldnote v0.2.1-rc.19
+
+Start with a conversation, ask about course requirements and keep the guide open while changing the theme. Saved academic context stays under your control.
+
+Public smoke tests used the built-in guide with model acquisition disabled. Live model quality and installed iPhone sessions were outside this release check.
+
 # Fieldnote changelog
 
 ## Fieldnote 0.2.1-rc.18 with CognitionForge 0.1.0-rc.10

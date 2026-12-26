@@ -1,3 +1,9 @@
+## Fieldnote v0.2.1-rc.19 · Surface verification
+
+[Open the verification record](docs/surface/BLACKBOX.json). Local browser layout and deterministic guide checks. Public smoke tests used the built-in guide with model acquisition disabled. Live model quality and installed iPhone sessions were outside this release check.
+
+The earlier records below retain their original scope.
+
 # Release verification · Fieldnote 0.2.1-rc.18 and CognitionForge 0.1.0-rc.10
 
 ## Public deployment receipt

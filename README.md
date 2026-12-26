@@ -1,12 +1,20 @@
 # Fieldnote by BARROS
 
+[![Fieldnote v0.2.1-rc.19](docs/surface/release.svg)](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.19) · [**Open the live workspace**](https://barros-fieldnote.netlify.app/open.html) · [Mobile view](docs/surface/mobile.webp) · [Verification](docs/surface/BLACKBOX.json)
+
+Start with a conversation, ask about course requirements and keep the guide open while changing the theme. Saved academic context stays under your control.
+
+![Fieldnote public view](docs/surface/desktop.webp)
+
+Public smoke tests used the built-in guide with model acquisition disabled. Live model quality and installed iPhone sessions were outside this release check.
+
 Explore a computer science pathway, check what a course requires and build a semester plan. Fieldnote works in your browser with a built-in guide and optional on-device AI.
 
-**Latest prerelease · [0.2.1-rc.18](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.18)** · [CognitionForge 0.1.0-rc.10](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.10) · [Changelog](CHANGELOG.md)
+**Latest prerelease · [0.2.1-rc.19](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.19)** · [CognitionForge 0.1.0-rc.10](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.10) · [Changelog](CHANGELOG.md)
 
 [Open Fieldnote on Netlify](https://barros-fieldnote.netlify.app/open.html) · [Check the live version](https://barros-fieldnote.netlify.app/version.json)
 
-The hosted demo runs **0.2.1-rc.18** with CognitionForge **0.1.0-rc.10**. You can try the San Diego catalog features directly in your browser.
+The hosted demo runs **0.2.1-rc.19** with CognitionForge **0.1.0-rc.10**. You can try the San Diego catalog features directly in your browser.
 
 <p align="center">
   <a href="docs/Start.md"><img src="docs/badges/start.svg" alt="Start Fieldnote locally"></a>
@@ -14,7 +22,7 @@ The hosted demo runs **0.2.1-rc.18** with CognitionForge **0.1.0-rc.10**. You ca
   <a href="docs/Restore.md"><img src="docs/badges/restore.svg" alt="Restore and verify the application"></a>
 </p>
 
-## What’s new in Fieldnote 0.2.1-rc.18
+## Previous release · 0.2.1-rc.18
 
 - **Check where an answer came from.** Ask about Fieldnote’s data, then request a citation after a particular course answer. The app distinguishes reviewed records, self-study resources and fictional examples.
 - **Return to a plan after a detour.** A side conversation can keep its own context while the original academic objective waits.
