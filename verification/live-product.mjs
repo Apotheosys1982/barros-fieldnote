@@ -54,7 +54,7 @@ try{
    assert.equal(hash,createHash('sha256').update(readFileSync('dist/'+file)).digest('hex'))
    console.log('verified',file,hash)
  }
- assert.match(await page.textContent('#build-info'),/rc\.18 .+rc\.10/)
+ assert.match(await page.textContent('#build-info'),/rc\.19 .+rc\.10/)
  await page.click('#accept')
  await page.waitForFunction(()=>replies.length>0,null,{timeout:210000})
  const event=await page.evaluate(()=>replies.at(-1))

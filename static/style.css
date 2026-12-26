@@ -100,3 +100,91 @@ h1{word-spacing:.045em;letter-spacing:-.048em}canvas{aspect-ratio:5/1}#intro{pad
 #accept{display:flex;background:var(--green);color:white;border-radius:32px;width:100%;font-weight:650;padding:15px;margin-top:18px}
 #accept span{font-size:21px;line-height:1}
 article[aria-busy] span::after{content:"";display:inline-block;vertical-align:-.1em;height:1em;width:2px;background:var(--green);margin-left:2px}
+
+/* BARROS Surface v0.1.0 · namespaced tokens and workspace controls */
+:root {
+  color-scheme: light;
+  --sf-forest: #0b513b;
+  --sf-pine: #172d25;
+  --sf-mint: #cde9db;
+  --sf-canvas: #f5f7f4;
+  --sf-ink: #10291f;
+  --sf-accent: var(--sf-forest);
+  --sf-muted: #506259;
+  --sf-paper: #fff;
+  --sf-solid: #075739;
+  --sf-on-solid: #fff;
+  --sf-soft: #def4e9;
+  --sf-line: #d3e0d8;
+  --sf-review: #c48b32;
+  --sf-attention: #704603;
+  --sf-warn-bg: #fff0c9;
+  --sf-alt: #4e3983;
+  --sf-alt-bg: #ede8fb;
+  --sf-focus: #007856;
+  --sf-gap: clamp(16px, 1.55vw, 26px);
+  --sf-pad: clamp(20px, 3vw, 54px);
+  --sf-r: 14px;
+  --sf-control: 8px;
+  --sf-nav: 232px;
+  --sf-bar: 76px;
+  --sf-body: Inter, system-ui, sans-serif;
+}
+:root:has(.sf-mode:checked) {
+  color-scheme: dark;
+  --sf-paper: #101614;
+  --sf-canvas: #1b2420;
+  --sf-ink: #f1f8f4;
+  --sf-muted: #b6c7be;
+  --sf-pine: var(--sf-ink);
+  --sf-accent: #79ddb1;
+  --sf-soft: #1d4033;
+  --sf-line: #364b42;
+  --sf-solid: #79ddb1;
+  --sf-on-solid: #102e23;
+  --sf-review: #edbe67;
+  --sf-attention: var(--sf-review);
+  --sf-warn-bg: #44341d;
+  --sf-alt: #d9ccff;
+  --sf-alt-bg: #383052;
+  --sf-focus: var(--sf-accent);
+}
+:focus-visible {
+  outline: 3px solid var(--sf-focus);
+  outline-offset: 3px;
+}
+
+:root{--brs-version:surface-010}
+input.sf-mode{
+ appearance:none;display:inline-grid;place-content:center;cursor:pointer;flex:0 0 36px;
+ width:36px;height:36px;min-width:36px;min-height:36px;padding:0;margin:0;
+ border-radius:var(--sf-control);border:1px solid var(--sf-line);background:var(--sf-paper);
+ color:var(--sf-accent);touch-action:manipulation;
+}
+.sf-mode:before{content:"";width:15px;height:15px;border:2px solid currentColor;
+ border-radius:50%;background:linear-gradient(90deg,currentColor 50%, transparent 50%)}
+.sf-mode:hover{box-shadow:0 0 0 2px var(--sf-accent)}
+:where(input,button,[href],select,textarea,summary):focus-visible{outline:3px solid var(--sf-focus);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.sf-mode,nav button,header button{transition:none}}
+:root{--bg:var(--sf-canvas);--green:var(--sf-accent);--ink:var(--sf-ink);--muted:var(--sf-muted);--hair:var(--sf-line);background:var(--bg);color:var(--ink);font-family:Jakarta,system-ui,sans-serif}
+header{background:var(--sf-paper);margin:0;padding-inline:3vw;gap:12px;min-height:70px}
+header .brand{letter-spacing:-.05em;font-size:24px}
+header .brand span{font:600 12px Jakarta,sans-serif;color:var(--muted);letter-spacing:.08em}
+header .sf-mode{margin-left:auto}
+#intro h1,#welcome h2{font-family:Jakarta,system-ui,sans-serif;letter-spacing:-.052em;font-weight:720}
+#intro h1{font-size:clamp(30px,3.6vw,55px)}
+#intro p,#welcome p,#history small,footer,#size{font-family:inherit;color:var(--muted)}
+#intro p{font-size:clamp(16px,1.35vw,22px)}
+#welcome,form,dialog{background:var(--sf-paper);border:1px solid var(--hair);border-radius:var(--sf-r);color:var(--ink)}
+#welcome{box-sizing:border-box;padding:clamp(22px,3vw,42px);text-align:left;box-shadow:0 12px 36px #10291f08}
+#welcome h2{color:var(--ink);text-align:left;font-size:clamp(27px,3vw,38px)}
+#welcome p{font-size:15px;line-height:1.6}
+#accept,#send,#enable{background:var(--sf-solid);color:var(--sf-on-solid);border-radius:var(--sf-control)}
+#setup,#status,#suggest button{border-radius:var(--sf-control);color:var(--green);background:var(--sf-soft);border:1px solid var(--hair)}
+#suggest button{background:var(--sf-paper)}
+#suggest button:hover,#accept:hover,#send:hover{background:var(--sf-ink);color:var(--sf-paper)}
+#history article,textarea{color:var(--ink)}
+textarea{background:transparent}
+#history article[data-route]{background:transparent}
+textarea::placeholder{color:var(--muted)}
+@media(max-width:650px){header{min-height:58px;gap:5px}header .brand{font-size:19px}header .sf-mode{width:31px;min-width:31px;height:32px;min-height:32px;flex-basis:31px}#clear{margin-left:6px}#status{padding:6px}#welcome{padding:17px}#welcome p{font-size:14px;line-height:1.48}header nav{min-width:0}}
