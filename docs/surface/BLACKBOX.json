@@ -5,7 +5,7 @@
   "upstream": "9647939851cfebfcbb6fac9b7ac0165e146857a2",
   "surface": "cded9061060dd1646ea1ddb68174a91eb2a36584",
   "url": "https://barros-fieldnote.netlify.app/open.html",
-  "netlify": "6b3046be69538745811b89d4",
+  "netlify": "6b304984129eb6d46d05cc2a",
   "verifiedFiles": 43,
   "method": "Fresh Chrome contexts, service workers blocked, original Netlify production paths and byte inventory compared by file SHA-1. Screenshot digests use SHA-256.",
   "publicChecks": {
@@ -35,5 +35,43 @@
     "Existing device cache migration",
     "Screen reader"
   ],
-  "buildCommit": "10f0aac5c0553b84706e8108615467b590bcbdc0"
+  "buildCommit": "10f0aac5c0553b84706e8108615467b590bcbdc0",
+  "initialDeployment": "6b3046be69538745811b89d4",
+  "checkedProductionHeaders": {
+    "/*": {
+      "X-Robots-Tag": "noindex, nofollow",
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+    },
+    "/worker.js": {
+      "Content-Security-Policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://raw.githubusercontent.com https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self'"
+    },
+    "/phone-worker.js": {
+      "Content-Security-Policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self' blob:"
+    },
+    "/chat-worker.js": {
+      "Content-Security-Policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://raw.githubusercontent.com https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self'"
+    },
+    "/chat-phone-worker.js": {
+      "Content-Security-Policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self' blob:"
+    },
+    "/open-worker.js": {
+      "Content-Security-Policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://raw.githubusercontent.com https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self'"
+    },
+    "/open-phone-worker.js": {
+      "Content-Security-Policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://huggingface.co https://*.hf.co https://*.huggingface.co; worker-src 'self' blob:"
+    },
+    "/app.webmanifest": {
+      "Content-Type": "application/manifest+json; charset=utf-8"
+    }
+  },
+  "tag": "dbc3d09ec1d89e83cce17b44f47b41932288ec1c",
+  "correction": "The initial static upload omitted the existing catalog function. Publishing from the project with its function restored course lookup.",
+  "recovery": "Deploy from the tagged project root using the reviewed build, Netlify configuration and applicable functions. Check launch, behavioral endpoints and headers in addition to the file list. Include netlify/functions and the pinned knowledge catalog. Exercise the UCSD function with valid and invalid queries.",
+  "catalog": {
+    "CSE 110": 200,
+    "invalid 000": 400,
+    "initial": 404
+  }
 }

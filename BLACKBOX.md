@@ -1,3 +1,7 @@
+## Verified Netlify deployment
+
+The initial static upload omitted the existing catalog function. Publishing from the project with its function restored course lookup. All 43 application files remained byte-identical. Fresh desktop and mobile checks passed. CSE 110 returned 200 and the invalid 000 request returned 400.
+
 ## Fieldnote v0.2.1-rc.19 · Surface verification
 
 [Open the verification record](docs/surface/BLACKBOX.json). Local browser layout and deterministic guide checks. Public smoke tests used the built-in guide with model acquisition disabled. Live model quality and installed iPhone sessions were outside this release check.
