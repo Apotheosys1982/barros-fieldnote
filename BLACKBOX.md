@@ -1,3 +1,13 @@
+## Production verification · v0.2.1-rc.20
+
+[GitHub release](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.20) · [Open Fieldnote](https://barros-fieldnote.netlify.app/open.html) · [Live build](https://barros-fieldnote.netlify.app/version.json)
+
+Release revision `2ce3bf18ab050c8954499cb89658e09f578551b8`. The deployment CLI returned HTTP 422. Netlify independently reported production deploy `6b307cfcaa8ae1b3bd7dd84b` published and ready on 2026-12-27 at 02:50 UTC. All 48 build files matched the site inventory by digest with case-normalized paths. Live open.js, sw.js and version.json matched byte for byte. The edge added its hosting comment and HUD script to open.html. Removing just those insertions reproduced the tagged HTML. Surface presentation validation passed.
+
+- Restored the Git bundle, installed locked dependencies from the local npm cache and reproduced the production build. The downloaded GitHub bundle, inventory and source ZIP matched SHA256SUMS.
+- The tagged local suite passed. On the live origin, verification/consent.mjs passed in fresh Chrome and WebKit phone profiles. No external or AI runtime requests appeared before opt-in. Grant, refusal, reconnect and cache-state checks used worker fixtures for the setup message. No model download or physical phone test was performed.
+- Live verification/host-ui.mjs passed for offline guide answers, settings and plan continuity in both profiles. The deployed catalog function returned CSE 110 with HTTP 200 and rejected course 000 with HTTP 400.
+
 ## v0.2.1-rc.20 · Download consent
 
 The previous online startup dispatched a download-enabled worker request before the welcome screen was dismissed. Fresh Chrome and mobile WebKit sessions now open the guide and settings with zero observed worker, WASM or third-party requests, including after an online event. Both explicit download controls dispatched one authorized setup each in the worker fixture. A partial cache and an old preference did not grant permission. A complete inventory dispatched cache-only setup and an explicit opt-out suppressed it.
