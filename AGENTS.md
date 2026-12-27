@@ -38,3 +38,7 @@ For real Qwen tests, use one dedicated test profile, one stable origin and one t
 ## Shared conversation release order
 
 Implement and qualify reusable behavior in CognitionForge first. Install the verified archive offline, confirm that the lockfile, build manifest and packaged code match the tested source, then run both application regressions and the cached continuity test. Presentation and academic records are Fieldnote responsibilities. Never imply a paired rollout from the application version alone. Record both source revisions and distinguish an application candidate from production.
+
+## Public presentation
+
+Apply the [Surface v0.1.0 presentation gate](https://github.com/Apotheosys1982/barros-surface/blob/main/PRESENTATION.md) before closing any public release. Verify the linked demo, desktop and mobile task, installed identity, server-delivered social preview and GitHub presentation. Run the Surface negative controls and compare live bytes against the approved build. Preserve runtime ownership and private boundaries.

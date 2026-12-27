@@ -15,6 +15,13 @@ for(const [file,data] of [['compiled',pack],['pathways',pathways]]){
 }
 fs.rmSync('dist',{force:true,recursive:true})
 fs.cpSync('static','dist',{recursive:true})
+// Offline checkouts and preview origins must never fetch production browser assets.
+if(process.env.CONTEXT!=='production' && process.env.BARROS_PUBLIC!=='1'){
+ const local=fs.readFileSync('dist/index.html','utf8').replaceAll('href="https://barros-fieldnote.netlify.app/barros-','href="/barros-').replace('href="https://barros-fieldnote.netlify.app/app.webmanifest','href="/app.webmanifest')
+ fs.writeFileSync('dist/index.html',local)
+ const file='dist/app.webmanifest'
+ fs.writeFileSync(file,fs.readFileSync(file,'utf8').replaceAll('https://barros-fieldnote.netlify.app/barros-','/barros-'))
+}
 for(const key of ['worker','phone-worker','app'])await build({entryPoints:['src/'+key+'.js'],bundle:true,outfile:'dist/'+key+'.js',minify:true})
 for(const [name,font] of [['sans','plus-jakarta-sans'],['serif','playfair-display']]){
  const root='node_modules/@fontsource-variable/'+font

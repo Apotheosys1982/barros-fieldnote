@@ -80,3 +80,9 @@ Supported browsers automatically begin local AI setup. Allow about 986 MB for th
 The cached Qwen test completed ten offline turns in a WebKit phone profile. It made four local inference calls with no observed external requests. The model-disabled test passed 23 turns each in Chrome and WebKit. All 315 scheduler cases passed. Physical iPhone acceptance remains open. Free-form answers can still be wrong.
 
 [Verification record](BLACKBOX.md) · [Engineering ledger](LEDGER.md) · [Source ZIP](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.18/Fieldnote-v0.2.1-rc.18.zip) · [Git bundle](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.18/Fieldnote.bundle) · [SHA-256 checksums](https://github.com/Apotheosys1982/barros-fieldnote/releases/download/v0.2.1-rc.18/SHA256SUMS)
+
+## Public presentation
+
+[Open Fieldnote](https://barros-fieldnote.netlify.app/open.html) · [Install identity and release notes](presentation/RELEASE.md)
+
+[![Public preview for Fieldnote](presentation/files/barros-card-7f614d8a03.jpg)](https://barros-fieldnote.netlify.app/open.html)
