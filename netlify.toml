@@ -37,3 +37,8 @@
   for="/app.webmanifest"
   [headers.values]
     Content-Type="application/manifest+json; charset=utf-8"
+
+[[headers]]
+  for="/sw.js"
+  [headers.values]
+    Cache-Control="no-cache, must-revalidate"

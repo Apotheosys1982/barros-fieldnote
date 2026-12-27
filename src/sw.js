@@ -2,10 +2,17 @@ const name='fieldnote-shell-'+VERSION
 
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(name)
- // Keep WASM and inference workers out of the same in-flight batch.
+ // AI-only workers and WASM are cached on first use, never as guide assets.
+ // Preserve previously cached binaries only if they still match this build.
  // A failed installation must leave the last active version untouched.
  try{
-   for(const path of FILES)await c.add(path)
+   for(const path of FILES){
+     if(!OPTIONAL[path]){await c.add(path);continue}
+     const prior=await caches.match(path)
+     if(!prior)continue
+     const hash=await crypto.subtle.digest('SHA-256',await prior.clone().arrayBuffer())
+     if(Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,'0')).join('')===OPTIONAL[path])await c.put(path,prior)
+   }
  }catch(e){
    await caches.delete(name)
    throw e

@@ -20,7 +20,7 @@ try{
     }
    })
    await p.goto(url)
-   await p.click('#accept')
+   await p.click('#download')
    const wait=p.locator('.thinking')
    async function start(){
     await p.fill('textarea','I went sailing today.')
@@ -84,7 +84,7 @@ try{
    assert.equal(await p.locator('[data-route] span').last().textContent(),answer)
    await speakers()
    await p.waitForTimeout(300)
-   await p.reload();await p.click('#accept')
+   await p.reload();await p.click('#download')
    await p.locator('[data-route]').nth(3).waitFor()
    await speakers()
    assert.equal(await p.locator('[data-route] span').last().textContent(),answer)

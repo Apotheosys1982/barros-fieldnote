@@ -1,20 +1,20 @@
 # Fieldnote by BARROS
 
-[![Fieldnote v0.2.1-rc.19](docs/surface/release.svg)](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.19) · [**Open the live workspace**](https://barros-fieldnote.netlify.app/open.html) · [Mobile view](docs/surface/mobile.webp) · [Verification](docs/surface/BLACKBOX.json)
+[![Fieldnote v0.2.1-rc.20](docs/surface/release.svg)](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.20) · [**Open the live workspace**](https://barros-fieldnote.netlify.app/open.html) · [Mobile view](docs/surface/mobile.webp) · [Verification](docs/surface/BLACKBOX.json)
 
-Start with a conversation, ask about course requirements and keep the guide open while changing the theme. Saved academic context stays under your control.
+Choose **Continue with study guide** to use Fieldnote without downloading a model. On supported devices, **Download local AI** shows the size before you decide. You can also opt in later from the study guide settings.
 
 ![Fieldnote public view](docs/surface/desktop.webp)
 
-Public smoke tests used the built-in guide with model acquisition disabled. Live model quality and installed iPhone sessions were outside this release check.
+A complete saved model starts automatically in cache-only mode. Fieldnote checks the saved files before inference. If storage is missing or incomplete, downloading requires a fresh choice. Opening the page, reconnecting or having previously enabled AI does not authorize a download. [See the mobile view](docs/surface/mobile.webp).
 
 Explore a computer science pathway, check what a course requires and build a semester plan. Fieldnote works in your browser with a built-in guide and optional on-device AI.
 
-**Latest prerelease · [0.2.1-rc.19](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.19)** · [CognitionForge 0.1.0-rc.10](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.10) · [Changelog](CHANGELOG.md)
+**Latest prerelease · [0.2.1-rc.20](https://github.com/Apotheosys1982/barros-fieldnote/releases/tag/v0.2.1-rc.20)** · [CognitionForge 0.1.0-rc.10](https://github.com/Apotheosys1982/barros-cognitionforge/releases/tag/v0.1.0-rc.10) · [Changelog](CHANGELOG.md)
 
 [Open Fieldnote on Netlify](https://barros-fieldnote.netlify.app/open.html) · [Check the live version](https://barros-fieldnote.netlify.app/version.json)
 
-The hosted demo runs **0.2.1-rc.19** with CognitionForge **0.1.0-rc.10**. You can try the San Diego catalog features directly in your browser.
+The hosted demo runs **0.2.1-rc.20** with CognitionForge **0.1.0-rc.10**. You can try the San Diego catalog features directly in your browser.
 
 <p align="center">
   <a href="docs/Start.md"><img src="docs/badges/start.svg" alt="Start Fieldnote locally"></a>
@@ -73,7 +73,7 @@ Open the printed local URL. The server includes the restricted UCSD lookup. A st
 
 Messages stay on the device unless exported. Remember is optional. The gateway receives only a public course code and ordinary HTTP metadata. Reset clears saved conversations, the local gap registry, cached public lookups and downloaded models.
 
-Supported browsers automatically begin local AI setup. Allow about 986 MB for the desktop model or 753 MB for the mobile model, plus working memory. Cancel setup to use the built-in guide alone. Browser storage can be evicted. Avoid entering private student records.
+Allow about 987 MB for the desktop model or 753 MB for the mobile model, plus setup files and working memory. Cancel setup to use the built-in guide alone. Browser storage can be evicted. Avoid entering private student records.
 
 ## Verification and downloads
 

@@ -1,3 +1,11 @@
+## What’s new in Fieldnote v0.2.1-rc.20
+
+Choose **Continue with study guide** to use Fieldnote without downloading a model. On supported devices, **Download local AI** shows the size before you decide. You can also opt in later from the study guide settings.
+
+A complete saved model starts automatically in cache-only mode. Fieldnote checks the saved files before inference. If storage is missing or incomplete, downloading requires a fresh choice. Opening the page, reconnecting or having previously enabled AI does not authorize a download.
+
+The desktop download is about 987 MB and the phone download about 753 MB, plus setup files. The study guide no longer preloads AI workers or WebAssembly on first visit. If an older installed copy still shows the previous screen, reopen it online after the app updates. Keep site data to preserve the model.
+
 ## What’s new in Fieldnote v0.2.1-rc.19
 
 Start with a conversation, ask about course requirements and keep the guide open while changing the theme. Saved academic context stays under your control.

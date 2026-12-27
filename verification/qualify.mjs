@@ -160,7 +160,7 @@ try{
  await suite('B')
  assert(!report.requests.some(r=>r.host.includes('huggingface')))
  await browser.setOffline(false)
- phase='cold';await p.click('#clear');await p.evaluate(()=>localStorage.removeItem('fieldnote-gemma-v1'));await p.reload();await p.click('#accept')
+ phase='cold';await p.click('#clear');await p.evaluate(()=>localStorage.removeItem('fieldnote-gemma-v1'));await p.reload();await p.click('#download')
  await p.getByText('Study tips',{exact:true}).click();await p.waitForSelector('article[data-route]')
  assert.match(await p.innerText('#history'),/notes/)
  report.cold=await ready()

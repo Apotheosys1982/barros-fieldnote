@@ -21,7 +21,7 @@ async function load({allow,start}){
      const store=stores[name==='wasm'?1:name==='mlc-chat-config.json'?0:2]
      let response=await store.match(url)
      if(!response){
-       if(!allow)throw Error('Qwen needs a connection to finish setup.')
+       if(allow!==true)throw Error('Qwen needs permission to finish setup.')
        warm=false
        response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
        if(!response.ok)throw Error('Could not retrieve Qwen. Try again with a reliable connection.')
@@ -40,6 +40,16 @@ async function load({allow,start}){
  if(total!==MODEL.size)throw Error('Incomplete Qwen model.')
  const readMs=Date.now()-start
  emit('init')
+ // WebLLM must use the verified cache too, even if an entry disappears during startup.
+ // This worker only serves one setup. A retry always receives a new worker.
+ if(allow!==true){
+   const original=self.fetch.bind(self)
+   self.fetch=(input,options)=>{
+     const target=new URL(input instanceof Request?input.url:input,self.location.href)
+     if(target.origin!==self.location.origin)return Promise.reject(Error('Cached setup cannot download model assets.'))
+     return original(input,options)
+   }
+ }
  engine=await CreateMLCEngine(MODEL.id,{appConfig:{model_list:[{
    model_id:MODEL.id,model:MODEL.base,model_lib:MODEL.lib,overrides:{context_window_size:4096}
  }]}})

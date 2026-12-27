@@ -6,6 +6,7 @@ import {readings} from './resources.js'
 import {revision} from './runtime/methods.js'
 import './landscape.js'
 import {MODEL} from './model.js'
+import assets from './qwen-assets.json' with {type:'json'}
 import {phoneModel} from './phone-model.js'
 const phone=/^\/phone(?:\.html)?\/?$/.test(location.pathname)||/iPhone|iPad|iPod/i.test(navigator.userAgent)||
   (/Mac/i.test(navigator.platform)&&navigator.maxTouchPoints>1)
@@ -28,18 +29,21 @@ const removeModels=async()=>{
   }
 }
 const welcome=$('#welcome'),boot=$('#boot-progress'),statusText=$('#boot-label')
-$('#amount').textContent=payload
-$('#accept').onclick=()=>{
+const downloadLabel='Download local AI · '+payload
+$('#amount').textContent=$('#payload').textContent=payload
+$('#download').textContent=downloadLabel
+function enterGuide(){
   welcome.hidden=true
   document.body.classList.remove('locked')
   $('nav').hidden=false
   $('form').inert=false
   scrollLog()
 }
+$('#accept').onclick=enterGuide
+$('#download').onclick=()=>{enterGuide();requestDownload()}
 $('#boot-stop').onclick=()=>$('#remove').click()
 if(phone){
-  $('#payload').textContent=payload
-  $('#model-note').textContent='Qwen2.5 1.5B runs locally on the CPU. This browser downloads 753 MB from Hugging Face and keeps the verified model on this device. The host sees asset requests. Messages stay here unless you export them.'
+  $('#model-note').textContent='Qwen2.5 1.5B runs locally on the CPU. Only after you choose Download local AI, this browser downloads 753 MB from Hugging Face and keeps the verified model on this device. The host sees asset requests. Messages stay here unless you export them.'
 }
 function save(value){try{localStorage.setItem(enabledKey,value?'yes':'no')}catch{}}
 function info(status,caption,detail){
@@ -49,14 +53,16 @@ function info(status,caption,detail){
   $('#setup span').textContent=caption
   $('#details').textContent=detail
   $('#enable').hidden=ready||pending||status==='unsupported'
-  $('#enable').textContent=status==='error'?'Retry setup':'Resume automatic startup'
+  $('#model-choice').hidden=$('#enable').hidden
+  $('#accept').textContent=ready||pending?'Continue':'Continue with study guide'
+  $('#enable').textContent=downloadLabel
   $('#remove').hidden=status==='off'||status==='unsupported'
   $('#startup').hidden=!pending
   $('#remove').textContent=pending?'Cancel setup and clear model':'Turn off and remove model'
   boot.hidden=$('#boot-stop').hidden=bar.hidden=!pending
   if(pending)boot.removeAttribute('value')
-  statusText.textContent=ready?'Local AI ready':pending?'Preparing local AI…':status==='error'?detail:'Study guide ready · Local AI off'
-  size.textContent=ready?(setup.cached?'Cached':'Session only'):pending?'':status==='unsupported'?'':payload
+  statusText.textContent=ready?'Local AI ready':pending?'Preparing local AI…':status==='error'||status==='unsupported'?detail:'Study guide ready · No model download required'
+  size.textContent=ready?(setup.cached?'Cached':'Session only'):''
   stats()
 }
 function stats(){
@@ -69,7 +75,13 @@ function show(){stats();dialog.showModal()}
 for(const id of ['#status','#setup','#privacy'])$(id).onclick=show
 $('#pause').onclick=()=>$('#remove').click()
 $('#close').onclick=()=>dialog.close()
-$('#enable').onclick=()=>{dialog.close();save(true);load(true)}
+// Download authority lasts for this setup attempt only. A stored preference is never a grant.
+function requestDownload(){
+  if(!['off','error'].includes(state))return
+  save(true)
+  load(true)
+}
+$('#enable').onclick=()=>{dialog.close();requestDownload()}
 $('#remove').onclick=async()=>{
   stop('Local AI turned off.');save(false)
   try{await removeModels()}catch{info('error','Check storage','Model removal failed. Clear site data in browser settings.');return}
@@ -78,7 +90,7 @@ $('#remove').onclick=async()=>{
 function reset(){
   if(phone&&(!navigator.storage?.getDirectory||!window.Worker))return info('unsupported','Study guide','Local AI needs local file storage. Open this URL in a regular Safari tab.')
   if(!phone&&(!navigator.gpu||!window.Worker||!window.caches))return info('unsupported','Study guide','This browser lacks WebGPU or storage support. The study guide remains available.')
-  info('off','Study guide','Automatic startup is paused. You can resume on-device answers here.')
+  info('off','Study guide','The study guide is ready. Local AI is optional. Saved models load automatically.')
 }
 function stop(reason){
   clearTimeout(timer);worker?.terminate();worker=null;setup=metrics=null
@@ -313,7 +325,8 @@ async function ask(question){
 }
 function cancel(){
   if(job?.skip){job.controller.abort();job=null;finish();return}
-  stop('Stopped.');reset();load(false)}
+  const resume=state==='ready'
+  stop('Stopped.');reset();if(resume)load(false)}
 $('form').onsubmit=e=>{e.preventDefault();if(job?.skip)job.skip();else if(current)cancel();else ask(input.value.trim())}
 input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!current)ask(input.value.trim())}}
 for(const btn of document.querySelectorAll('#suggest button'))btn.onclick=()=>ask(btn.textContent)
@@ -375,21 +388,40 @@ $('#file').onchange=async e=>{
   finally{e.target.value=''}
 }
 $('#erase').onclick=async()=>{
-  if(!confirm('Clear this chat, saved data and downloaded model and pause automatic startup on this device?'))return
+  if(!confirm('Clear this chat, saved data and downloaded model and turn off local AI on this device?'))return
   stop('Reset');clearChat();remember.checked=false;save(false);reset()
   try{await storage('clear');clearCoverage();resetPublic();if(window.caches){for(const key of await caches.keys())if(key.startsWith('fn-public-sdcs-'))await caches.delete(key);await removeModels()};notice.textContent='Local data cleared.'}
   catch{notice.textContent='Clear site data in browser settings to complete the reset.'}
 }
 reset()
 if('serviceWorker'in navigator) navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{offline=true;stats()}).catch(()=>{})
-function autoStart(){
-  if(!['off','error'].includes(state))return
-  if(phone&&!navigator.storage?.getDirectory)return
-  try{if(localStorage.getItem(enabledKey)==='no')return}catch{return}
-  load(navigator.onLine)
+// Check existing model storage without creating it or downloading missing pieces.
+// This includes installs from before the explicit consent screen.
+async function hasSavedModel(){
+  if(phone){
+    const root=await navigator.storage.getDirectory()
+    const folder=await root.getDirectoryHandle('cache')
+    const handle=await folder.getFileHandle(phoneModel.file)
+    return (await handle.getFile()).size===phoneModel.size
+  }
+  const available=await caches.keys()
+  if(!MODEL.caches.every(name=>available.includes(name)))return false
+  const stores=await Promise.all(MODEL.caches.map(async name=>{
+    const store=await caches.open(name)
+    return new Set((await store.keys()).map(key=>key.url))
+  }))
+  return Object.keys(assets).every(key=>{
+    if(key==='wasm')return stores[1].has(MODEL.lib)
+    return stores[key==='mlc-chat-config.json'?0:2].has(MODEL.base+key)
+  })
 }
-window.addEventListener('online',autoStart)
-autoStart()
+async function resumeSavedModel(){
+  try{
+    if(state!=='off'||localStorage.getItem(enabledKey)==='no')return
+    if(await hasSavedModel()&&state==='off'&&localStorage.getItem(enabledKey)!=='no')load(false)
+  }catch{} // Missing or restricted storage leaves the guide usable.
+}
+resumeSavedModel()
 storage('read').then(async value=>{
   if(value&&!turns.length&&!current){await replay(value,true);remember.checked=true}
 }).catch(()=>{notice.textContent='Saved chat unavailable. This session works without storage.'})

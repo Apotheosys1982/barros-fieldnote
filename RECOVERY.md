@@ -1,3 +1,7 @@
+## Restore the consent release
+
+Follow [the bundle instructions](docs/Restore.md) for v0.2.1-rc.20. Run `npm run test:local` then `BARROS_PUBLIC=1 npm run build`. Deploy the matching catalog function and headers alongside dist. Recheck the first visit without any saved preference. Rolling back to rc.19 reintroduces automatic first downloads.
+
 ## Verified Netlify deployment
 
 Deploy from the tagged project root using the reviewed build, Netlify configuration and applicable functions. Check launch, behavioral endpoints and headers in addition to the file list. Include netlify/functions and the pinned knowledge catalog. Exercise the UCSD function with valid and invalid queries.

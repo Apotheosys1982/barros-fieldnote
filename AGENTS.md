@@ -1,3 +1,9 @@
+## Fieldnote v0.2.1-rc.20 · Local AI consent
+
+Only an explicit size-labelled download action grants network access for a single setup attempt. Keep the guide primary. Never use a stored yes, opening the guide, service worker installation or network restoration to initiate model acquisition. Preserve cache-only startup for complete existing models and respect local opt-out. Do not clear user storage to test this.
+
+Run `npm run test:local`. After deployment repeat `node verification/consent.mjs https://barros-fieldnote.netlify.app/` and compare version.json to the tagged build. The consent test observes real fresh visits and uses worker and storage fixtures for grant and cache transitions. Real inference remains separately gated.
+
 ## Surface edition · v0.2.1-rc.19
 
 Read [BARROS Surface v0.1.0](https://github.com/Apotheosys1982/barros-surface/tree/v0.1.0) and its adoption guide before changing shared styles. Keep the product workflow and access boundaries. Check keyboard theme switching, layout at 320 through 1440 pixels, production links, screenshots and [behavior](docs/surface/BLACKBOX.json) after updates. Public smoke tests used the built-in guide with model acquisition disabled. Live model quality and installed iPhone sessions were outside this release check. BRS-SURFACE-ROLLOUT-002 covers this edition only. Earlier instructions retain their historical scope.

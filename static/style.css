@@ -188,3 +188,12 @@ textarea{background:transparent}
 #history article[data-route]{background:transparent}
 textarea::placeholder{color:var(--muted)}
 @media(max-width:650px){header{min-height:58px;gap:5px}header .brand{font-size:19px}header .sf-mode{width:31px;min-width:31px;height:32px;min-height:32px;flex-basis:31px}#clear{margin-left:6px}#status{padding:6px}#welcome{padding:17px}#welcome p{font-size:14px;line-height:1.48}header nav{min-width:0}}
+
+/* The guide remains the default action. Opting into local AI is separate. */
+#model-choice{margin-top:20px;padding-top:18px;border-top:1px solid var(--hair)}
+#welcome #download-note{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}
+#download{border:1px solid var(--hair);border-radius:var(--sf-control);background:var(--sf-soft);color:var(--green);font-size:15px;font-weight:650;padding:13px;width:100%}
+#download:hover{border-color:currentColor}
+#welcome .boot{border:0;margin-top:0;padding:0}
+#welcome .boot:has(#boot-stop[hidden]){margin-top:8px}
+#download:focus-visible,#accept:focus-visible,#enable:focus-visible{outline:3px solid var(--green);outline-offset:3px}

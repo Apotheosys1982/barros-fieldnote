@@ -1,3 +1,9 @@
+## v0.2.1-rc.20 · Download consent
+
+The previous online startup dispatched a download-enabled worker request before the welcome screen was dismissed. Fresh Chrome and mobile WebKit sessions now open the guide and settings with zero observed worker, WASM or third-party requests, including after an online event. Both explicit download controls dispatched one authorized setup each in the worker fixture. A partial cache and an old preference did not grant permission. A complete inventory dispatched cache-only setup and an explicit opt-out suppressed it.
+
+Reproduce with `npm run test:local` and [the consent regression](verification/consent.mjs). Worker messages and saved storage metadata for the positive paths are simulated. No new weights, live generation or physical phone qualification are claimed. Earlier observations below apply to their original revisions.
+
 ## Verified Netlify deployment
 
 The initial static upload omitted the existing catalog function. Publishing from the project with its function restored course lookup. All 43 application files remained byte-identical. Fresh desktop and mobile checks passed. CSE 110 returned 200 and the invalid 000 request returned 400.

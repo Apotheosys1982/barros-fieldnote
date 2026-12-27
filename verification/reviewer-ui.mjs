@@ -27,7 +27,7 @@ try{
      }
     },ready)
     await p.goto(url+'open.html')
-    await p.click('#accept')
+    await p.click(ready?'#download':'#accept')
     await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:35000})
     await p.context().setOffline(true)
     const rows=p.locator('article[data-route]')

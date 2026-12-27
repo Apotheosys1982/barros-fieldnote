@@ -37,7 +37,7 @@ async function acquire(allow){
    }
    for(let attempt=0;at<model.size;attempt++){
      phase='download'
-     if(!allow)throw Error('Offline')
+     if(allow!==true)throw Error('Download permission required')
      try{
        const headers=at?{Range:'bytes='+at+'-'}:{}
        const r=await fetch(model.url,{headers,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
